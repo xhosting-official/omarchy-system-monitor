@@ -62,7 +62,8 @@ def inspect(component='core', require_smartctl=False):
         for name in ('omarchy-shell','hyprctl','jq','omarchy-launch-terminal','omarchy-launch-or-focus-tui'): add(name)
         qtversion,qmlversion=qt_versions()
         qt_ok=qtversion is not None and qmlversion is not None and min(qtversion,qmlversion)>=MINIMUMS['Qt']
-        rows.append({'name':'Qt','required':True,'ok':qt_ok,'version':qtversion,'minimum':MINIMUMS['Qt'],'package':PACKAGES['Qt']})
+        qt_reported=min(qtversion,qmlversion) if qtversion is not None and qmlversion is not None else None
+        rows.append({'name':'Qt','required':True,'ok':qt_ok,'version':qt_reported,'minimum':MINIMUMS['Qt'],'package':PACKAGES['Qt']})
         add('btop',False)
         add('smartctl',False,args=['--version'],minimum=MINIMUMS['smartctl'])
         nvidia=False
@@ -98,7 +99,9 @@ def main():
             detected='.'.join(map(str,row['version'])) if row['version'] else ''
             minimum=(' ≥ '+'.'.join(map(str,row['minimum']))) if row['minimum'] else ''
             print(f'[{label}] {row["name"]} {detected}{minimum}')
-            if not row['ok']: print('  omarchy pkg add '+row['package'])
+            if not row['ok']:
+                print('  omarchy update' if row['version'] and row['minimum'] and row['version'] < row['minimum']
+                      else '  omarchy pkg add '+row['package'])
         print(('A kötelező összetevők rendelkezésre állnak.' if good else 'A kötelező összetevőket pótolni vagy frissíteni kell; a telepítés leállt.') if language=='hu' else ('Required dependencies are ready.' if good else 'Install/update the required dependencies before continuing.'))
         if any(not row['ok'] and not row['required'] for row in rows):
             print('A választható összetevők hiánya nem akadályozza a telepítést.' if language=='hu' else 'Missing optional dependencies do not block installation.')

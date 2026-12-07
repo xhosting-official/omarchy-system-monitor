@@ -13,6 +13,10 @@ A compact monitor in the existing Omarchy bar, with hardware details and graphs 
 
 Real measurements from the test machine, captured from the installed panel component. See the [capture notes and all four language/theme views](docs/SCREENSHOTS.md).
 
+The compact installed bar view, captured on the test machine at 2× scale:
+
+![Installed compact bar view](docs/screenshots/bar-system.png)
+
 | English · Dark | English · Light |
 | --- | --- |
 | ![English dark panel](docs/screenshots/en-dark.png) | ![English light panel](docs/screenshots/en-light.png) |

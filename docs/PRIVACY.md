@@ -4,7 +4,7 @@
 
 The repository contains only this application, its translations, documentation, tests, installation/update scripts and reviewed panel-only screenshots. It does not contain desktop configuration backups, account credentials, browser profiles, process lists, private notifications, IP addresses, drive serial numbers or raw diagnostic logs.
 
-The four local-machine screenshots show only the System Monitor component. Visible CPU/GPU/drive models, resource-use measurements, generic mount points and PCI bus locations are deliberate parts of the hardware-monitoring UI. They contain no desktop background, other application windows, account names or notification areas. PNG text/EXIF metadata is checked before inclusion.
+The four panel screenshots and the bar crop show only the System Monitor component. Visible CPU/GPU/drive models, resource-use measurements, generic mount points and PCI bus locations are deliberate parts of the hardware-monitoring UI. They contain no desktop background, other application windows, account names or notification areas. PNG text/EXIF metadata is checked before inclusion.
 
 The public repository uses a fresh Git history and the owner's GitHub no-reply author identity. Older development commits are excluded because they may carry personal author metadata; that history is retained in a separate private archive. Only this application is published. No other repository's visibility is changed.
 
@@ -16,7 +16,7 @@ Installation and updates use the public `xhosting-official/omarchy-system-monito
 
 A tároló csak ezt az alkalmazást, a fordításait, dokumentációját, tesztjeit, telepítő- és frissítőfájljait, valamint az ellenőrzött panelképeket tartalmazza. Asztali beállításmentés, belépési adat, böngészőprofil, folyamatlista, privát értesítés, IP-cím, lemezsorozatszám vagy nyers diagnosztikai napló nincs benne.
 
-A négy, helyi gépen készült kép kizárólag a rendszerfigyelő komponensét mutatja. A látható CPU-/GPU-/lemeztípusok, kihasználtsági értékek, általános csatolási pontok és PCI-helyek a rendszerfigyelő szándékosan megjelenített adatai. Háttérkép, más alkalmazásablak, fióknév vagy értesítési terület nem látható. A PNG szöveges és EXIF-metaadatait feltöltés előtt ellenőrizzük.
+A négy panelkép és a felső sáv kivágása kizárólag a rendszerfigyelő komponensét mutatja. A látható CPU-/GPU-/lemeztípusok, kihasználtsági értékek, általános csatolási pontok és PCI-helyek a rendszerfigyelő szándékosan megjelenített adatai. Háttérkép, más alkalmazásablak, fióknév vagy értesítési terület nem látható. A PNG szöveges és EXIF-metaadatait feltöltés előtt ellenőrizzük.
 
 A nyilvános tároló tiszta Git-előzményt és a tulajdonos GitHub no-reply szerzői azonosítóját használja. A régebbi fejlesztői commitok kimaradnak, mert személyes szerzői adatokat tartalmazhatnak; azokat külön privát archívum őrzi. Kizárólag ez az alkalmazás kerül nyilvánosságra. Más tároló láthatósága nem változik.
 

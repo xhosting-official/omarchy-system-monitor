@@ -48,7 +48,7 @@ Item {
 
     IpcHandler {
         target: "xhosting.system-monitor"
-        function updates(): string { return JSON.stringify(root.updateStatus) }
+        function updates(): string { return JSON.stringify(Object.assign({}, root.updateStatus, {automatic: root.automaticUpdates})) }
         function checkUpdates(): void { root.checkUpdates(true) }
     }
 

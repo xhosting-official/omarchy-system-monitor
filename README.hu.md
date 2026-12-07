@@ -13,6 +13,10 @@ Tömör rendszerfigyelő az Omarchy meglévő felső sávjában. A hardveradatok
 
 A tesztgép valós mérései a telepített panelkomponensről rögzítve. A [képek leírása és mind a négy nyelvi/témaváltozat](docs/SCREENSHOTS.md) külön oldalon található.
 
+A telepített rendszerfigyelő tömör nézete a felső sávban, a tesztgépen rögzítve, kétszeres méretben:
+
+![A telepített rendszerfigyelő a felső sávban](docs/screenshots/bar-system.png)
+
 | Magyar · Sötét | Magyar · Világos |
 | --- | --- |
 | ![Magyar sötét panel](docs/screenshots/hu-dark.png) | ![Magyar világos panel](docs/screenshots/hu-light.png) |

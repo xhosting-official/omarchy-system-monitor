@@ -12,7 +12,7 @@ Version **1.2.0**, verified on **7 December 2026**. Exact desktop and hardware v
 | Native integration | Root plugin manifest validated; Omarchy bar preview rendered; native panel summon/hide; saved Hungarian/System preferences; shared collector across the three-monitor desktop |
 | Git-managed installation/update | Native Git clone and manifest validation completed; Hungarian/System settings preserved; installed worktree clean; native updater's up-to-date path passed; app-specific post-update hook installed |
 | Real telemetry | 8 physical cores / 16 threads; driver clock bounds about 419 MHz–5.14 GHz; eight live core clocks; RAPL package/core watts; NVIDIA and AMD metrics; NVMe/USB HDD and additional kernel temperatures |
-| Screenshots | Four complete panel images from the installed component with real two-minute histories, English/Hungarian and light/dark |
+| Screenshots | Actual compact-bar crop and four complete panel images from the installed component with real two-minute histories, English/Hungarian and light/dark |
 | Publication checks | Source files and PNG metadata scanned for private paths, credentials, personal email addresses and IP addresses; fresh-history release export checked separately for Git author metadata |
 
 A live screenshot exposed a limitation of plugin-only reloading: source files and the Python collector were current while nested QML still used the old compiled component. A complete native `omarchy restart shell` corrected the real panel, and the 1.1.1 updater now performs that restart after a changed commit. The physical screen was checked before and after the restart.
@@ -51,7 +51,7 @@ After the final documentation commit is pushed, invoke only `~/.config/omarchy/h
 | Natív integráció | Gyökérmanifest ellenőrzése; Omarchy-sávelőnézet; natív panel megnyitása/becsukása; mentett magyar nyelv és rendszertéma; közös adatgyűjtő a hárommonitoros asztalon |
 | Git-alapú telepítés/frissítés | Natív Git-klónozás és manifestellenőrzés sikeres; a magyar nyelv/rendszertéma megmaradt; a telepített munkapéldány tiszta; a natív frissítő naprakész állapotot kezelő ága sikeres; a saját post-update hook telepítve |
 | Valós mérések | 8 fizikai mag / 16 szál; kb. 419 MHz–5,14 GHz jelentett hardverhatár; nyolc mag aktuális órajele; RAPL-csomag- és magfogyasztás; NVIDIA-/AMD-adatok; NVMe, USB HDD és további kernelhőmérők |
-| Képek | Négy teljes panelkép a telepített komponensről, valós kétperces előzményekkel, magyar/angol nyelven, világos/sötét témával |
+| Képek | Valódi tömör sávkivágás és négy teljes panelkép a telepített komponensről, valós kétperces előzményekkel, magyar/angol nyelven, világos/sötét témával |
 | Publikálási ellenőrzés | Forrásfájlok és PNG-metaadatok vizsgálata privát elérési út, belépési adat, személyes e-mail-cím és IP-cím után; a tiszta kiadási export Git-szerzői adatainak külön ellenőrzése |
 
 A valódi panelképen kiderült, hogy a bővítmény-újratöltés mellett a forrásfájlok és a Python-adatgyűjtő már frissek voltak, a beágyazott QML-nézet mégis a régi lefordított komponensből futott. A teljes, natív `omarchy restart shell` helyreállította a tényleges panelt; az 1.1.1 frissítő módosult commit után ezt automatikusan elvégzi. A képernyőn látható panelt előtte és utána is ellenőriztük.
@@ -65,3 +65,9 @@ A tiszta nyilvános kiadási exportban a `python3 tests/privacy_audit.py --git-h
 A Git-alapú telepítést/frissítést és a post-update hookot kizárólag ennek az alkalmazásnak a tárolójával ellenőrizzük. A teszt nem futtat teljes rendszerfrissítést. A jogosultságot igénylő adatolvasók root tulajdonú másolatok maradnak; a felhasználói Git-frissítés ezeket nem írja felül.
 
 A végső dokumentációs commit feltöltése után kizárólag a `~/.config/omarchy/hooks/post-update.d/80-omarchy-system-monitor-update` hookot futtasd, majd hasonlítsd össze a telepített plugin és a forráspéldány `git rev-parse HEAD` eredményét. Ez tényleges előretekeréses frissítést ellenőriz más asztali hookok futtatása nélkül.
+
+## 1.2.0 preflight and release-check verification / Új ellenőrzések
+
+The dependency tests simulate missing required tools, optional tools, old versions and missing/old QML libraries. They also verify that a failed preflight leaves installation directories untouched and blocks the updater. Release-check tests cover numeric version ordering, daily/manual cache intervals, offline/rate-error behavior, retained known updates, corrupt/future cache timestamps, untrusted redirects and bounded responses. The real QML service was checked with automatic checks off/on, a locked host, and a real GitHub response. The installed service's manual check also completed with daily checks disabled; the previous setting was restored.
+
+A függőségtesztek kötelező és választható eszközök hiányát, régi verziókat és hiányzó/régi QML-könyvtárat vizsgálnak. Ellenőrzik, hogy hibás elővizsgálat mellett nem jönnek létre telepítési könyvtárak, és a frissítő sem indul tovább. A verziókereső tesztjei a számszerű verziósorrendet, a napi/kézi gyorsítótárazást, az offline/lekérdezési hibát, a megtalált új verzió megőrzését, a hibás/jövőbeli gyorsítótárat, idegen átirányítást és korlátozott választ vizsgálják. A valódi QML-szolgáltatást kikapcsolt/bekapcsolt automatikával, zárolt gazdakörnyezettel és valós GitHub-válasszal is kipróbáltuk. A telepített szolgáltatás kézi keresése kikapcsolt napi keresés mellett is lefutott; az eredeti választás vissza lett állítva.
