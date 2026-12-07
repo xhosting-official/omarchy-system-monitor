@@ -63,7 +63,7 @@ cd omarchy-system-monitor
 ./install.sh
 ```
 
-A private repository requires an authorized GitHub account; authenticate with `gh auth login` and `gh auth setup-git` if needed. Public access, when enabled by the owner, requires no account for cloning.
+This repository is public. Cloning and installing it do not require a GitHub account.
 
 The installer validates the root manifest, backs up an existing manual installation and `shell.json`, and uses `omarchy plugin add` to install a Git checkout under `~/.config/omarchy/plugins/xhosting.system-monitor/`. Existing settings are preserved. It adds the widget at the beginning of the bar's right section, installs this app's `post-update` hook, and briefly restarts the Omarchy shell to load fresh QML components. Other widgets and repositories are unaffected.
 

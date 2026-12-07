@@ -63,7 +63,7 @@ cd omarchy-system-monitor
 ./install.sh
 ```
 
-Privát tárolónál jogosult GitHub-fiók szükséges. Ha kell, jelentkezz be a `gh auth login`, majd a `gh auth setup-git` paranccsal. A tulajdonos által nyilvánossá tett tároló klónozásához nem kell fiók.
+A tároló nyilvános. A klónozáshoz és a telepítéshez nem szükséges GitHub-fiók.
 
 A telepítő ellenőrzi a gyökérkönyvtári manifestet, elmenti a meglévő kézi telepítést és a `shell.json` fájlt, majd az `omarchy plugin add` paranccsal Git-munkapéldányt telepít a `~/.config/omarchy/plugins/xhosting.system-monitor/` könyvtárba. A beállításokat megőrzi. A widgetet a sáv jobb oldali részének elejére helyezi, felteszi ennek az alkalmazásnak a rendszerfrissítés utáni hookját, majd röviden újraindítja az Omarchy felületét, hogy a friss QML-komponensek töltődjenek be. A többi widgetet és tárolót nem módosítja.
 
