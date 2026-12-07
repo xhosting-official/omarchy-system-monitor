@@ -26,6 +26,7 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 node tests/test_format.js
 node tests/test_language.js
 python3 tests/visual_matrix.py --output /tmp/omarchy-system-monitor-visual
+python3 tests/service_state.py
 python3 tests/privacy_audit.py
 omarchy plugin validate .
 omarchy agent look plugin .
@@ -71,3 +72,7 @@ A végső dokumentációs commit feltöltése után kizárólag a `~/.config/oma
 The dependency tests simulate missing required tools, optional tools, old versions and missing/old QML libraries. They also verify that a failed preflight leaves installation directories untouched and blocks the updater. Release-check tests cover numeric version ordering, daily/manual cache intervals, offline/rate-error behavior, retained known updates, corrupt/future cache timestamps, untrusted redirects and bounded responses. The real QML service was checked with automatic checks off/on, a locked host, and a real GitHub response. The installed service's manual check also completed with daily checks disabled; the previous setting was restored.
 
 A függőségtesztek kötelező és választható eszközök hiányát, régi verziókat és hiányzó/régi QML-könyvtárat vizsgálnak. Ellenőrzik, hogy hibás elővizsgálat mellett nem jönnek létre telepítési könyvtárak, és a frissítő sem indul tovább. A verziókereső tesztjei a számszerű verziósorrendet, a napi/kézi gyorsítótárazást, az offline/lekérdezési hibát, a megtalált új verzió megőrzését, a hibás/jövőbeli gyorsítótárat, idegen átirányítást és korlátozott választ vizsgálják. A valódi QML-szolgáltatást kikapcsolt/bekapcsolt automatikával, zárolt gazdakörnyezettel és valós GitHub-válasszal is kipróbáltuk. A telepített szolgáltatás kézi keresése kikapcsolt napi keresés mellett is lefutott; az eredeti választás vissza lett állítva.
+
+The native daily-toggle check also caught a stale `barConfig` snapshot in the host service facade. The service now watches its saved setting in `shell.json` directly. `tests/service_state.py` reproduces this case with an intentionally stale host snapshot and an isolated, changing settings file, and verifies the lock guard without making network requests.
+
+A natív napi kapcsoló ellenőrzése az átadott `barConfig` korábbi pillanatképét is kimutatta. A szolgáltatás ezért közvetlenül figyeli a `shell.json` mentett beállítását. A `tests/service_state.py` szándékosan elavult gazdapillanatképpel és elkülönített, változó beállításfájllal reprodukálja ezt az esetet; a zárolási védelmet hálózati kérés nélkül is ellenőrzi.

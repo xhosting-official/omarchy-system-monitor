@@ -1,5 +1,8 @@
 import QtQuick
+import Quickshell
 import Quickshell.Io
+import qs.Commons as Commons
+import "Language.js" as Language
 import "Format.js" as F
 
 Item {
@@ -12,8 +15,14 @@ Item {
     property var updateStatus: ({status: "unknown", available: false})
     property int nextUpdateDelay: 15000
     property bool manualUpdateCheck: false
+    property string configurationPath: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/omarchy/shell.json"
+    Commons.WatchedFile { id: configuration; path: root.configurationPath }
     readonly property bool automaticUpdates: {
-        var layout = shell && shell.barConfig ? shell.barConfig.layout || {} : {}
+        // The host's service facade can hold a previous barConfig snapshot.
+        // Watch the saved preference directly, independently of that snapshot.
+        var saved = Language.parseCatalog(configuration.text)
+        if (configuration.text.trim() && (!saved.bar || !saved.bar.layout)) return false
+        var layout = saved.bar ? saved.bar.layout || {} : {}
         for (var section in layout) {
             var entries = layout[section] || []
             for (var i = 0; i < entries.length; i++)
@@ -31,7 +40,7 @@ Item {
         updateChecker.running = true
     }
 
-    onAutomaticUpdatesChanged: if (!automaticUpdates && !manualUpdateCheck) updateChecker.running = false
+    onAutomaticUpdatesChanged: if (!automaticUpdates && updateChecker && !manualUpdateCheck) updateChecker.running = false
 
     function receiveUpdate(line) {
         if (line.length > 4096) return
