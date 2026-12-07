@@ -10,6 +10,19 @@ m=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(m)
 
 
 class ReleaseCheckTests(unittest.TestCase):
+    def test_request_has_fixed_https_source_and_no_credentials(self):
+        response=Mock(status=200);response.read.return_value=b'{"tag_name":"v1.2.0"}'
+        response.__enter__=Mock(return_value=response);response.__exit__=Mock(return_value=False)
+        with patch.object(m.urllib.request,'build_opener') as opener:
+            opener.return_value.open.return_value=response
+            self.assertEqual(m.fetch_latest('1.1.1'),'1.2.0')
+            request=opener.return_value.open.call_args.args[0]
+            self.assertEqual(request.full_url,m.API)
+            self.assertIsNone(request.get_header('Authorization'))
+            self.assertIsNone(request.get_header('Cookie'))
+            self.assertEqual(request.get_header('User-agent'),'Omarchy-System-Monitor/1.1.1')
+            response.read.assert_called_once_with(m.MAX_BYTES+1)
+
     def test_numeric_version_order_and_no_downgrades(self):
         self.assertGreater(m.version('v1.10.0'),m.version('1.9.9'))
         with tempfile.TemporaryDirectory() as temporary:

@@ -6,7 +6,7 @@ Version **1.2.0**, verified on **7 December 2026**. Exact desktop and hardware v
 
 | Check | Result and scope |
 | --- | --- |
-| Python regression suite | 54 passing tests: physical CPU topology/SMT, clock-source priority and Hz conversion, counter resets, RAPL conversion/wraparound, disk filesystem accounting, sleeping and mixed-state NVIDIA devices, Intel/generic DRM fixtures, translations, manifests and update/restart decisions |
+| Python regression suite | 55 passing tests: physical CPU topology/SMT, clock-source priority and Hz conversion, counter resets, RAPL conversion/wraparound, disk filesystem accounting, sleeping and mixed-state NVIDIA devices, Intel/generic DRM fixtures, translations, manifests and update/restart decisions |
 | JavaScript checks | Passing formatter, frequency units, plain-text tooltip, stable per-GPU history, language normalization and English fallback checks |
 | Complete visual matrix | 259 rendered cases: 41 languages × System/Light/Dark; plus loading, missing readings, sleeping GPU, offline network, stale readings and language-menu and update states in English, Hungarian, Arabic and Simplified Chinese; unsupported-language fallback and live automatic-language changes |
 | Native integration | Root plugin manifest validated; Omarchy bar preview rendered; native panel summon/hide; saved Hungarian/System preferences; shared collector across the three-monitor desktop |
@@ -47,7 +47,7 @@ After the final documentation commit is pushed, invoke only `~/.config/omarchy/h
 
 | Ellenőrzés | Eredmény és hatókör |
 | --- | --- |
-| Python regressziós tesztek | 54 sikeres teszt: fizikai CPU-topológia/SMT, órajelforrások sorrendje és Hz-re váltása, számlálók nullázódása, RAPL-számítás és átfordulás, fájlrendszerek foglaltsága, alvó és vegyes állapotú NVIDIA-eszközök, Intel/általános DRM-tesztadatok, fordítások, manifestek és frissítési/újraindítási döntések |
+| Python regressziós tesztek | 55 sikeres teszt: fizikai CPU-topológia/SMT, órajelforrások sorrendje és Hz-re váltása, számlálók nullázódása, RAPL-számítás és átfordulás, fájlrendszerek foglaltsága, alvó és vegyes állapotú NVIDIA-eszközök, Intel/általános DRM-tesztadatok, fordítások, manifestek és frissítési/újraindítási döntések |
 | JavaScript-ellenőrzések | Sikeres formázási, órajelegység-, szöveges buboréksúgó-, GPU-előzmény-, nyelvfelismerési és angol tartaléknyelvi ellenőrzések |
 | Teljes vizuális mátrix | 259 kirajzolt eset: 41 nyelv × rendszer/világos/sötét téma; továbbá betöltés, hiányzó mérés, alvó GPU, offline hálózat, elavult adat és nyelvmenü, valamint frissítési állapotok angolul, magyarul, arabul és egyszerűsített kínaiul; ismeretlen nyelv és élő automatikus nyelvváltás |
 | Natív integráció | Gyökérmanifest ellenőrzése; Omarchy-sávelőnézet; natív panel megnyitása/becsukása; mentett magyar nyelv és rendszertéma; közös adatgyűjtő a hárommonitoros asztalon |
@@ -77,3 +77,7 @@ A függőségtesztek kötelező és választható eszközök hiányát, régi ve
 The native daily-toggle check caught string booleans saved by the Omarchy CLI: `"false"` must disable checking just like the GUI's boolean `false`. The service watches its saved preference directly, and both the panel and service normalize these representations. `tests/service_state.py` changes an isolated settings file and verifies the lock guard without networking. `node tests/test_preferences.js` also covers malformed values, which fail closed.
 
 A natív napi kapcsoló ellenőrzése kimutatta, hogy az Omarchy parancsa szöveges logikai értéket ment: a `"false"` ugyanúgy tiltja a keresést, mint a grafikus felület logikai `false` értéke. A szolgáltatás közvetlenül figyeli a mentett választást; a panel és a szolgáltatás egyaránt normalizálja a két alakot. A `tests/service_state.py` elkülönített beállításfájl módosításával és hálózat nélkül vizsgálja a kapcsolást/zárolást. A `node tests/test_preferences.js` a hibás értékek biztonságos letiltását is ellenőrzi.
+
+Security review / Biztonsági átnézés: see [SECURITY.md](../SECURITY.md). The release request is checked for its fixed HTTPS address, bounded read and lack of credential/cookie headers. Installed helper files and directories were confirmed root-owned and not writable by ordinary users. The stricter Unix-address-family/namespace profiles were applied to the two existing helpers and their real sensor output checked again.
+
+A biztonsági átnézés kiterjedt a kiadási kérés rögzített HTTPS-címére, korlátozott olvasására és hitelesítési/cookie fejlécek hiányára is. A telepített rendszerszintű fájlok/könyvtárak root tulajdonúak, normál felhasználó által nem írhatók. A két meglévő olvasón alkalmaztuk a szigorúbb Unix-címtér-/névtérprofilt, és ismét ellenőriztük a valódi érzékelőadatokat.
