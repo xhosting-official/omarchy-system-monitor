@@ -4,6 +4,9 @@ Versions use **major.minor.patch / főverzió.újfunkció.javítás**.
 
 ## 1.2.0
 
+- Hardened optional root readers with Unix-only sockets and restricted namespace creation; documented security boundaries.
+- A külön rendszergazdai olvasók csak Unix-socketet használhatnak, névtér-létrehozásuk korlátozott; a biztonsági határok dokumentálva.
+
 - Read-only dependency preflight with required minimum versions, optional hardware tools, package hints and Hungarian/English/JSON reports. Installation and updates stop before changing files when required checks fail.
 - Optional daily, cached GitHub release checks; manual checks, an available-version indicator in the bar and panel, and no automatic code installation by the checker.
 - All 41 interface catalogs cover the new controls; regression tests cover missing/old dependencies, offline/error responses, numeric version ordering, caching and safe response handling.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Integration check: live preferences override a stale host snapshot; no network."""
+"""Integration check: saved GUI/CLI preferences and lock guard; no network."""
 import json
 import os
 from pathlib import Path
@@ -16,8 +16,8 @@ def main():
             if path.name!='shell.qml':(directory/path.name).symlink_to(path,target_is_directory=path.is_dir())
         (directory/'Monitor').symlink_to(ROOT/'plugin',target_is_directory=True)
         settings=directory/'settings.json'
-        off={'bar':{'layout':{'right':[{'id':'xhosting.system-monitor','automaticUpdates':False}]}}}
-        on={'bar':{'layout':{'right':[{'id':'xhosting.system-monitor','automaticUpdates':True}]}}}
+        off={'bar':{'layout':{'right':[{'id':'xhosting.system-monitor','automaticUpdates':'false'}]}}}
+        on={'bar':{'layout':{'right':[{'id':'xhosting.system-monitor','automaticUpdates':'true'}]}}}
         settings.write_text(json.dumps(off))
         qml='''import QtQuick
 import Quickshell
@@ -58,7 +58,7 @@ ShellRoot {
         log=result.stdout+result.stderr
         if result.returncode or 'SERVICE_OK' not in log or any(term in log for term in ['SERVICE_ERROR','TypeError','ReferenceError','Binding loop']):
             print(log);raise SystemExit(1)
-        print('Service integration passed: saved daily-check toggle, stale host facade and lock guard; no network requests.')
+        print('Service integration passed: saved CLI string preferences and lock guard; no network requests.')
 
 
 if __name__=='__main__':main()

@@ -2,7 +2,7 @@
 
 **Community plugin for Omarchy Linux. Tested: Omarchy 4.6.0 · Hyprland 0.57.2 · Quickshell 0.3.2 · Qt 6.12.1.**
 
-**Created with ChatGPT and OpenAI Codex. Contains AI-generated/AI-assisted code, translations and documentation. MIT licensed.** [AI provenance](AI_DISCLOSURE.md) · [Compatibility](docs/COMPATIBILITY.md) · [Testing](docs/TESTING.md) · [Screenshots](docs/SCREENSHOTS.md) · [Changelog](CHANGELOG.md)
+**Created with ChatGPT and OpenAI Codex. Contains AI-generated/AI-assisted code, translations and documentation. MIT licensed.** [AI provenance](AI_DISCLOSURE.md) · [Compatibility](docs/COMPATIBILITY.md) · [Testing](docs/TESTING.md) · [Screenshots](docs/SCREENSHOTS.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 
 [Magyar dokumentáció](README.hu.md)

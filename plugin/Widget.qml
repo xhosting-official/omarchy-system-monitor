@@ -4,6 +4,7 @@ import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
 import "Format.js" as F
+import "Preferences.js" as Preferences
 
 BarWidget {
     id: root
@@ -17,7 +18,7 @@ BarWidget {
     property var snapshot: monitorService ? monitorService.snapshot : ({})
     property var history: monitorService ? monitorService.history : []
     property var updateStatus: monitorService ? monitorService.updateStatus || ({status: "unknown"}) : ({status: "unknown"})
-    readonly property bool automaticUpdates: setting("automaticUpdates", true) !== false
+    readonly property bool automaticUpdates: Preferences.automaticChecks(setting("automaticUpdates", true))
     property bool popupOpen: false
     readonly property bool opened: popupOpen
     property string selectedTheme: ""

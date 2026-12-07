@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Commons as Commons
 import "Language.js" as Language
+import "Preferences.js" as Preferences
 import "Format.js" as F
 
 Item {
@@ -18,15 +19,15 @@ Item {
     property string configurationPath: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/omarchy/shell.json"
     Commons.WatchedFile { id: configuration; path: root.configurationPath }
     readonly property bool automaticUpdates: {
-        // The host's service facade can hold a previous barConfig snapshot.
-        // Watch the saved preference directly, independently of that snapshot.
+        // Watch our saved preference directly; accept both GUI booleans and
+        // the string values written by the native Omarchy CLI.
         var saved = Language.parseCatalog(configuration.text)
         if (configuration.text.trim() && (!saved.bar || !saved.bar.layout)) return false
         var layout = saved.bar ? saved.bar.layout || {} : {}
         for (var section in layout) {
             var entries = layout[section] || []
             for (var i = 0; i < entries.length; i++)
-                if (entries[i] && entries[i].id === "xhosting.system-monitor") return entries[i].automaticUpdates !== false
+                if (entries[i] && entries[i].id === "xhosting.system-monitor") return Preferences.automaticChecks(entries[i].automaticUpdates)
         }
         return true
     }

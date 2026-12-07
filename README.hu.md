@@ -2,7 +2,7 @@
 
 **Közösségi bővítmény Omarchy Linuxhoz. Tesztelve: Omarchy 4.6.0 · Hyprland 0.57.2 · Quickshell 0.3.2 · Qt 6.12.1.**
 
-**ChatGPT és OpenAI Codex közreműködésével készült, MI-vel készített kódot, fordításokat és dokumentációt tartalmaz. MIT licenc.** [Eredet és MI-jelölés](AI_DISCLOSURE.md) · [Kompatibilitás](docs/COMPATIBILITY.md) · [Tesztelés](docs/TESTING.md) · [Képek](docs/SCREENSHOTS.md) · [Változások](CHANGELOG.md)
+**ChatGPT és OpenAI Codex közreműködésével készült, MI-vel készített kódot, fordításokat és dokumentációt tartalmaz. MIT licenc.** [Eredet és MI-jelölés](AI_DISCLOSURE.md) · [Kompatibilitás](docs/COMPATIBILITY.md) · [Tesztelés](docs/TESTING.md) · [Képek](docs/SCREENSHOTS.md) · [Változások](CHANGELOG.md) · [Biztonság](SECURITY.md)
 
 
 [English documentation](README.md)

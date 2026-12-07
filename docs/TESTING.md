@@ -25,6 +25,7 @@ Reproduce the checks from the repository root:
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 node tests/test_format.js
 node tests/test_language.js
+node tests/test_preferences.js
 python3 tests/visual_matrix.py --output /tmp/omarchy-system-monitor-visual
 python3 tests/service_state.py
 python3 tests/privacy_audit.py
@@ -73,6 +74,6 @@ The dependency tests simulate missing required tools, optional tools, old versio
 
 A függőségtesztek kötelező és választható eszközök hiányát, régi verziókat és hiányzó/régi QML-könyvtárat vizsgálnak. Ellenőrzik, hogy hibás elővizsgálat mellett nem jönnek létre telepítési könyvtárak, és a frissítő sem indul tovább. A verziókereső tesztjei a számszerű verziósorrendet, a napi/kézi gyorsítótárazást, az offline/lekérdezési hibát, a megtalált új verzió megőrzését, a hibás/jövőbeli gyorsítótárat, idegen átirányítást és korlátozott választ vizsgálják. A valódi QML-szolgáltatást kikapcsolt/bekapcsolt automatikával, zárolt gazdakörnyezettel és valós GitHub-válasszal is kipróbáltuk. A telepített szolgáltatás kézi keresése kikapcsolt napi keresés mellett is lefutott; az eredeti választás vissza lett állítva.
 
-The native daily-toggle check also caught a stale `barConfig` snapshot in the host service facade. The service now watches its saved setting in `shell.json` directly. `tests/service_state.py` reproduces this case with an intentionally stale host snapshot and an isolated, changing settings file, and verifies the lock guard without making network requests.
+The native daily-toggle check caught string booleans saved by the Omarchy CLI: `"false"` must disable checking just like the GUI's boolean `false`. The service watches its saved preference directly, and both the panel and service normalize these representations. `tests/service_state.py` changes an isolated settings file and verifies the lock guard without networking. `node tests/test_preferences.js` also covers malformed values, which fail closed.
 
-A natív napi kapcsoló ellenőrzése az átadott `barConfig` korábbi pillanatképét is kimutatta. A szolgáltatás ezért közvetlenül figyeli a `shell.json` mentett beállítását. A `tests/service_state.py` szándékosan elavult gazdapillanatképpel és elkülönített, változó beállításfájllal reprodukálja ezt az esetet; a zárolási védelmet hálózati kérés nélkül is ellenőrzi.
+A natív napi kapcsoló ellenőrzése kimutatta, hogy az Omarchy parancsa szöveges logikai értéket ment: a `"false"` ugyanúgy tiltja a keresést, mint a grafikus felület logikai `false` értéke. A szolgáltatás közvetlenül figyeli a mentett választást; a panel és a szolgáltatás egyaránt normalizálja a két alakot. A `tests/service_state.py` elkülönített beállításfájl módosításával és hálózat nélkül vizsgálja a kapcsolást/zárolást. A `node tests/test_preferences.js` a hibás értékek biztonságos letiltását is ellenőrzi.
