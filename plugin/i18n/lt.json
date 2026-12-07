@@ -30,5 +30,13 @@
   "gpu.clients": "DRM klientai",
   "swap": "Sukeitimo sritis",
   "cpu.topology": "Fiziniai branduoliai: %1 · gijos: %2",
-  "cpu.limits": "Dažnis: min. %1 · maks. %2"
+  "cpu.limits": "Dažnis: min. %1 · maks. %2",
+  "updates.available": "Yra atnaujinimas: %1",
+  "updates.current": "Įdiegta naujausia versija.",
+  "updates.error": "Nepavyko patikrinti atnaujinimų.",
+  "updates.unknown": "Atnaujinimai dar netikrinti.",
+  "updates.check": "Tikrinti dabar",
+  "updates.auto": "Kasdien",
+  "updates.notice": "Tikrina GitHub kartą per dieną. Atnaujinimai automatiškai nediegiami.",
+  "updates.checking": "Tikrinami atnaujinimai…"
 }

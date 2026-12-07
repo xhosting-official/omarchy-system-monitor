@@ -30,5 +30,13 @@
   "gpu.clients": "DRM clients",
   "swap": "Swap",
   "cpu.topology": "%1 physical cores · %2 threads",
-  "cpu.limits": "Clock range: min. %1 · max. %2"
+  "cpu.limits": "Clock range: min. %1 · max. %2",
+  "updates.available": "Update available: %1",
+  "updates.current": "The latest release is installed.",
+  "updates.error": "Unable to check for updates.",
+  "updates.unknown": "Updates have not been checked yet.",
+  "updates.check": "Check now",
+  "updates.auto": "Daily checks",
+  "updates.notice": "Checks GitHub once a day. Updates are not installed automatically.",
+  "updates.checking": "Checking for updates…"
 }

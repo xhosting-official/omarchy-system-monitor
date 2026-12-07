@@ -2,6 +2,16 @@
 
 Versions use **major.minor.patch / főverzió.újfunkció.javítás**.
 
+## 1.2.0
+
+- Read-only dependency preflight with required minimum versions, optional hardware tools, package hints and Hungarian/English/JSON reports. Installation and updates stop before changing files when required checks fail.
+- Optional daily, cached GitHub release checks; manual checks, an available-version indicator in the bar and panel, and no automatic code installation by the checker.
+- All 41 interface catalogs cover the new controls; regression tests cover missing/old dependencies, offline/error responses, numeric version ordering, caching and safe response handling.
+
+- Csak olvasó függőségellenőrzés minimumverziókkal, választható hardveres eszközökkel, csomagjavaslatokkal és magyar/angol/JSON-jelentéssel. Kötelező összetevő hibájánál fájlmódosítás előtt leáll a telepítés/frissítés.
+- Kikapcsolható napi, gyorsítótárazott GitHub-verziókeresés; kézi keresés és újverzió-jelzés a sávban és a panelen. A kereső nem telepít automatikusan.
+- Az új kezelőszervek mind a 41 nyelven elérhetők; regressziós ellenőrzés készült a hiányzó/régi összetevőkre, offline/hibás válaszokra, számszerű verziósorrendre, gyorsítótárra és korlátozott válaszkezelésre.
+
 ## 1.1.1
 
 - Fix stale panel code after a plugin update: installation and changed-commit updates now use a full native Omarchy shell restart.

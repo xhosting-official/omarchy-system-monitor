@@ -47,6 +47,9 @@ Number formatting and text direction follow the selected language using Qt's loc
 
 ## Requirements
 
+The installer checks required commands and minimum versions **before changing any files**, and reports optional tools separately. Run `./check-dependencies.sh` for a read-only report (`--language en`, `--language hu`, or `--json`). No missing core packages are installed silently. See the [complete dependency table](docs/DEPENDENCIES.md).
+
+
 - Omarchy with its Quickshell-based shell and plugin API. Verified on **Omarchy 4.6.0**.
 - Python 3 and `lsblk`, normally included with Omarchy.
 - NVIDIA metrics: a working NVIDIA driver and `nvidia-smi`.
@@ -108,9 +111,17 @@ The **Update** button runs the supplied updater, which uses Omarchy's native plu
 ~/.config/omarchy/plugins/xhosting.system-monitor/update.sh
 ```
 
-The installed `post-update` hook also runs this app's update after `omarchy update`, fetching only `xhosting-official/omarchy-system-monitor`. It uses fast-forward updates and Omarchy's manifest validation. Network access occurs on these requested updates, not on a background polling schedule. Local Git changes are preserved by refusing conflicting updates.
+The installed `post-update` hook also runs this app's update after `omarchy update`, fetching only `xhosting-official/omarchy-system-monitor`. It uses fast-forward updates and Omarchy's manifest validation. Git downloads occur only for requested installation/update actions. The separate optional version check is described below. Local Git changes are preserved by refusing conflicting updates.
 
 A command-line update restarts the shell when the installed Git commit changes. To reload an interface whose files are already up to date, use `./update.sh --reload` from a checkout, or click **Update**. The native `omarchy restart shell` command respects the session lock; if it refuses a restart, unlock the desktop and repeat `./update.sh --reload`. Restarting preserves the language/theme settings; the in-memory graphs start collecting again.
+
+### Available-update indicator
+
+Daily version checks are **enabled by default** and can be disabled with **Daily checks** in the panel. **Check now** performs a manual check, even when daily checks are off. When a newer stable release exists, the bar gains **↑ vX.Y.Z** and the details panel displays its version. The **Update** button applies the update through Omarchy.
+
+Checks contact only the fixed GitHub latest-release API over HTTPS, without authentication, normally once per 24 hours. Results and failed attempts are cached across restarts; manual requests have a 60-second minimum interval. An unreachable API, rate limit or invalid response is shown as a check failure, never as proof that the app is up to date. A previously discovered newer version remains indicated if a later request fails. No code is downloaded or installed by the checker, no hardware readings are sent, and checking pauses while the session is locked. The cache contains only release versions, timestamps and check state under `~/.cache/omarchy-system-monitor/updates.json`.
+
+The automatic setting is saved as `automaticUpdates`; command-line control: `omarchy bar set xhosting.system-monitor automaticUpdates false` (or `true`).
 
 The privileged SMART and power readers are installed as root-owned copies. If their code changes, refresh the relevant copy with `sudo ./install-smart.sh` or `sudo ./install-power.sh` from an updated checkout. User-level Git updates do not silently replace privileged code.
 

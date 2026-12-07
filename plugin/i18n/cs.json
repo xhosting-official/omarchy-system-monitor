@@ -30,5 +30,13 @@
   "gpu.clients": "Klienti DRM",
   "swap": "Odkládací prostor",
   "cpu.topology": "Fyzická jádra: %1 · vlákna: %2",
-  "cpu.limits": "Frekvence: min. %1 · max. %2"
+  "cpu.limits": "Frekvence: min. %1 · max. %2",
+  "updates.available": "Dostupná aktualizace: %1",
+  "updates.current": "Je nainstalována nejnovější verze.",
+  "updates.error": "Aktualizace se nepodařilo ověřit.",
+  "updates.unknown": "Aktualizace zatím nebyly ověřeny.",
+  "updates.check": "Ověřit nyní",
+  "updates.auto": "Denní kontrola",
+  "updates.notice": "Kontroluje GitHub jednou denně. Aktualizace se neinstalují automaticky.",
+  "updates.checking": "Kontrola aktualizací…"
 }

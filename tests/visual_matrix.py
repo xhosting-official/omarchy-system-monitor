@@ -52,6 +52,8 @@ def fixtures():
         gpu.update({'id':f'0000:0{i+2}:00.0','kind':vendor.lower(),'vendor':vendor,'name':f'Example {vendor} GPU','usage':20+i*10})
         states['many-gpus']['gpus'].append(gpu)
     states['language-menu']=copy.deepcopy(base)
+    for name in ['updates-current','updates-error','updates-checking','updates-off']:
+        states[name]=copy.deepcopy(base)
     return states
 
 
@@ -80,7 +82,8 @@ def main():
            for code in languages for theme in ['system','light','dark']]
     cases += [{'language':code,'expected':code,'theme':theme,'scenario':scenario}
               for code in ['en','hu','ar','zh-CN'] for theme in ['system','light','dark']
-              for scenario in ['loading','missing','sleeping','offline','stale','many-gpus','language-menu']]
+              for scenario in ['loading','missing','sleeping','offline','stale','many-gpus','language-menu',
+                               'updates-current','updates-error','updates-checking','updates-off']]
     cases += [{'language':'xx-YY','expected':'en','theme':'dark','scenario':'live'}]
     cases += [{'language':'system','system':code,'expected':expected,'theme':'dark','scenario':'live'}
               for code,expected in [('hu','hu'),('de','de'),('xx-YY','en')]]
@@ -157,6 +160,11 @@ ShellRoot {
         details.snapshot = root.fixtures[root.current.scenario]
         details.history = root.current.scenario === "loading" ? [] : root.history(details.snapshot)
         details.stale = root.current.scenario === "stale"
+        details.automaticUpdates = root.current.scenario !== "updates-off"
+        var updateState = root.current.scenario.replace("updates-", "")
+        details.updateStatus = ["current", "error", "checking"].indexOf(updateState) !== -1
+          ? {status:updateState,available:false} : updateState === "off" ? {status:"unknown",available:false}
+          : {status:"available",available:true,latest:"9.9.9"}
       }
       if (root.phase === 2 && root.current.scenario === "language-menu") {
         var picker = findPicker(details)

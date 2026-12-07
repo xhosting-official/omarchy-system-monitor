@@ -30,5 +30,13 @@
   "gpu.clients": "Klien DRM",
   "swap": "Swap",
   "cpu.topology": "%1 inti fisik · %2 thread",
-  "cpu.limits": "Frekuensi: min. %1 · maks. %2"
+  "cpu.limits": "Frekuensi: min. %1 · maks. %2",
+  "updates.available": "Pembaruan tersedia: %1",
+  "updates.current": "Versi terbaru sudah terpasang.",
+  "updates.error": "Tidak dapat memeriksa pembaruan.",
+  "updates.unknown": "Pembaruan belum diperiksa.",
+  "updates.check": "Periksa sekarang",
+  "updates.auto": "Setiap hari",
+  "updates.notice": "Memeriksa GitHub sekali sehari. Pembaruan tidak dipasang otomatis.",
+  "updates.checking": "Memeriksa pembaruan…"
 }

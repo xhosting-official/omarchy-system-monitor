@@ -30,5 +30,13 @@
   "gpu.clients": "Clientes DRM",
   "swap": "Memória de troca",
   "cpu.topology": "%1 núcleos físicos · %2 threads",
-  "cpu.limits": "Frequência: mín. %1 · máx. %2"
+  "cpu.limits": "Frequência: mín. %1 · máx. %2",
+  "updates.available": "Atualização disponível: %1",
+  "updates.current": "A versão mais recente está instalada.",
+  "updates.error": "Não foi possível procurar atualizações.",
+  "updates.unknown": "Ainda não foram procuradas atualizações.",
+  "updates.check": "Verificar agora",
+  "updates.auto": "Diariamente",
+  "updates.notice": "Consulta o GitHub uma vez por dia. Não instala atualizações automaticamente.",
+  "updates.checking": "A procurar atualizações…"
 }

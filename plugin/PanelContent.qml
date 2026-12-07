@@ -12,6 +12,8 @@ Column {
     property bool stale: false
     property string themeMode: "system"
     property string languageMode: "system"
+    property var updateStatus: ({status: "unknown"})
+    property bool automaticUpdates: true
     readonly property color backgroundColor: appearance.background
     readonly property color foreground: appearance.foreground
     readonly property color accent: appearance.accent
@@ -23,6 +25,8 @@ Column {
     signal themeRequested(string mode)
     signal languageRequested(string code)
     signal updateRequested()
+    signal checkUpdatesRequested()
+    signal automaticUpdatesRequested(bool enabled)
     spacing: Style.space(13)
     LayoutMirroring.enabled: strings.rightToLeft
     LayoutMirroring.childrenInherit: true
@@ -403,5 +407,36 @@ Column {
             foreground: root.foreground; accent: root.accent
             onClicked: root.updateRequested()
         }
+    }
+    PanelLabel {
+        width: parent.width
+        text: root.updateStatus.available ? strings.t("updates.available").arg(root.updateStatus.latest)
+            : strings.t("updates." + (["current", "error", "checking"].indexOf(root.updateStatus.status) !== -1 ? root.updateStatus.status : "unknown"))
+        color: root.updateStatus.available ? root.accent : root.foreground
+        font.bold: !!root.updateStatus.available
+        font.pixelSize: Style.font.caption
+        wrapMode: Text.Wrap
+    }
+    Row {
+        width: parent.width
+        spacing: Style.space(8)
+        Button {
+            width: (parent.width - parent.spacing) / 2
+            text: strings.t("updates.check")
+            foreground: root.foreground; accent: root.accent
+            onClicked: root.checkUpdatesRequested()
+        }
+        Button {
+            width: (parent.width - parent.spacing) / 2
+            text: (root.automaticUpdates ? "✓ " : "") + strings.t("updates.auto")
+            foreground: root.foreground; accent: root.accent
+            onClicked: root.automaticUpdatesRequested(!root.automaticUpdates)
+        }
+    }
+    PanelLabel {
+        width: parent.width
+        text: strings.t("updates.notice")
+        opacity: 0.65; font.pixelSize: Style.font.caption
+        wrapMode: Text.Wrap
     }
 }

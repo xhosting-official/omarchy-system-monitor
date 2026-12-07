@@ -30,5 +30,13 @@
   "gpu.clients": "Klijenti DRM",
   "swap": "Spazju ta’ skambju",
   "cpu.topology": "Qlub fiżiċi: %1 · threads: %2",
-  "cpu.limits": "Frekwenza: min. %1 · mass. %2"
+  "cpu.limits": "Frekwenza: min. %1 · mass. %2",
+  "updates.available": "Aġġornament disponibbli: %1",
+  "updates.current": "L-aħħar verżjoni hija installata.",
+  "updates.error": "Ma setgħux jiġu ċċekkjati l-aġġornamenti.",
+  "updates.unknown": "L-aġġornamenti għadhom ma ġewx iċċekkjati.",
+  "updates.check": "Iċċekkja issa",
+  "updates.auto": "Kuljum",
+  "updates.notice": "Jiċċekkja GitHub darba kuljum. Ma jinstallax aġġornamenti awtomatikament.",
+  "updates.checking": "Qed jiċċekkja l-aġġornamenti…"
 }

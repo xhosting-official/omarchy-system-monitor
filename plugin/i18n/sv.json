@@ -30,5 +30,13 @@
   "gpu.clients": "DRM-klienter",
   "swap": "Växlingsutrymme",
   "cpu.topology": "%1 fysiska kärnor · %2 trådar",
-  "cpu.limits": "Klockfrekvens: min. %1 · max. %2"
+  "cpu.limits": "Klockfrekvens: min. %1 · max. %2",
+  "updates.available": "Uppdatering tillgänglig: %1",
+  "updates.current": "Den senaste versionen är installerad.",
+  "updates.error": "Det gick inte att söka efter uppdateringar.",
+  "updates.unknown": "Uppdateringar har inte kontrollerats ännu.",
+  "updates.check": "Sök nu",
+  "updates.auto": "Dagligen",
+  "updates.notice": "Kontrollerar GitHub en gång om dagen. Installerar inte uppdateringar automatiskt.",
+  "updates.checking": "Söker efter uppdateringar…"
 }

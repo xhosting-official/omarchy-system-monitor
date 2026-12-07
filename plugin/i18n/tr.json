@@ -30,5 +30,13 @@
   "gpu.clients": "DRM istemcileri",
   "swap": "Takas alanı",
   "cpu.topology": "%1 fiziksel çekirdek · %2 iş parçacığı",
-  "cpu.limits": "Saat hızı: en az %1 · en çok %2"
+  "cpu.limits": "Saat hızı: en az %1 · en çok %2",
+  "updates.available": "Güncelleme mevcut: %1",
+  "updates.current": "En son sürüm yüklü.",
+  "updates.error": "Güncellemeler denetlenemedi.",
+  "updates.unknown": "Güncellemeler henüz denetlenmedi.",
+  "updates.check": "Şimdi denetle",
+  "updates.auto": "Her gün",
+  "updates.notice": "GitHub günde bir kez denetlenir. Güncellemeler otomatik yüklenmez.",
+  "updates.checking": "Güncellemeler denetleniyor…"
 }

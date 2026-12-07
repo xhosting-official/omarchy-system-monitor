@@ -30,5 +30,13 @@
   "gpu.clients": "DRM-kliendid",
   "swap": "Saaleala",
   "cpu.topology": "Füüsilisi tuumi: %1 · lõimi: %2",
-  "cpu.limits": "Taktsagedus: min %1 · max %2"
+  "cpu.limits": "Taktsagedus: min %1 · max %2",
+  "updates.available": "Saadaval on uuendus: %1",
+  "updates.current": "Uusim versioon on paigaldatud.",
+  "updates.error": "Uuendusi ei saa kontrollida.",
+  "updates.unknown": "Uuendusi pole veel kontrollitud.",
+  "updates.check": "Kontrolli kohe",
+  "updates.auto": "Iga päev",
+  "updates.notice": "Kontrollib GitHubi kord päevas. Uuendusi ei paigaldata automaatselt.",
+  "updates.checking": "Uuenduste kontrollimine…"
 }

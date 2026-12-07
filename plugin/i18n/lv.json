@@ -30,5 +30,13 @@
   "gpu.clients": "DRM klienti",
   "swap": "Maiņvieta",
   "cpu.topology": "Fiziskie kodoli: %1 · pavedieni: %2",
-  "cpu.limits": "Frekvence: min. %1 · maks. %2"
+  "cpu.limits": "Frekvence: min. %1 · maks. %2",
+  "updates.available": "Pieejams atjauninājums: %1",
+  "updates.current": "Ir instalēta jaunākā versija.",
+  "updates.error": "Neizdevās pārbaudīt atjauninājumus.",
+  "updates.unknown": "Atjauninājumi vēl nav pārbaudīti.",
+  "updates.check": "Pārbaudīt tagad",
+  "updates.auto": "Katru dienu",
+  "updates.notice": "Pārbauda GitHub reizi dienā. Atjauninājumi netiek instalēti automātiski.",
+  "updates.checking": "Pārbauda atjauninājumus…"
 }

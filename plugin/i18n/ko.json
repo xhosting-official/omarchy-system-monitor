@@ -30,5 +30,13 @@
   "gpu.clients": "DRM 클라이언트",
   "swap": "스왑",
   "cpu.topology": "물리 코어 %1개 · 스레드 %2개",
-  "cpu.limits": "클럭: 최소 %1 · 최대 %2"
+  "cpu.limits": "클럭: 최소 %1 · 최대 %2",
+  "updates.available": "업데이트 사용 가능: %1",
+  "updates.current": "최신 버전이 설치되어 있습니다.",
+  "updates.error": "업데이트를 확인할 수 없습니다.",
+  "updates.unknown": "아직 업데이트를 확인하지 않았습니다.",
+  "updates.check": "지금 확인",
+  "updates.auto": "매일 확인",
+  "updates.notice": "하루에 한 번 GitHub를 확인합니다. 업데이트를 자동으로 설치하지 않습니다.",
+  "updates.checking": "업데이트 확인 중…"
 }

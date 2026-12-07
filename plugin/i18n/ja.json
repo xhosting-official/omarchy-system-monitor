@@ -30,5 +30,13 @@
   "gpu.clients": "DRM クライアント",
   "swap": "スワップ",
   "cpu.topology": "物理コア数：%1 · スレッド数：%2",
-  "cpu.limits": "クロック周波数：最小 %1 · 最大 %2"
+  "cpu.limits": "クロック周波数：最小 %1 · 最大 %2",
+  "updates.available": "更新があります：%1",
+  "updates.current": "最新バージョンがインストールされています。",
+  "updates.error": "更新を確認できませんでした。",
+  "updates.unknown": "更新はまだ確認されていません。",
+  "updates.check": "今すぐ確認",
+  "updates.auto": "毎日確認",
+  "updates.notice": "1日1回 GitHub を確認します。更新は自動でインストールしません。",
+  "updates.checking": "更新を確認中…"
 }

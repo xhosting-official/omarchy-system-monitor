@@ -30,5 +30,13 @@
   "gpu.clients": "Máy khách DRM",
   "swap": "Bộ nhớ hoán đổi",
   "cpu.topology": "%1 nhân vật lý · %2 luồng",
-  "cpu.limits": "Xung nhịp: tối thiểu %1 · tối đa %2"
+  "cpu.limits": "Xung nhịp: tối thiểu %1 · tối đa %2",
+  "updates.available": "Có bản cập nhật: %1",
+  "updates.current": "Đã cài đặt phiên bản mới nhất.",
+  "updates.error": "Không thể kiểm tra cập nhật.",
+  "updates.unknown": "Chưa kiểm tra cập nhật.",
+  "updates.check": "Kiểm tra ngay",
+  "updates.auto": "Hằng ngày",
+  "updates.notice": "Kiểm tra GitHub mỗi ngày một lần. Không tự động cài đặt bản cập nhật.",
+  "updates.checking": "Đang kiểm tra cập nhật…"
 }

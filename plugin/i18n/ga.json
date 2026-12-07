@@ -30,5 +30,13 @@
   "gpu.clients": "Cliaint DRM",
   "swap": "Spás babhtála",
   "cpu.topology": "Croíthe fisiciúla: %1 · snáitheanna: %2",
-  "cpu.limits": "Minicíocht: íos. %1 · uas. %2"
+  "cpu.limits": "Minicíocht: íos. %1 · uas. %2",
+  "updates.available": "Nuashonrú ar fáil: %1",
+  "updates.current": "Tá an leagan is déanaí suiteáilte.",
+  "updates.error": "Ní féidir nuashonruithe a sheiceáil.",
+  "updates.unknown": "Níor seiceáladh nuashonruithe fós.",
+  "updates.check": "Seiceáil anois",
+  "updates.auto": "Gach lá",
+  "updates.notice": "Seiceálann sé GitHub uair sa lá. Ní shuiteáiltear nuashonruithe go huathoibríoch.",
+  "updates.checking": "Nuashonruithe á seiceáil…"
 }

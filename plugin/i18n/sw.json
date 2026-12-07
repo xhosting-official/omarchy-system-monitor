@@ -30,5 +30,13 @@
   "gpu.clients": "Wateja wa DRM",
   "swap": "Nafasi ya kubadilishana",
   "cpu.topology": "Viini halisi: %1 · nyuzi: %2",
-  "cpu.limits": "Masafa: chini %1 · juu %2"
+  "cpu.limits": "Masafa: chini %1 · juu %2",
+  "updates.available": "Sasisho linapatikana: %1",
+  "updates.current": "Toleo jipya zaidi limesakinishwa.",
+  "updates.error": "Imeshindwa kukagua masasisho.",
+  "updates.unknown": "Masasisho bado hayajakaguliwa.",
+  "updates.check": "Kagua sasa",
+  "updates.auto": "Kila siku",
+  "updates.notice": "Hukagua GitHub mara moja kwa siku. Haisakinishi masasisho kiotomatiki.",
+  "updates.checking": "Inakagua masasisho…"
 }

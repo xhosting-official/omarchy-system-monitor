@@ -30,5 +30,13 @@
   "gpu.clients": "Klienci DRM",
   "swap": "Pamięć wymiany",
   "cpu.topology": "Rdzenie fizyczne: %1 · wątki: %2",
-  "cpu.limits": "Taktowanie: min. %1 · maks. %2"
+  "cpu.limits": "Taktowanie: min. %1 · maks. %2",
+  "updates.available": "Dostępna aktualizacja: %1",
+  "updates.current": "Zainstalowano najnowszą wersję.",
+  "updates.error": "Nie można sprawdzić aktualizacji.",
+  "updates.unknown": "Nie sprawdzono jeszcze aktualizacji.",
+  "updates.check": "Sprawdź teraz",
+  "updates.auto": "Codziennie",
+  "updates.notice": "Sprawdza GitHub raz dziennie. Nie instaluje aktualizacji automatycznie.",
+  "updates.checking": "Sprawdzanie aktualizacji…"
 }

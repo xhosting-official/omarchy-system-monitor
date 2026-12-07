@@ -47,6 +47,9 @@ A számformázás és az írásirány a kiválasztott nyelvhez igazodik a Qt ter
 
 ## Követelmények
 
+A telepítő **fájlmódosítás előtt** ellenőrzi a kötelező parancsokat és minimumverziókat, a választható eszközöket külön jelzi. A `./check-dependencies.sh` csak olvasó jelentést ad (`--language hu`, `--language en` vagy `--json`). A hiányzó alapcsomagokat nem telepíti csendben. [Részletes függőségtáblázat](docs/DEPENDENCIES.md).
+
+
 - Quickshell-alapú Omarchy a hozzá tartozó bővítménykezelővel. Ellenőrizve: **Omarchy 4.6.0**.
 - Python 3 és `lsblk`; ezek általában az Omarchy részei.
 - NVIDIA-adatokhoz működő NVIDIA-illesztőprogram és `nvidia-smi`.
@@ -108,9 +111,17 @@ A részletes nézet **Frissítés** gombja a mellékelt frissítőt indítja, am
 ~/.config/omarchy/plugins/xhosting.system-monitor/update.sh
 ```
 
-A telepített `post-update` hook az `omarchy update` után ennek az alkalmazásnak a frissítését is lefuttatja, kizárólag az `xhosting-official/omarchy-system-monitor` tárolóból. Gyors előretekerést és az Omarchy manifestellenőrzését használja. Hálózati hozzáférés csak az így kért frissítéskor történik, rendszeres háttérlekérdezés nincs. Ütköző helyi Git-módosítás esetén nem írja felül a munkát.
+A telepített `post-update` hook az `omarchy update` után ennek az alkalmazásnak a frissítését is lefuttatja, kizárólag az `xhosting-official/omarchy-system-monitor` tárolóból. Gyors előretekerést és az Omarchy manifestellenőrzését használja. Git-letöltés csak kért telepítéskor/frissítéskor történik. A külön, kikapcsolható verzióellenőrzést az alábbi rész ismerteti. Ütköző helyi Git-módosítás esetén nem írja felül a munkát.
 
 Parancssori frissítéskor a felület akkor indul újra, ha változott a telepített Git-commit. Már naprakész fájlok mellett beragadt felülethez a munkapéldányban futtatott `./update.sh --reload` vagy a **Frissítés** gomb használható. A natív `omarchy restart shell` tiszteletben tartja a képernyőzárat; ha emiatt megtagadja az újraindítást, feloldás után ismételd meg a `./update.sh --reload` parancsot. A nyelv és a téma megmarad, a memóriában tárolt grafikonok újra gyűlnek.
+
+### Elérhető frissítés jelzése
+
+A napi verziókeresés **alapértelmezetten be van kapcsolva**; a panel **Napi keresés** gombjával kikapcsolható. A **Keresés** kézzel is ellenőrzi a kiadásokat, kikapcsolt napi keresés mellett is. Újabb stabil kiadásnál a sávban **↑ vX.Y.Z**, a részletes nézetben pedig az új verzió száma jelenik meg. A frissítést az Omarchy segítségével a **Frissítés** gomb alkalmazza.
+
+A kereső kizárólag a GitHub rögzített, legújabb kiadást lekérő HTTPS-végpontját éri el, bejelentkezés nélkül, alapesetben 24 óránként egyszer. Az eredményt és a sikertelen próbát újraindítások között is tárolja; kézi kérésnél legalább 60 másodperc telik el két hálózati próbálkozás között. Elérhetetlen API, lekérdezési korlát vagy hibás válasz esetén ellenőrzési hibát jelez, nem állítja, hogy biztosan naprakész. A korábban megtalált újabb verzió jelzése egy későbbi hálózati hibánál is megmarad. A kereső nem tölt le és nem telepít kódot, nem küld hardveradatokat, és zárolt munkamenetben szünetel. A `~/.cache/omarchy-system-monitor/updates.json` fájl csak verziószámokat, időbélyegeket és ellenőrzési állapotot tárol.
+
+Az automatikus választás az `automaticUpdates` beállításban mentődik. Parancssorból: `omarchy bar set xhosting.system-monitor automaticUpdates false` (visszakapcsolás: `true`).
 
 A SMART- és fogyasztásolvasó root tulajdonú másolatként települ. Ha ezek kódja változik, az érintett példányt friss munkapéldányból a `sudo ./install-smart.sh` vagy `sudo ./install-power.sh` paranccsal lehet megújítani. A felhasználói Git-frissítés nem cserél csendben rendszergazdai kódot.
 

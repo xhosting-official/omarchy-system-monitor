@@ -30,5 +30,13 @@
   "gpu.clients": "DRM-klienter",
   "swap": "Swap",
   "cpu.topology": "%1 fysiske kerner · %2 tråde",
-  "cpu.limits": "Frekvens: min. %1 · maks. %2"
+  "cpu.limits": "Frekvens: min. %1 · maks. %2",
+  "updates.available": "Opdatering tilgængelig: %1",
+  "updates.current": "Den nyeste version er installeret.",
+  "updates.error": "Kunne ikke søge efter opdateringer.",
+  "updates.unknown": "Der er endnu ikke søgt efter opdateringer.",
+  "updates.check": "Søg nu",
+  "updates.auto": "Daglig søgning",
+  "updates.notice": "Tjekker GitHub én gang om dagen. Opdateringer installeres ikke automatisk.",
+  "updates.checking": "Søger efter opdateringer…"
 }

@@ -30,5 +30,13 @@
   "gpu.clients": "DRM 用戶端",
   "swap": "交換空間",
   "cpu.topology": "%1 個實體核心 · %2 個執行緒",
-  "cpu.limits": "時脈：最低 %1 · 最高 %2"
+  "cpu.limits": "時脈：最低 %1 · 最高 %2",
+  "updates.available": "有可用更新：%1",
+  "updates.current": "已安裝最新版本。",
+  "updates.error": "無法檢查更新。",
+  "updates.unknown": "尚未檢查更新。",
+  "updates.check": "立即檢查",
+  "updates.auto": "每日檢查",
+  "updates.notice": "每天檢查一次 GitHub，不會自動安裝更新。",
+  "updates.checking": "正在檢查更新…"
 }

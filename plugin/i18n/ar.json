@@ -30,5 +30,13 @@
   "gpu.clients": "عملاء DRM",
   "swap": "مساحة التبديل",
   "cpu.topology": "%1 نواة فعلية · %2 مسار معالجة",
-  "cpu.limits": "التردد: من %1 إلى %2"
+  "cpu.limits": "التردد: من %1 إلى %2",
+  "updates.available": "يتوفر تحديث: %1",
+  "updates.current": "أحدث إصدار مثبّت.",
+  "updates.error": "تعذّر التحقق من التحديثات.",
+  "updates.unknown": "لم يتم التحقق من التحديثات بعد.",
+  "updates.check": "تحقق الآن",
+  "updates.auto": "فحص يومي",
+  "updates.notice": "يتحقق من GitHub مرة يوميًا. لا يثبّت التحديثات تلقائيًا.",
+  "updates.checking": "جارٍ التحقق من التحديثات…"
 }

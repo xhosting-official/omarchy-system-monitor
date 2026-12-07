@@ -7,8 +7,7 @@ plugin_dir="$config_dir/plugins/xhosting.system-monitor"
 repository='https://github.com/xhosting-official/omarchy-system-monitor.git'
 mode="${1:-managed}"
 [[ $mode == managed || $mode == --local ]] || { echo 'Usage: ./install.sh [--local]' >&2; exit 2; }
-command -v omarchy >/dev/null
-command -v python3 >/dev/null
+"$source_dir/check-dependencies.sh" --component core
 omarchy plugin validate "$source_dir"
 
 backup_dir="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy-system-monitor/backups/$(date +%Y%m%d-%H%M%S)-$$"

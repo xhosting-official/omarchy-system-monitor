@@ -30,5 +30,13 @@
   "gpu.clients": "DRM 客户端",
   "swap": "交换空间",
   "cpu.topology": "%1 个物理核心 · %2 个线程",
-  "cpu.limits": "时钟频率：最低 %1 · 最高 %2"
+  "cpu.limits": "时钟频率：最低 %1 · 最高 %2",
+  "updates.available": "有可用更新：%1",
+  "updates.current": "已安装最新版本。",
+  "updates.error": "无法检查更新。",
+  "updates.unknown": "尚未检查更新。",
+  "updates.check": "立即检查",
+  "updates.auto": "每日检查",
+  "updates.notice": "每天检查一次 GitHub，不会自动安装更新。",
+  "updates.checking": "正在检查更新…"
 }

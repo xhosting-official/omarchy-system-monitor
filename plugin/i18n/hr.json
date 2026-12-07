@@ -30,5 +30,13 @@
   "gpu.clients": "DRM klijenti",
   "swap": "Zamjenska memorija",
   "cpu.topology": "Fizičke jezgre: %1 · dretve: %2",
-  "cpu.limits": "Frekvencija: min. %1 · maks. %2"
+  "cpu.limits": "Frekvencija: min. %1 · maks. %2",
+  "updates.available": "Dostupna je nova verzija: %1",
+  "updates.current": "Instalirana je najnovija verzija.",
+  "updates.error": "Nije moguće provjeriti ažuriranja.",
+  "updates.unknown": "Ažuriranja još nisu provjerena.",
+  "updates.check": "Provjeri sada",
+  "updates.auto": "Dnevna provjera",
+  "updates.notice": "Provjerava GitHub jednom dnevno. Ažuriranja se ne instaliraju automatski.",
+  "updates.checking": "Provjera ažuriranja…"
 }

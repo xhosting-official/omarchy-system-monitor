@@ -30,5 +30,13 @@
   "gpu.clients": "DRM-asiakkaat",
   "swap": "Sivutustila",
   "cpu.topology": "Fyysisiä ytimiä: %1 · säikeitä: %2",
-  "cpu.limits": "Kellotaajuus: min. %1 · maks. %2"
+  "cpu.limits": "Kellotaajuus: min. %1 · maks. %2",
+  "updates.available": "Päivitys saatavilla: %1",
+  "updates.current": "Uusin versio on asennettu.",
+  "updates.error": "Päivityksiä ei voitu tarkistaa.",
+  "updates.unknown": "Päivityksiä ei ole vielä tarkistettu.",
+  "updates.check": "Tarkista nyt",
+  "updates.auto": "Päivittäin",
+  "updates.notice": "Tarkistaa GitHubin kerran päivässä. Päivityksiä ei asenneta automaattisesti.",
+  "updates.checking": "Tarkistetaan päivityksiä…"
 }

@@ -16,6 +16,8 @@ BarWidget {
     readonly property var monitorService: sharedService || previewLoader.item
     property var snapshot: monitorService ? monitorService.snapshot : ({})
     property var history: monitorService ? monitorService.history : []
+    property var updateStatus: monitorService ? monitorService.updateStatus || ({status: "unknown"}) : ({status: "unknown"})
+    readonly property bool automaticUpdates: setting("automaticUpdates", true) !== false
     property bool popupOpen: false
     readonly property bool opened: popupOpen
     property string selectedTheme: ""
@@ -43,6 +45,10 @@ BarWidget {
             root.bar.shell.updateEntryInline(root.moduleName, entry)
         }
     }
+    function chooseAutomaticUpdates(enabled) {
+        if (root.bar && root.bar.shell)
+            root.bar.shell.updateEntryInline(root.moduleName, Object.assign({}, root.settings, {automaticUpdates: enabled}))
+    }
     onSettingsChanged: { selectedTheme = ""; selectedLanguage = "" }
 
     Labels { id: strings; preference: root.languageMode }
@@ -64,8 +70,9 @@ BarWidget {
         bar: root.bar
         fontSize: Style.font.bodySmall
         text: root.vertical ? "CPU\n" + F.percent(root.snapshot.cpu ? root.snapshot.cpu.usage : null, strings.formatNumber)
-            : root.stale ? strings.t("unavailable") : F.barLabel(root.snapshot, strings.formatNumber)
-        tooltipText: F.safeTooltip(strings.t("tooltip"))
+            : (root.stale ? strings.t("unavailable") : F.barLabel(root.snapshot, strings.formatNumber))
+                + (root.updateStatus.available ? "  ↑ v" + root.updateStatus.latest : "")
+        tooltipText: F.safeTooltip(strings.t("tooltip") + (root.updateStatus.available ? "\n" + strings.t("updates.available").arg(root.updateStatus.latest) : ""))
         onPressed: function(mouseButton) {
             if (mouseButton === Qt.RightButton && root.bar) {
                 root.close()
@@ -117,6 +124,10 @@ BarWidget {
                 stale: root.stale
                 themeMode: root.themeMode
                 languageMode: root.languageMode
+                updateStatus: root.updateStatus
+                automaticUpdates: root.automaticUpdates
+                onAutomaticUpdatesRequested: function(enabled) { root.chooseAutomaticUpdates(enabled) }
+                onCheckUpdatesRequested: if (root.monitorService) root.monitorService.checkUpdates(true)
                 onLanguageRequested: function(code) { root.chooseLanguage(code) }
                 onUpdateRequested: {
                     root.close()

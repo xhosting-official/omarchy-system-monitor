@@ -30,5 +30,13 @@
   "gpu.clients": "DRM-kliensek",
   "swap": "Lapozóterület",
   "cpu.topology": "%1 fizikai mag · %2 szál",
-  "cpu.limits": "Órajelhatárok: min. %1 · max. %2"
+  "cpu.limits": "Órajelhatárok: min. %1 · max. %2",
+  "updates.available": "Új verzió érhető el: %1",
+  "updates.current": "A legújabb kiadás van telepítve.",
+  "updates.error": "A frissítések most nem ellenőrizhetők.",
+  "updates.unknown": "Még nem kerestünk frissítést.",
+  "updates.check": "Keresés",
+  "updates.auto": "Napi keresés",
+  "updates.notice": "Naponta egyszer ellenőrzi a GitHubot. Nem telepít automatikusan.",
+  "updates.checking": "Frissítések keresése…"
 }

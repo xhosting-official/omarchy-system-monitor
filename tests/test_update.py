@@ -22,6 +22,10 @@ class UpdateTests(unittest.TestCase):
             git('commit','--allow-empty','-m','Initial test state')
             git('remote','add','origin',remote)
             binary=base/'bin';binary.mkdir()
+            script=base/'update.sh';script.write_text((ROOT/'update.sh').read_text())
+            preflight=base/'check-dependencies.sh'
+            preflight.write_text('#!/bin/bash\n[[ $OSM_TEST_MODE != preflight-failed ]]\n')
+            preflight.chmod(0o755)
             command=binary/'omarchy'
             command.write_text('''#!/usr/bin/env bash
 set -eu
@@ -40,7 +44,7 @@ fi
             env=os.environ.copy()
             env.update({'PATH':str(binary)+os.pathsep+env['PATH'],'XDG_CONFIG_HOME':str(base/'config'),
                         'OSM_TEST_MODE':mode,'OSM_TEST_MARKER':str(base/'restarted')})
-            result=subprocess.run(['bash',str(ROOT/'update.sh'),*args],env=env,capture_output=True,text=True)
+            result=subprocess.run(['bash',str(script),*args],env=env,capture_output=True,text=True)
             return result.returncode,(base/'restarted').exists()
 
     def test_changed_commit_restarts_shell(self):
@@ -54,6 +58,9 @@ fi
 
     def test_failed_update_does_not_restart_shell(self):
         self.assertEqual(self.run_update('failed','--yes'),(7,False))
+
+    def test_failed_dependencies_prevent_update_and_restart(self):
+        self.assertEqual(self.run_update('preflight-failed','--yes'),(1,False))
 
     def test_unexpected_origin_is_rejected(self):
         code,restarted=self.run_update('changed',remote='https://example.invalid/another-repository.git')
