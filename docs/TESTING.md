@@ -2,11 +2,11 @@
 
 ## English
 
-Version **1.1.0**, verified on **7 December 2026**. Exact desktop and hardware versions are listed in [COMPATIBILITY.md](COMPATIBILITY.md).
+Version **1.1.1**, verified on **7 December 2026**. Exact desktop and hardware versions are listed in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 | Check | Result and scope |
 | --- | --- |
-| Python regression suite | 31 passing tests: physical CPU topology/SMT, clock-source priority and Hz conversion, counter resets, RAPL conversion/wraparound, disk filesystem accounting, sleeping and mixed-state NVIDIA devices, Intel/generic DRM fixtures, translations and manifests |
+| Python regression suite | 36 passing tests: physical CPU topology/SMT, clock-source priority and Hz conversion, counter resets, RAPL conversion/wraparound, disk filesystem accounting, sleeping and mixed-state NVIDIA devices, Intel/generic DRM fixtures, translations, manifests and update/restart decisions |
 | JavaScript checks | Passing formatter, frequency units, plain-text tooltip, stable per-GPU history, language normalization and English fallback checks |
 | Complete visual matrix | 211 rendered cases: 41 languages × System/Light/Dark; plus loading, missing readings, sleeping GPU, offline network, stale readings and language-menu states in English, Hungarian, Arabic and Simplified Chinese; unsupported-language fallback and live automatic-language changes |
 | Native integration | Root plugin manifest validated; Omarchy bar preview rendered; native panel summon/hide; saved Hungarian/System preferences; shared collector across the three-monitor desktop |
@@ -14,6 +14,8 @@ Version **1.1.0**, verified on **7 December 2026**. Exact desktop and hardware v
 | Real telemetry | 8 physical cores / 16 threads; driver clock bounds about 419 MHz–5.14 GHz; eight live core clocks; RAPL package/core watts; NVIDIA and AMD metrics; NVMe/USB HDD and additional kernel temperatures |
 | Screenshots | Four complete panel images from the installed component with real two-minute histories, English/Hungarian and light/dark |
 | Publication checks | Source files and PNG metadata scanned for private paths, credentials, personal email addresses and IP addresses; fresh-history release export checked separately for Git author metadata |
+
+A live screenshot exposed a limitation of plugin-only reloading: source files and the Python collector were current while nested QML still used the old compiled component. A complete native `omarchy restart shell` corrected the real panel, and the 1.1.1 updater now performs that restart after a changed commit. The physical screen was checked before and after the restart.
 
 The visual matrix was repeated while developing the panel. Its final run must report `complete: true`, `rendered: 211` and an empty `errors` list. Synthetic fixtures exercise unavailable and alternative-driver states; they do not prove physical compatibility with every hardware model. Automated rendering also does not replace a native-speaker review of every translation. Hungarian and English screenshots are individually inspected; representative RTL, CJK and longer-label cases are also inspected.
 
@@ -39,11 +41,11 @@ After the final documentation commit is pushed, invoke only `~/.config/omarchy/h
 
 ## Magyar
 
-**1.1.0** verzió, ellenőrizve **2026. december 7-én**. A pontos asztali és hardverkörnyezetet a [COMPATIBILITY.md](COMPATIBILITY.md) tartalmazza.
+**1.1.1** verzió, ellenőrizve **2026. december 7-én**. A pontos asztali és hardverkörnyezetet a [COMPATIBILITY.md](COMPATIBILITY.md) tartalmazza.
 
 | Ellenőrzés | Eredmény és hatókör |
 | --- | --- |
-| Python regressziós tesztek | 31 sikeres teszt: fizikai CPU-topológia/SMT, órajelforrások sorrendje és Hz-re váltása, számlálók nullázódása, RAPL-számítás és átfordulás, fájlrendszerek foglaltsága, alvó és vegyes állapotú NVIDIA-eszközök, Intel/általános DRM-tesztadatok, fordítások és manifestek |
+| Python regressziós tesztek | 36 sikeres teszt: fizikai CPU-topológia/SMT, órajelforrások sorrendje és Hz-re váltása, számlálók nullázódása, RAPL-számítás és átfordulás, fájlrendszerek foglaltsága, alvó és vegyes állapotú NVIDIA-eszközök, Intel/általános DRM-tesztadatok, fordítások, manifestek és frissítési/újraindítási döntések |
 | JavaScript-ellenőrzések | Sikeres formázási, órajelegység-, szöveges buboréksúgó-, GPU-előzmény-, nyelvfelismerési és angol tartaléknyelvi ellenőrzések |
 | Teljes vizuális mátrix | 211 kirajzolt eset: 41 nyelv × rendszer/világos/sötét téma; továbbá betöltés, hiányzó mérés, alvó GPU, offline hálózat, elavult adat és nyelvmenü angolul, magyarul, arabul és egyszerűsített kínaiul; ismeretlen nyelv és élő automatikus nyelvváltás |
 | Natív integráció | Gyökérmanifest ellenőrzése; Omarchy-sávelőnézet; natív panel megnyitása/becsukása; mentett magyar nyelv és rendszertéma; közös adatgyűjtő a hárommonitoros asztalon |
@@ -51,6 +53,8 @@ After the final documentation commit is pushed, invoke only `~/.config/omarchy/h
 | Valós mérések | 8 fizikai mag / 16 szál; kb. 419 MHz–5,14 GHz jelentett hardverhatár; nyolc mag aktuális órajele; RAPL-csomag- és magfogyasztás; NVIDIA-/AMD-adatok; NVMe, USB HDD és további kernelhőmérők |
 | Képek | Négy teljes panelkép a telepített komponensről, valós kétperces előzményekkel, magyar/angol nyelven, világos/sötét témával |
 | Publikálási ellenőrzés | Forrásfájlok és PNG-metaadatok vizsgálata privát elérési út, belépési adat, személyes e-mail-cím és IP-cím után; a tiszta kiadási export Git-szerzői adatainak külön ellenőrzése |
+
+A valódi panelképen kiderült, hogy a bővítmény-újratöltés mellett a forrásfájlok és a Python-adatgyűjtő már frissek voltak, a beágyazott QML-nézet mégis a régi lefordított komponensből futott. A teljes, natív `omarchy restart shell` helyreállította a tényleges panelt; az 1.1.1 frissítő módosult commit után ezt automatikusan elvégzi. A képernyőn látható panelt előtte és utána is ellenőriztük.
 
 A vizuális mátrix a fejlesztés közben többször lefutott. A végső jelentésben `complete: true`, `rendered: 211` és üres `errors` lista szükséges. A mesterséges tesztadatok a hiányzó és eltérő illesztőprogramú állapotokat vizsgálják; nem helyettesítik minden hardvermodell fizikai kipróbálását. Az automatikus kirajzolás az összes fordítás anyanyelvi ellenőrzését sem pótolja. A magyar és angol képeket egyenként, a jobbról balra írt, kínai és hosszabb feliratú változatokat reprezentatív mintákon ellenőrizzük.
 

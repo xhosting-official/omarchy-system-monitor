@@ -65,7 +65,7 @@ cd omarchy-system-monitor
 
 A private repository requires an authorized GitHub account; authenticate with `gh auth login` and `gh auth setup-git` if needed. Public access, when enabled by the owner, requires no account for cloning.
 
-The installer validates the root manifest, backs up an existing manual installation and `shell.json`, and uses `omarchy plugin add` to install a Git checkout under `~/.config/omarchy/plugins/xhosting.system-monitor/`. Existing settings are preserved. It adds the widget at the beginning of the bar's right section and installs this app's `post-update` hook. Other widgets and repositories are unaffected.
+The installer validates the root manifest, backs up an existing manual installation and `shell.json`, and uses `omarchy plugin add` to install a Git checkout under `~/.config/omarchy/plugins/xhosting.system-monitor/`. Existing settings are preserved. It adds the widget at the beginning of the bar's right section, installs this app's `post-update` hook, and briefly restarts the Omarchy shell to load fresh QML components. Other widgets and repositories are unaffected.
 
 For direct Omarchy installation:
 
@@ -102,13 +102,15 @@ Without a readable RAPL source, a compatible Ryzen APU can show the combined `PP
 
 ## Update and remove
 
-The **Update** button in the details panel launches Omarchy's plugin updater, which can show changes before applying them. The current three-part version is displayed beside the button.
+The **Update** button runs the supplied updater, which uses Omarchy's native plugin updater and can show changes before applying them. It then briefly restarts the Omarchy shell so already-compiled QML components cannot leave the old interface visible. The current three-part version is displayed beside the button.
 
 ```bash
-omarchy plugin update xhosting.system-monitor
+~/.config/omarchy/plugins/xhosting.system-monitor/update.sh
 ```
 
 The installed `post-update` hook also runs this app's update after `omarchy update`, fetching only `xhosting-official/omarchy-system-monitor`. It uses fast-forward updates and Omarchy's manifest validation. Network access occurs on these requested updates, not on a background polling schedule. Local Git changes are preserved by refusing conflicting updates.
+
+A command-line update restarts the shell when the installed Git commit changes. To reload an interface whose files are already up to date, use `./update.sh --reload` from a checkout, or click **Update**. The native `omarchy restart shell` command respects the session lock; if it refuses a restart, unlock the desktop and repeat `./update.sh --reload`. Restarting preserves the language/theme settings; the in-memory graphs start collecting again.
 
 The privileged SMART and power readers are installed as root-owned copies. If their code changes, refresh the relevant copy with `sudo ./install-smart.sh` or `sudo ./install-power.sh` from an updated checkout. User-level Git updates do not silently replace privileged code.
 

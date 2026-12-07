@@ -8,4 +8,4 @@ case "$remote" in
   *) echo 'System Monitor: unexpected update source; skipped.' >&2; exit 1 ;;
 esac
 export GIT_TERMINAL_PROMPT=0
-omarchy plugin update xhosting.system-monitor --yes
+"$plugin_dir/update.sh" --yes

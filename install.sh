@@ -58,4 +58,5 @@ else
 fi
 
 omarchy bar put xhosting.system-monitor --section right --index 0
+omarchy restart shell
 printf 'Installed xhosting.system-monitor\nBackup: %s\n' "$backup_dir"

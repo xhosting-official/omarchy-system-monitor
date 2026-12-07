@@ -2,6 +2,16 @@
 
 Versions use **major.minor.patch / főverzió.újfunkció.javítás**.
 
+## 1.1.1
+
+- Fix stale panel code after a plugin update: installation and changed-commit updates now use a full native Omarchy shell restart.
+- The Update button also recovers an already-updated but cached interface; `update.sh --reload` offers the same action from a terminal.
+- Five regression checks cover changed/unchanged commits, explicit reload, failed updates and unexpected origins.
+
+- Javítva a frissítés után memóriában maradó régi panel: a telepítés és a módosult commitot alkalmazó frissítés teljes, natív Omarchy-felületújraindítást használ.
+- A Frissítés gomb a már naprakész, de beragadt nézetet is helyreállítja; parancssorból ugyanerre az `update.sh --reload` szolgál.
+- Öt regressziós ellenőrzés vizsgálja a változott/változatlan commitot, a kért újratöltést, a hibás frissítést és az idegen adatforrás elutasítását.
+
 ## 1.1.0
 
 - Own catalogs for 41 language variants; explicit language selection or automatic system following; English fallback.

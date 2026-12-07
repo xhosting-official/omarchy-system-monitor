@@ -120,7 +120,7 @@ BarWidget {
                 onLanguageRequested: function(code) { root.chooseLanguage(code) }
                 onUpdateRequested: {
                     root.close()
-                    if (root.bar) root.bar.run("omarchy-launch-terminal -- omarchy plugin update xhosting.system-monitor")
+                    if (root.bar) root.bar.run("omarchy-launch-terminal -- /usr/bin/bash \"$HOME/.config/omarchy/plugins/xhosting.system-monitor/update.sh\" --reload")
                 }
                 onThemeRequested: function(mode) { root.chooseTheme(mode) }
                 onCloseRequested: root.close()

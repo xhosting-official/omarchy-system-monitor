@@ -65,7 +65,7 @@ cd omarchy-system-monitor
 
 Privát tárolónál jogosult GitHub-fiók szükséges. Ha kell, jelentkezz be a `gh auth login`, majd a `gh auth setup-git` paranccsal. A tulajdonos által nyilvánossá tett tároló klónozásához nem kell fiók.
 
-A telepítő ellenőrzi a gyökérkönyvtári manifestet, elmenti a meglévő kézi telepítést és a `shell.json` fájlt, majd az `omarchy plugin add` paranccsal Git-munkapéldányt telepít a `~/.config/omarchy/plugins/xhosting.system-monitor/` könyvtárba. A beállításokat megőrzi. A widgetet a sáv jobb oldali részének elejére helyezi, és felteszi ennek az alkalmazásnak a rendszerfrissítés utáni hookját. A többi widgetet és tárolót nem módosítja.
+A telepítő ellenőrzi a gyökérkönyvtári manifestet, elmenti a meglévő kézi telepítést és a `shell.json` fájlt, majd az `omarchy plugin add` paranccsal Git-munkapéldányt telepít a `~/.config/omarchy/plugins/xhosting.system-monitor/` könyvtárba. A beállításokat megőrzi. A widgetet a sáv jobb oldali részének elejére helyezi, felteszi ennek az alkalmazásnak a rendszerfrissítés utáni hookját, majd röviden újraindítja az Omarchy felületét, hogy a friss QML-komponensek töltődjenek be. A többi widgetet és tárolót nem módosítja.
 
 Közvetlen telepítés Omarchy-parancsokkal:
 
@@ -102,13 +102,15 @@ Olvasható RAPL-adat hiányában támogatott Ryzen APU-nál az AMD driver közö
 
 ## Frissítés és eltávolítás
 
-A részletes nézet **Frissítés** gombja az Omarchy bővítményfrissítőjét indítja, amely alkalmazás előtt meg tudja mutatni a változásokat. A gomb mellett látható az aktuális, háromtagú verziószám.
+A részletes nézet **Frissítés** gombja a mellékelt frissítőt indítja, amely az Omarchy natív bővítményfrissítőjét használja, és alkalmazás előtt meg tudja mutatni a változásokat. Ezután röviden újraindítja az Omarchy felületét, így a korábban lefordított QML-komponensek miatt nem marad látható a régi nézet. A gomb mellett látható az aktuális, háromtagú verziószám.
 
 ```bash
-omarchy plugin update xhosting.system-monitor
+~/.config/omarchy/plugins/xhosting.system-monitor/update.sh
 ```
 
 A telepített `post-update` hook az `omarchy update` után ennek az alkalmazásnak a frissítését is lefuttatja, kizárólag az `xhosting-official/omarchy-system-monitor` tárolóból. Gyors előretekerést és az Omarchy manifestellenőrzését használja. Hálózati hozzáférés csak az így kért frissítéskor történik, rendszeres háttérlekérdezés nincs. Ütköző helyi Git-módosítás esetén nem írja felül a munkát.
+
+Parancssori frissítéskor a felület akkor indul újra, ha változott a telepített Git-commit. Már naprakész fájlok mellett beragadt felülethez a munkapéldányban futtatott `./update.sh --reload` vagy a **Frissítés** gomb használható. A natív `omarchy restart shell` tiszteletben tartja a képernyőzárat; ha emiatt megtagadja az újraindítást, feloldás után ismételd meg a `./update.sh --reload` parancsot. A nyelv és a téma megmarad, a memóriában tárolt grafikonok újra gyűlnek.
 
 A SMART- és fogyasztásolvasó root tulajdonú másolatként települ. Ha ezek kódja változik, az érintett példányt friss munkapéldányból a `sudo ./install-smart.sh` vagy `sudo ./install-power.sh` paranccsal lehet megújítani. A felhasználói Git-frissítés nem cserél csendben rendszergazdai kódot.
 
