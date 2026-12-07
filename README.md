@@ -162,10 +162,14 @@ All collection is local. Metric collection has no network requests or external t
 
 ## Development and verification
 
+[GitHub Actions](https://github.com/xhosting-official/omarchy-system-monitor/actions/workflows/checks.yml) runs the regression suite on Python 3.10 and 3.14, plus JavaScript, shell syntax, documentation and publication-privacy checks on every push and pull request. Checks can also be started manually. See [verification](docs/TESTING.md#automatic-project-checks) for the scope and local commands.
+
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 node tests/test_format.js
 node tests/test_language.js
+node tests/test_preferences.js
+python3 tools/check_docs.py
 python3 tests/visual_matrix.py
 python3 tests/privacy_audit.py
 omarchy plugin validate .

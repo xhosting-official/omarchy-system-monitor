@@ -6,7 +6,7 @@
 
 | Ellenőrzés | Eredmény és hatókör |
 | --- | --- |
-| Python regressziós tesztek | 55 sikeres teszt: fizikai CPU-topológia/SMT, órajelforrások sorrendje és Hz-re váltása, számlálók nullázódása, RAPL-számítás és átfordulás, fájlrendszerek foglaltsága, alvó és vegyes állapotú NVIDIA-eszközök, Intel/általános DRM-tesztadatok, fordítások, manifestek és frissítési/újraindítási döntések |
+| Python regressziós tesztek | 60 teszt: fizikai CPU-topológia/SMT, órajelforrások sorrendje és Hz-re váltása, számlálók nullázódása, RAPL-számítás és átfordulás, fájlrendszerek foglaltsága, alvó és vegyes állapotú NVIDIA-eszközök, Intel/általános DRM-tesztadatok, fordítások, manifestek, frissítési/újraindítási döntések és a dokumentációellenőrző tesztjei |
 | JavaScript-ellenőrzések | Sikeres formázási, órajelegység-, szöveges buboréksúgó-, GPU-előzmény-, nyelvfelismerési és angol tartaléknyelvi ellenőrzések |
 | Teljes vizuális mátrix | 259 kirajzolt eset: 41 nyelv × rendszer/világos/sötét téma; továbbá betöltés, hiányzó mérés, alvó GPU, offline hálózat, elavult adat és nyelvmenü, valamint frissítési állapotok angolul, magyarul, arabul és egyszerűsített kínaiul; ismeretlen nyelv és élő automatikus nyelvváltás |
 | Natív integráció | Gyökérmanifest ellenőrzése; Omarchy-sávelőnézet; natív panel megnyitása/becsukása; mentett magyar nyelv és rendszertéma; közös adatgyűjtő a hárommonitoros asztalon |
@@ -29,6 +29,7 @@ node tests/test_preferences.js
 python3 tests/visual_matrix.py --output /tmp/omarchy-system-monitor-visual
 python3 tests/service_state.py
 python3 tests/privacy_audit.py
+python3 tools/check_docs.py
 omarchy plugin validate .
 omarchy agent look plugin .
 ```
@@ -39,7 +40,21 @@ A tiszta nyilvános kiadási exportban a `python3 tests/privacy_audit.py --git-h
 
 A Git-alapú telepítést/frissítést és a post-update hookot kizárólag ennek az alkalmazásnak a tárolójával ellenőrizzük. A teszt nem futtat teljes rendszerfrissítést. A jogosultságot igénylő adatolvasók root tulajdonú másolatok maradnak; a felhasználói Git-frissítés ezeket nem írja felül.
 
-A végső dokumentációs commit feltöltése után kizárólag a `~/.config/omarchy/hooks/post-update.d/80-omarchy-system-monitor-update` hookot futtasd, majd hasonlítsd össze a telepített plugin és a forráspéldány `git rev-parse HEAD` eredményét. Ez tényleges előretekeréses frissítést ellenőriz más asztali hookok futtatása nélkül.
+A telepített alkalmazás frissítésének kipróbálásához kizárólag a `~/.config/omarchy/hooks/post-update.d/80-omarchy-system-monitor-update` hookot futtasd, majd hasonlítsd össze a telepített plugin és a forráspéldány `git rev-parse HEAD` eredményét. Ez tényleges előretekeréses frissítést ellenőriz más asztali hookok futtatása nélkül. Pusztán a dokumentáció és az ellenőrzési folyamat módosítása miatt nem kell újraindítani az asztalt.
+
+### Automatikus projektellenőrzés
+
+A [Project checks ellenőrzési folyamat](https://github.com/xhosting-official/omarchy-system-monitor/actions/workflows/checks.yml) minden feltöltésnél és módosítási javaslatnál lefut. Kézzel a GitHub Actions lapján a **Run workflow** gombbal indítható. Az először közreműködő külső fejlesztő javaslatának futtatásához a GitHub jóváhagyást kérhet. Az azonos ághoz vagy javaslathoz tartozó elavult futások megszakadnak; egy feladat legfeljebb tíz percig futhat.
+
+- **Python 3.10 és 3.14:** a teljes egységtesztkészlet, benne mind a 41 fordítási fájl és a manifestek/verziószámok összhangja, majd a Python-fájlok szintaxisának ellenőrzése.
+- **Node.js 24:** a formázás, nyelvválasztás és mentett beállítások tesztjei, npm-csomagok telepítése nélkül.
+- **Parancsfájlok:** minden Gitben tárolt telepítő, eltávolító, frissítő és frissítési hook szintaxisának ellenőrzése; maguk a parancsfájlok nem indulnak el.
+- **Dokumentáció:** helyi hivatkozások és képek, magyar/angol oldalpárok, a választott nyelven maradó navigáció, lezárt kódblokkok és elkülönített kiadási leírások. A kódblokkok példáit kihagyja. Külső webcímeket és oldalon belüli célpontokat nem ellenőriz, és a fordítások minőségét sem tudja megítélni.
+- **Publikálási adatvédelem:** a meglévő forrás- és képvizsgálat, továbbá a teljes nyilvános Git-előzmény szerzői adatainak ellenőrzése. A minták alapján kereső vizsgálat további védelmet ad, de nem garantálja minden érzékeny adat felismerését.
+
+Minden feladat a GitHub Ubuntu 24.04 gépein fut, csak olvasási jogosultsággal, a hivatalos összetevők teljes commitazonosítóhoz rögzített változatával. A letöltéshez használt hitelesítést nem őrzi meg. A folyamat nem használ tárolóban beállított titkokat, nem telepíti az alkalmazást vagy a rendszerszintű olvasókat, és nem tesz közzé kiadást, illetve nem frissíti a felhasználó asztalát. A telepítési és frissítési tesztek ideiglenes könyvtárakban dolgoznak. A későbbi automatikus futások nem fogyasztják a Codex üzenetkeretét; a GitHub saját futtatási korlátai érvényesek rájuk.
+
+A 259 esetes QML-képi próba, a natív szolgáltatástesztek, az asztali működés és a valós hardveradatok külön, Omarchy gépen ellenőrizhetők. A sikeres GitHub-futás a felsorolt automatikus vizsgálatok eredményét igazolja az adott commitra; nem jelent minden hardverre szóló tanúsítást, független biztonsági auditot vagy kötelező összeolvasztási/kiadási feltételt. A kiadások digitális aláírása külön későbbi feladat marad.
 
 ### Függőségek és verziókeresés ellenőrzése
 

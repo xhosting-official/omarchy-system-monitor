@@ -160,10 +160,14 @@ Az adatgyűjtés helyben történik. Az adatgyűjtő nem küld hálózati kéré
 
 ## Fejlesztés és ellenőrzés
 
+A [GitHub Actions](https://github.com/xhosting-official/omarchy-system-monitor/actions/workflows/checks.yml) minden feltöltésnél és módosítási javaslatnál lefuttatja a regressziós teszteket Python 3.10 és 3.14 alatt, valamint a JavaScript-, parancsfájl-, dokumentációs és publikálási adatvédelmi ellenőrzéseket. Kézzel is elindítható. A részleteket és a helyben futtatható parancsokat az [ellenőrzési leírás](docs/TESTING.hu.md#automatikus-projektellenőrzés) tartalmazza.
+
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 node tests/test_format.js
 node tests/test_language.js
+node tests/test_preferences.js
+python3 tools/check_docs.py
 python3 tests/visual_matrix.py
 python3 tests/privacy_audit.py
 omarchy plugin validate .

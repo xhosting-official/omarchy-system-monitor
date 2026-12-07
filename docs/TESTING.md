@@ -6,7 +6,7 @@ Version **1.2.0**, verified on **7 December 2026**. Exact desktop and hardware v
 
 | Check | Result and scope |
 | --- | --- |
-| Python regression suite | 55 passing tests: physical CPU topology/SMT, clock-source priority and Hz conversion, counter resets, RAPL conversion/wraparound, disk filesystem accounting, sleeping and mixed-state NVIDIA devices, Intel/generic DRM fixtures, translations, manifests and update/restart decisions |
+| Python regression suite | 60 tests: physical CPU topology/SMT, clock-source priority and Hz conversion, counter resets, RAPL conversion/wraparound, disk filesystem accounting, sleeping and mixed-state NVIDIA devices, Intel/generic DRM fixtures, translations, manifests, update/restart decisions and documentation-checker regressions |
 | JavaScript checks | Passing formatter, frequency units, plain-text tooltip, stable per-GPU history, language normalization and English fallback checks |
 | Complete visual matrix | 259 rendered cases: 41 languages × System/Light/Dark; plus loading, missing readings, sleeping GPU, offline network, stale readings and language-menu and update states in English, Hungarian, Arabic and Simplified Chinese; unsupported-language fallback and live automatic-language changes |
 | Native integration | Root plugin manifest validated; Omarchy bar preview rendered; native panel summon/hide; saved Hungarian/System preferences; shared collector across the three-monitor desktop |
@@ -29,6 +29,7 @@ node tests/test_preferences.js
 python3 tests/visual_matrix.py --output /tmp/omarchy-system-monitor-visual
 python3 tests/service_state.py
 python3 tests/privacy_audit.py
+python3 tools/check_docs.py
 omarchy plugin validate .
 omarchy agent look plugin .
 ```
@@ -39,7 +40,21 @@ For a clean public-release export, additionally run `python3 tests/privacy_audit
 
 The app's own Git-managed install/update and post-update hook are checked against this repository only. A complete operating-system upgrade is not run as an application test. Privileged reader files remain root-owned copies and are not overwritten by user-level Git updates.
 
-After the final documentation commit is pushed, invoke only `~/.config/omarchy/hooks/post-update.d/80-omarchy-system-monitor-update` and compare the installed plugin's `git rev-parse HEAD` with the source checkout. This exercises an actual fast-forward update without invoking other desktop hooks.
+When testing an installed application update, invoke only `~/.config/omarchy/hooks/post-update.d/80-omarchy-system-monitor-update` and compare the installed plugin's `git rev-parse HEAD` with the source checkout. This exercises an actual fast-forward update without invoking other desktop hooks. Documentation and workflow changes alone do not require restarting the desktop.
+
+### Automatic project checks
+
+The [Project checks workflow](https://github.com/xhosting-official/omarchy-system-monitor/actions/workflows/checks.yml) runs on every push and pull request, and supports **Run workflow** in GitHub's Actions tab. GitHub may require approval before running a first-time external contributor's pull request. Superseded runs on the same branch or pull request are cancelled; each job has a ten-minute limit.
+
+- **Python 3.10 and 3.14:** the complete unit-test suite, including all 41 translation catalogs and manifest/version consistency, followed by Python syntax checks.
+- **Node.js 24:** formatter, language-selection and saved-preference tests, without installing npm packages.
+- **Shell scripts:** syntax checks for every tracked installer, remover, updater and update hook; the scripts are not executed.
+- **Documentation:** local inline links and images, paired Hungarian/English pages, language-specific navigation, closed code fences and separate release-note sections. Fenced examples are excluded. External URLs and fragment anchors are not fetched or validated, and this check does not assess translation quality.
+- **Publication privacy:** the existing source/image scan and a complete public Git-author-history check. This pattern-based scan is an additional safeguard, not a guarantee that every sensitive value will be detected.
+
+All jobs use GitHub-hosted Ubuntu 24.04 machines, read-only repository permissions and official actions pinned to full commit hashes. Checkout credentials are not retained. The workflow uses no repository secrets, does not install the application or privileged readers, and does not publish releases or update a user's desktop. Tests simulate installation and update behavior in temporary directories. Future automatic runs do not consume Codex message allowance; GitHub's own Actions limits apply.
+
+The 259-case QML visual matrix, native service tests, desktop interaction and real hardware readings remain separate checks on an Omarchy machine. A successful GitHub run proves only that the automated checks above passed for that commit; it is not a hardware-compatibility certification, independent security audit or mandatory merge/release gate. Release signing remains outside this workflow.
 
 
 ### Dependency and release-check verification
