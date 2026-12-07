@@ -176,6 +176,8 @@ Python tests cover CPU/SMT accounting, clock-source priority and frequency-unit 
 
 The QML service owns the single collector. `Widget.qml` is the bar entry and popup controller; `PanelContent.qml` renders the details; `Appearance.qml` supplies the three palettes; `Labels.qml` and `Language.js` select the plugin's own translation files and English fallbacks; `locales.json` owns the language metadata. The installed plugin is a Git checkout managed by Omarchy. Use a separate working checkout for development; committed updates are applied through the native updater.
 
+Documentation uses separate English (`*.md`) and Hungarian (`*.hu.md`) pages. Release notes contain complete Hungarian and English sections; security notes, upgrade instructions and license/AI disclosures belong inside their matching language section.
+
 ## Troubleshooting
 
 **No GPU reading:** confirm `nvidia-smi` works or the AMD driver exposes the relevant `/sys/class/drm` files. An unavailable value is displayed as `—`.

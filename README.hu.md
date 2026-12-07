@@ -2,16 +2,15 @@
 
 **Közösségi bővítmény Omarchy Linuxhoz. Tesztelve: Omarchy 4.6.0 · Hyprland 0.57.2 · Quickshell 0.3.2 · Qt 6.12.1.**
 
-**ChatGPT és OpenAI Codex közreműködésével készült, MI-vel készített kódot, fordításokat és dokumentációt tartalmaz. MIT licenc.** [Eredet és MI-jelölés](AI_DISCLOSURE.md) · [Kompatibilitás](docs/COMPATIBILITY.md) · [Tesztelés](docs/TESTING.md) · [Képek](docs/SCREENSHOTS.md) · [Változások](CHANGELOG.md) · [Biztonság](SECURITY.md)
+**ChatGPT és OpenAI Codex közreműködésével készült, MI-vel készített kódot, fordításokat és dokumentációt tartalmaz. MIT licenc.** [Eredet és MI-jelölés](AI_DISCLOSURE.hu.md) · [Kompatibilitás](docs/COMPATIBILITY.hu.md) · [Tesztelés](docs/TESTING.hu.md) · [Képek](docs/SCREENSHOTS.hu.md) · [Változások](CHANGELOG.hu.md) · [Biztonság](SECURITY.hu.md)
 
-
-[English documentation](README.md)
+[English](README.md)
 
 Tömör rendszerfigyelő az Omarchy meglévő felső sávjában. A hardveradatok és grafikonok kattintásra megnyíló panelen jelennek meg. A panel a mellékattintásra, az Escape billentyűre vagy a bezárógombra eltűnik.
 
 ## Képek
 
-A tesztgép valós mérései a telepített panelkomponensről rögzítve. A [képek leírása és mind a négy nyelvi/témaváltozat](docs/SCREENSHOTS.md) külön oldalon található.
+A tesztgép valós mérései a telepített panelkomponensről rögzítve. A [képek leírása és mind a négy nyelvi/témaváltozat](docs/SCREENSHOTS.hu.md) külön oldalon található.
 
 A telepített rendszerfigyelő tömör nézete a felső sávban, a tesztgépen rögzítve, kétszeres méretben:
 
@@ -47,12 +46,11 @@ A felület minden szövegét a bővítmény **41 saját fordítási fájlja** ta
 
 Az automatikus mód először az Omarchy nyelvválasztását olvassa, ennek hiányában az asztali munkamenet nyelvét (`LC_ALL`, `LC_MESSAGES`, `LANG`). Régiós változatnál először a pontos, majd az alapnyelvi fájlt keresi. Nem támogatott nyelvnél és hiányzó feliratnál a bővítmény saját angol szövegére esik vissza. A kínai írásrendszer és régió alapján egyszerűsített vagy hagyományos kínai változatot választ. Automatikus módban az Omarchy nyelvváltását élőben követi.
 
-A számformázás és az írásirány a kiválasztott nyelvhez igazodik a Qt területi beállításain keresztül. Az arab, perzsa és urdu felület a rendszer nyelvétől függetlenül jobbról balra rendeződik. [Teljes nyelvlista és visszaesési szabályok](docs/LANGUAGES.md).
+A számformázás és az írásirány a kiválasztott nyelvhez igazodik a Qt területi beállításain keresztül. Az arab, perzsa és urdu felület a rendszer nyelvétől függetlenül jobbról balra rendeződik. [Teljes nyelvlista és visszaesési szabályok](docs/LANGUAGES.hu.md).
 
 ## Követelmények
 
-A telepítő **fájlmódosítás előtt** ellenőrzi a kötelező parancsokat és minimumverziókat, a választható eszközöket külön jelzi. A `./check-dependencies.sh` csak olvasó jelentést ad (`--language hu`, `--language en` vagy `--json`). A hiányzó alapcsomagokat nem telepíti csendben. [Részletes függőségtáblázat](docs/DEPENDENCIES.md).
-
+A telepítő **fájlmódosítás előtt** ellenőrzi a kötelező parancsokat és minimumverziókat, a választható eszközöket külön jelzi. A `./check-dependencies.sh` csak olvasó jelentést ad (`--language hu`, `--language en` vagy `--json`). A hiányzó alapcsomagokat nem telepíti csendben. [Részletes függőségtáblázat](docs/DEPENDENCIES.hu.md).
 
 - Quickshell-alapú Omarchy a hozzá tartozó bővítménykezelővel. Ellenőrizve: **Omarchy 4.6.0**.
 - Python 3 és `lsblk`; ezek általában az Omarchy részei.
@@ -176,6 +174,8 @@ A Python-tesztek a CPU-/SMT-idő számítását, az órajelforrások sorrendjét
 
 A QML-szolgáltatás egyetlen adatgyűjtőt tart fenn. A `Widget.qml` a sávelem és a panel vezérlője, a `PanelContent.qml` a részletes nézet, az `Appearance.qml` a három paletta, a `Labels.qml` és a `Language.js` pedig a saját fordítási fájlok és az angol tartalék kiválasztását végzi. A nyelvek leírását a saját `locales.json` tartalmazza. A telepített bővítmény az Omarchy által kezelt Git-munkapéldány. Fejlesztéshez külön munkakönyvtárat használj; a mentett kiadások a natív frissítővel kerülnek a felületre.
 
+A dokumentáció külön angol (`*.md`) és magyar (`*.hu.md`) oldalakból áll. A kiadási leírás teljes magyar és angol részt tartalmaz; a biztonsági megjegyzések, frissítési útmutatók és licenc-/MI-jelölések mindig a saját nyelvük részébe kerülnek.
+
 ## Hibaelhárítás
 
 **Hiányzó GPU-adat:** ellenőrizd a `nvidia-smi` működését, illetve az AMD `/sys/class/drm` adatait. A nem elérhető érték helyén `—` jelenik meg.
@@ -190,7 +190,7 @@ A QML-szolgáltatás egyetlen adatgyűjtőt tart fenn. A `Widget.qml` a sávelem
 
 ## Adatvédelem és publikálás
 
-A [PRIVACY.md](docs/PRIVACY.md) leírja, mi kerülhet a képekre és a kiadási csomagba. Futásidejű minták, helyi mentések, abszolút munkaállomás-útvonalak és diagnosztikai naplók nem kerülnek a tárolóba.
+A [adatvédelmi leírás](docs/PRIVACY.hu.md) leírja, mi kerülhet a képekre és a kiadási csomagba. Futásidejű minták, helyi mentések, abszolút munkaállomás-útvonalak és diagnosztikai naplók nem kerülnek a tárolóba.
 
 ## Licenc
 
