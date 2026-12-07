@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+plugin_dir="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/plugins/xhosting.system-monitor"
+[[ -d $plugin_dir/.git ]] || exit 0
+remote=$(git -C "$plugin_dir" remote get-url origin)
+case "$remote" in
+  https://github.com/xhosting-official/omarchy-system-monitor|https://github.com/xhosting-official/omarchy-system-monitor.git|git@github.com:xhosting-official/omarchy-system-monitor.git) ;;
+  *) echo 'System Monitor: unexpected update source; skipped.' >&2; exit 1 ;;
+esac
+export GIT_TERMINAL_PROMPT=0
+omarchy plugin update xhosting.system-monitor --yes

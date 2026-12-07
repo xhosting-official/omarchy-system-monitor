@@ -1,0 +1,210 @@
+{
+  "en": {
+    "name": "English",
+    "englishName": "English",
+    "formatLocale": "en-US"
+  },
+  "hu": {
+    "name": "Magyar",
+    "englishName": "Hungarian",
+    "formatLocale": "hu-HU"
+  },
+  "bg": {
+    "name": "Български",
+    "englishName": "Bulgarian",
+    "formatLocale": "bg-BG"
+  },
+  "hr": {
+    "name": "Hrvatski",
+    "englishName": "Croatian",
+    "formatLocale": "hr-HR"
+  },
+  "cs": {
+    "name": "Čeština",
+    "englishName": "Czech",
+    "formatLocale": "cs-CZ"
+  },
+  "da": {
+    "name": "Dansk",
+    "englishName": "Danish",
+    "formatLocale": "da-DK"
+  },
+  "nl": {
+    "name": "Nederlands",
+    "englishName": "Dutch",
+    "formatLocale": "nl-NL"
+  },
+  "et": {
+    "name": "Eesti",
+    "englishName": "Estonian",
+    "formatLocale": "et-EE"
+  },
+  "fi": {
+    "name": "Suomi",
+    "englishName": "Finnish",
+    "formatLocale": "fi-FI"
+  },
+  "fr": {
+    "name": "Français",
+    "englishName": "French",
+    "formatLocale": "fr-FR"
+  },
+  "de": {
+    "name": "Deutsch",
+    "englishName": "German",
+    "formatLocale": "de-DE"
+  },
+  "el": {
+    "name": "Ελληνικά",
+    "englishName": "Greek",
+    "formatLocale": "el-GR"
+  },
+  "ga": {
+    "name": "Gaeilge",
+    "englishName": "Irish",
+    "formatLocale": "ga-IE"
+  },
+  "it": {
+    "name": "Italiano",
+    "englishName": "Italian",
+    "formatLocale": "it-IT"
+  },
+  "lv": {
+    "name": "Latviešu",
+    "englishName": "Latvian",
+    "formatLocale": "lv-LV"
+  },
+  "lt": {
+    "name": "Lietuvių",
+    "englishName": "Lithuanian",
+    "formatLocale": "lt-LT"
+  },
+  "mt": {
+    "name": "Malti",
+    "englishName": "Maltese",
+    "formatLocale": "mt-MT"
+  },
+  "pl": {
+    "name": "Polski",
+    "englishName": "Polish",
+    "formatLocale": "pl-PL"
+  },
+  "pt": {
+    "name": "Português",
+    "englishName": "Portuguese",
+    "formatLocale": "pt-PT"
+  },
+  "ro": {
+    "name": "Română",
+    "englishName": "Romanian",
+    "formatLocale": "ro-RO"
+  },
+  "sk": {
+    "name": "Slovenčina",
+    "englishName": "Slovak",
+    "formatLocale": "sk-SK"
+  },
+  "sl": {
+    "name": "Slovenščina",
+    "englishName": "Slovenian",
+    "formatLocale": "sl-SI"
+  },
+  "es": {
+    "name": "Español",
+    "englishName": "Spanish",
+    "formatLocale": "es-ES"
+  },
+  "sv": {
+    "name": "Svenska",
+    "englishName": "Swedish",
+    "formatLocale": "sv-SE"
+  },
+  "lb": {
+    "name": "Lëtzebuergesch",
+    "englishName": "Luxembourgish",
+    "formatLocale": "lb-LU"
+  },
+  "ru": {
+    "name": "Русский",
+    "englishName": "Russian",
+    "formatLocale": "ru-RU"
+  },
+  "zh-CN": {
+    "name": "简体中文",
+    "englishName": "Chinese (Simplified)",
+    "formatLocale": "zh-CN"
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "englishName": "Chinese (Traditional)",
+    "formatLocale": "zh-TW"
+  },
+  "ar": {
+    "name": "العربية",
+    "englishName": "Arabic",
+    "formatLocale": "ar-EG",
+    "direction": "rtl"
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "englishName": "Hindi",
+    "formatLocale": "hi-IN"
+  },
+  "bn": {
+    "name": "বাংলা",
+    "englishName": "Bengali",
+    "formatLocale": "bn-BD"
+  },
+  "ur": {
+    "name": "اردو",
+    "englishName": "Urdu",
+    "formatLocale": "ur-PK",
+    "direction": "rtl"
+  },
+  "fa": {
+    "name": "فارسی",
+    "englishName": "Persian",
+    "formatLocale": "fa-IR",
+    "direction": "rtl"
+  },
+  "ja": {
+    "name": "日本語",
+    "englishName": "Japanese",
+    "formatLocale": "ja-JP"
+  },
+  "ko": {
+    "name": "한국어",
+    "englishName": "Korean",
+    "formatLocale": "ko-KR"
+  },
+  "id": {
+    "name": "Bahasa Indonesia",
+    "englishName": "Indonesian",
+    "formatLocale": "id-ID"
+  },
+  "tr": {
+    "name": "Türkçe",
+    "englishName": "Turkish",
+    "formatLocale": "tr-TR"
+  },
+  "vi": {
+    "name": "Tiếng Việt",
+    "englishName": "Vietnamese",
+    "formatLocale": "vi-VN"
+  },
+  "uk": {
+    "name": "Українська",
+    "englishName": "Ukrainian",
+    "formatLocale": "uk-UA"
+  },
+  "pt-BR": {
+    "name": "Português (Brasil)",
+    "englishName": "Portuguese (Brazil)",
+    "formatLocale": "pt-BR"
+  },
+  "sw": {
+    "name": "Kiswahili",
+    "englishName": "Swahili",
+    "formatLocale": "sw-TZ"
+  }
+}

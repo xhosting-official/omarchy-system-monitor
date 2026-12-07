@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "xhosting.system-monitor",
+  "name": "System Monitor",
+  "version": "1.1.0",
+  "author": "xhosting-official",
+  "license": "MIT",
+  "description": "CPU, GPU, memory, storage and network metrics with an on-demand details panel.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "Widget.qml"
+  },
+  "barWidget": {
+    "displayName": "System Monitor",
+    "description": "Live hardware metrics and history, using the system language and theme.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "schema": [
+      {
+        "key": "themeMode",
+        "type": "enum",
+        "label": "Theme",
+        "options": [
+          "system",
+          "light",
+          "dark"
+        ],
+        "defaultValue": "system"
+      },
+      {
+        "key": "language",
+        "type": "enum",
+        "label": "Language",
+        "options": [
+          "system",
+          "en",
+          "hu",
+          "bg",
+          "hr",
+          "cs",
+          "da",
+          "nl",
+          "et",
+          "fi",
+          "fr",
+          "de",
+          "el",
+          "ga",
+          "it",
+          "lv",
+          "lt",
+          "mt",
+          "pl",
+          "pt",
+          "ro",
+          "sk",
+          "sl",
+          "es",
+          "sv",
+          "lb",
+          "ru",
+          "zh-CN",
+          "zh-TW",
+          "ar",
+          "hi",
+          "bn",
+          "ur",
+          "fa",
+          "ja",
+          "ko",
+          "id",
+          "tr",
+          "vi",
+          "uk",
+          "pt-BR",
+          "sw"
+        ],
+        "defaultValue": "system"
+      }
+    ]
+  }
+}

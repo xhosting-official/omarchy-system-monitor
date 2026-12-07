@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh disk temperatures once a minute
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=60s
+AccuracySec=5s
+Unit=omarchy-system-monitor-smart.service
+
+[Install]
+WantedBy=timers.target

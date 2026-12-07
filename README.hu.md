@@ -1,0 +1,180 @@
+# Omarchy rendszerfigyelő
+
+**Közösségi bővítmény Omarchy Linuxhoz. Tesztelve: Omarchy 4.6.0 · Hyprland 0.57.2 · Quickshell 0.3.2 · Qt 6.12.1.**
+
+**ChatGPT és OpenAI Codex közreműködésével készült, MI-vel készített kódot, fordításokat és dokumentációt tartalmaz. MIT licenc.** [Eredet és MI-jelölés](AI_DISCLOSURE.md) · [Kompatibilitás](docs/COMPATIBILITY.md) · [Tesztelés](docs/TESTING.md) · [Képek](docs/SCREENSHOTS.md) · [Változások](CHANGELOG.md)
+
+
+[English documentation](README.md)
+
+Tömör rendszerfigyelő az Omarchy meglévő felső sávjában. A hardveradatok és grafikonok kattintásra megnyíló panelen jelennek meg. A panel a mellékattintásra, az Escape billentyűre vagy a bezárógombra eltűnik.
+
+## Képek
+
+A tesztgép valós mérései a telepített panelkomponensről rögzítve. A [képek leírása és mind a négy nyelvi/témaváltozat](docs/SCREENSHOTS.md) külön oldalon található.
+
+| Magyar · Sötét | Magyar · Világos |
+| --- | --- |
+| ![Magyar sötét panel](docs/screenshots/hu-dark.png) | ![Magyar világos panel](docs/screenshots/hu-light.png) |
+
+## Megjelenített adatok
+
+| Hely | Tartalom |
+| --- | --- |
+| Felső sáv | CPU-terhelés és -hőfok; az elsődleges GPU terhelése és hőfoka; RAM-használat; le- és feltöltési sebesség |
+| Processzor | Típus, fizikai magok és szálak száma, hardveres órajelhatárok, magonkénti aktuális órajel és terhelés, összesített grafikon, hőfok, mért csomag- és magfogyasztás |
+| Videokártyák | NVIDIA és AMD eszközök, GPU-nként külön terhelési grafikon, hőfok, grafikus órajel, memóriahasználat és jelentett fogyasztás |
+| Memória | Foglalt, teljes és elérhető RAM; swap használata |
+| Tárhelyek | HDD-k és SSD-k típusa, fizikai kapacitása, felcsatolt fájlrendszereik foglaltsága és szabad helye, olvasási/írási sebessége, elérhető hőfoka |
+| Rendszerérzékelők | A kernel által szolgáltatott további hőmérsékletek, a chip és az érzékelő saját nevével |
+| Hálózat | Aktív interfészek, aktuális le- és feltöltési sebesség, forgalmi grafikon |
+
+A bal kattintás a részletes panelt, a jobb kattintás a **btop** rendszerfigyelőt nyitja meg. A panelen külön btop-gomb is található. Kisebb képernyőn a részletek görgethetők.
+
+### Megjelenés
+
+A panel tetején **Rendszertéma**, **Világos** és **Sötét** mód választható. A választás az Omarchy `shell.json` fájljában, a widget `themeMode` beállításaként mentődik, és minden monitoron érvényesül.
+
+Az alapértelmezett **Rendszertéma** élőben követi az Omarchy színeit. A Világos és Sötét mód a részletes panelhez ad állandó, jól olvasható színpalettát. A sávban megjelenő értékek a sáv aktuális színeit használják. A betűméretet, térközöket, kereteket és animációkat az Omarchy stílusbeállításai adják.
+
+### Nyelv
+
+A felület minden szövegét a bővítmény **41 saját fordítási fájlja** tartalmazza. Linux- és Omarchy-fordítási szótárakat nem használ. A **Nyelv** menüben **Rendszer követése** vagy egy konkrét nyelv választható. A választás mentődik, és minden monitoron érvényesül. Új telepítésnél a rendszer követése az alapértelmezés.
+
+Az automatikus mód először az Omarchy nyelvválasztását olvassa, ennek hiányában az asztali munkamenet nyelvét (`LC_ALL`, `LC_MESSAGES`, `LANG`). Régiós változatnál először a pontos, majd az alapnyelvi fájlt keresi. Nem támogatott nyelvnél és hiányzó feliratnál a bővítmény saját angol szövegére esik vissza. A kínai írásrendszer és régió alapján egyszerűsített vagy hagyományos kínai változatot választ. Automatikus módban az Omarchy nyelvváltását élőben követi.
+
+A számformázás és az írásirány a kiválasztott nyelvhez igazodik a Qt területi beállításain keresztül. Az arab, perzsa és urdu felület a rendszer nyelvétől függetlenül jobbról balra rendeződik. [Teljes nyelvlista és visszaesési szabályok](docs/LANGUAGES.md).
+
+## Követelmények
+
+- Quickshell-alapú Omarchy a hozzá tartozó bővítménykezelővel. Ellenőrizve: **Omarchy 4.6.0**.
+- Python 3 és `lsblk`; ezek általában az Omarchy részei.
+- NVIDIA-adatokhoz működő NVIDIA-illesztőprogram és `nvidia-smi`.
+- AMD- és egyéb hőmérsékletekhez megfelelő kernelillesztőprogram és `/sys`-adatok.
+- Opcionális HDD-/ATA-hőfokhoz `smartmontools` és a mellékelt rendszersegéd.
+
+## Telepítés
+
+A Git-alapú bővítmény telepítése:
+
+```bash
+git clone https://github.com/xhosting-official/omarchy-system-monitor.git
+cd omarchy-system-monitor
+./install.sh
+```
+
+Privát tárolónál jogosult GitHub-fiók szükséges. Ha kell, jelentkezz be a `gh auth login`, majd a `gh auth setup-git` paranccsal. A tulajdonos által nyilvánossá tett tároló klónozásához nem kell fiók.
+
+A telepítő ellenőrzi a gyökérkönyvtári manifestet, elmenti a meglévő kézi telepítést és a `shell.json` fájlt, majd az `omarchy plugin add` paranccsal Git-munkapéldányt telepít a `~/.config/omarchy/plugins/xhosting.system-monitor/` könyvtárba. A beállításokat megőrzi. A widgetet a sáv jobb oldali részének elejére helyezi, és felteszi ennek az alkalmazásnak a rendszerfrissítés utáni hookját. A többi widgetet és tárolót nem módosítja.
+
+Közvetlen telepítés Omarchy-parancsokkal:
+
+```bash
+omarchy plugin add https://github.com/xhosting-official/omarchy-system-monitor.git --enable --yes
+~/.config/omarchy/plugins/xhosting.system-monitor/install-update-hook.sh
+```
+
+A mentések a `${XDG_STATE_HOME:-$HOME/.local/state}/omarchy-system-monitor/backups/` könyvtárba kerülnek. A Git-alapú telepítés az Omarchy szokásos `~/.config` könyvtárát használja. A `--local` kapcsoló fejlesztési példányok telepítésére szolgál a Git-alapú éles telepítés előtt.
+
+### HDD-k és SATA-meghajtók hőfoka
+
+Az NVMe-hőmérsékleteket közvetlenül a kernel érzékelőiből olvassa. Támogatott ATA-meghajtóknál az UDisks meglévő hőmérsékletadatai is használhatók. USB-s házaknál közvetlen SMART-hozzáférésre lehet szükség; ehhez telepíthető a külön olvasó:
+
+```bash
+sudo ./install-smart.sh
+```
+
+Ez szükség esetén telepíti a `smartmontools` csomagot, és egy root tulajdonú olvasót helyez el a `/usr/local/lib/omarchy-system-monitor/` könyvtárban. Egy systemd-időzítő percenként kiolvassa a SMART-hőfokokat, és csak az eszközneveket, illetve hőmérsékleteket teszi elérhetővé a `/run/omarchy-system-monitor/smart.json` fájlban.
+
+A segéd a `smartctl -n standby,0` kapcsolóval kér készenléti állapotot figyelembe vevő olvasást, korlátozott várakozási idővel. Nem csatol fel lemezeket, és nem módosítja a SMART- vagy energiabeállításokat. A hozzáférés és az alvó állapot felismerése a háztól és az illesztőprogramtól függ. Nem támogatott vagy alvó lemeznél hiányozhat a hőfok, a kapacitás ilyenkor is látható. A tárolt SMART-adatok három perc után elévülnek.
+
+### Mért CPU-fogyasztás
+
+Ha a RAPL-energiaszámlálókhoz rendszergazdai hozzáférés szükséges, bekapcsolható a külön olvasó:
+
+```bash
+sudo ./install-power.sh
+```
+
+Ez egy root tulajdonú, csak olvasó szolgáltatást telepít. Az energiaszámlálók két másodpercenkénti különbségéből számít wattban kifejezett fogyasztást, és a `/run/omarchy-system-monitor/power.json` fájlban teszi közzé. Nincs eszközhozzáférése vagy további Linux-jogosultsága. A CPU-sor a mért csomagfogyasztást mutatja; ha a hardver külön méri, a CPU-magok fogyasztása is megjelenik. A teljes csomagfogyasztás az integrált GPU-t és más lapkán belüli részeket is tartalmazhatja.
+
+Olvasható RAPL-adat hiányában támogatott Ryzen APU-nál az AMD driver közös `PPT · APU` értéke jelenhet meg. A nem támogatott érték hiányzó marad. A mérés forrását a panel jelzi; a terhelésből nem becsül fogyasztást.
+
+## Frissítés és eltávolítás
+
+A részletes nézet **Frissítés** gombja az Omarchy bővítményfrissítőjét indítja, amely alkalmazás előtt meg tudja mutatni a változásokat. A gomb mellett látható az aktuális, háromtagú verziószám.
+
+```bash
+omarchy plugin update xhosting.system-monitor
+```
+
+A telepített `post-update` hook az `omarchy update` után ennek az alkalmazásnak a frissítését is lefuttatja, kizárólag az `xhosting-official/omarchy-system-monitor` tárolóból. Gyors előretekerést és az Omarchy manifestellenőrzését használja. Hálózati hozzáférés csak az így kért frissítéskor történik, rendszeres háttérlekérdezés nincs. Ütköző helyi Git-módosítás esetén nem írja felül a munkát.
+
+A SMART- és fogyasztásolvasó root tulajdonú másolatként települ. Ha ezek kódja változik, az érintett példányt friss munkapéldányból a `sudo ./install-smart.sh` vagy `sudo ./install-power.sh` paranccsal lehet megújítani. A felhasználói Git-frissítés nem cserél csendben rendszergazdai kódot.
+
+A widget eltávolítása:
+
+```bash
+./uninstall.sh
+```
+
+Ez kikapcsolja a bővítményt, a fájljait pedig archiválja. A külön rendszerolvasó eltávolítása:
+
+```bash
+sudo ./remove-smart.sh
+sudo ./remove-power.sh
+```
+
+A `smartmontools` csomag megmarad, mert más program is használhatja.
+
+## Az adatok értelmezése
+
+- A CPU-, memória-, lemezforgalmi, hálózati és kernelhőmérséklet-adatokat egyetlen közös Python-folyamat gyűjti **2 másodpercenként**, több monitor esetén is.
+- Az NVIDIA-adatok **4 másodpercenként** frissülnek. A futás közben felfüggesztett NVIDIA-eszközt a gyűjtő alvóként jelzi.
+- A meghajtók felderítése és a SMART-gyorsítótár olvasása **30 másodpercenként**, a rendszerszintű SMART-olvasó **60 másodpercenként** fut.
+- A mag- és szálszám az online Linux-topológiát mutatja. A minimum- és maximumórajel a `cpuinfo_min_freq` / `cpuinfo_max_freq` adatból származik: az illesztőprogram által jelentett hardverhatár, nem az aktuális energiaprofil korlátja vagy külön ellenőrzött gyártói boostígéret. Az aktuális órajel forrása sorrendben a `cpuinfo_cur_freq`, a `scaling_cur_freq`, majd a `/proc/cpuinfo`. Egy fizikai mag mellett az SMT-szálai közül a legmagasabb elérhető órajel látható; a fejléc ezek magonkénti átlaga. Az egység automatikusan MHz/GHz között vált.
+- A fizikai mag terhelése a hozzá tartozó logikai SMT-szálak CPU-idő szerinti terhelésének átlaga. A topológia a külön processzorcsomagok magjait is megkülönbözteti. A GPU-k grafikonja az állandó PCI-eszközazonosítóhoz kötődik, így az eszközsorrend változása nem keveri össze a görbéket.
+- A grafikonok legfeljebb **60 mintát**, körülbelül két percet őriznek a memóriában. A felhasználói adatgyűjtő zárolt munkamenetnél leáll.
+- A hálózati számlálók az alapértelmezett útvonal interfészeit, ennek hiányában az aktív fizikai kapcsolatokat figyelik. Az értékek **bájt/másodpercben** értendők; a rövid K/M/G jelölések 1024-es váltást használnak.
+- A fizikai lemezkapacitás tízes alapú GB/TB, a fájlrendszer- és memóriaadatok kettes alapú KiB/MiB/GiB/TiB egységben jelennek meg. A szabad hely a fájlrendszer által fenntartott tartalék miatt eltérhet a teljes és foglalt hely különbségétől.
+- Egy btrfs-fájlrendszer több alkötetét nem számolja többször. A nem felcsatolt lemeznél a kapacitást mutatja, automatikus felcsatolás nélkül.
+- AMD APU esetén a teljesítményadat **PPT** jelölést kap, mert a driver a teljes lapkacsomag fogyasztását is jelentheti.
+- A további érzékelők megtartják a kernel szerinti nevüket, például `acpitz` vagy `mt7921_phy0`. Az ACPI-hőzóna nem kap automatikusan alaplapi chipset-megnevezést.
+
+Az adatgyűjtés helyben történik. Az adatgyűjtő nem küld hálózati kéréseket vagy telemetriát, és nem ment mérési előzményeket lemezre. A hardvernevek hossza korlátozott, megjelenítésük egyszerű szövegként történik.
+
+## Fejlesztés és ellenőrzés
+
+```bash
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+node tests/test_format.js
+node tests/test_language.js
+python3 tests/visual_matrix.py
+python3 tests/privacy_audit.py
+omarchy plugin validate .
+omarchy agent look plugin .
+```
+
+A Python-tesztek a CPU-/SMT-idő számítását, az órajelforrások sorrendjét és mértékegységváltását, az energiaszámláló átfordulását, a fordítások teljességét, a számlálók nullázódását, a fájlrendszerek egyszeri beszámítását, a hiányzó adatokat, az alvó GPU kezelését és a szenzornevek korlátozását ellenőrzik. A JavaScript-tesztek a nyelvválasztást, az angolra visszaesést, a GPU-nként külön tárolt előzményeket, a formázást és a jelölőnyelvre emlékeztető buboréksúgó-szövegek kezelését vizsgálják. Az `omarchy agent look plugin` az aktuális asztali témával készít előnézetet.
+
+A QML-szolgáltatás egyetlen adatgyűjtőt tart fenn. A `Widget.qml` a sávelem és a panel vezérlője, a `PanelContent.qml` a részletes nézet, az `Appearance.qml` a három paletta, a `Labels.qml` és a `Language.js` pedig a saját fordítási fájlok és az angol tartalék kiválasztását végzi. A nyelvek leírását a saját `locales.json` tartalmazza. A telepített bővítmény az Omarchy által kezelt Git-munkapéldány. Fejlesztéshez külön munkakönyvtárat használj; a mentett kiadások a natív frissítővel kerülnek a felületre.
+
+## Hibaelhárítás
+
+**Hiányzó GPU-adat:** ellenőrizd a `nvidia-smi` működését, illetve az AMD `/sys/class/drm` adatait. A nem elérhető érték helyén `—` jelenik meg.
+
+**Hiányzó HDD-hőfok:** ellenőrizd a `systemctl status omarchy-system-monitor-smart.timer` kimenetét és a `/run/omarchy-system-monitor/smart.json` fájlt. A lemeznek és a háznak támogatnia kell a SMART-továbbítást. A hőfok nem felcsatolt lemeznél is olvasható lehet.
+
+**Hiányzó chipset-érzékelő:** csak a kernel által biztosított szenzorok jelenhetnek meg. Az elérhető chipneveket a `sensors` paranccsal lehet megnézni.
+
+**Nem jelenik meg a widget:** futtasd az `omarchy plugin validate ~/.config/omarchy/plugins/xhosting.system-monitor`, majd az `omarchy-shell shell reloadPlugins` és az `omarchy bar put xhosting.system-monitor --section right --index 0` parancsokat.
+
+**Témaválasztás parancssorból:** az `omarchy bar set xhosting.system-monitor themeMode system` utolsó értéke `system`, `light` vagy `dark` lehet.
+
+## Adatvédelem és publikálás
+
+A [PRIVACY.md](docs/PRIVACY.md) leírja, mi kerülhet a képekre és a kiadási csomagba. Futásidejű minták, helyi mentések, abszolút munkaállomás-útvonalak és diagnosztikai naplók nem kerülnek a tárolóba.
+
+## Licenc
+
+MIT. Részletek: [LICENSE](LICENSE).

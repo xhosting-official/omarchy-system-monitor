@@ -1,0 +1,180 @@
+# Omarchy System Monitor
+
+**Community plugin for Omarchy Linux. Tested: Omarchy 4.6.0 · Hyprland 0.57.2 · Quickshell 0.3.2 · Qt 6.12.1.**
+
+**Created with ChatGPT and OpenAI Codex. Contains AI-generated/AI-assisted code, translations and documentation. MIT licensed.** [AI provenance](AI_DISCLOSURE.md) · [Compatibility](docs/COMPATIBILITY.md) · [Testing](docs/TESTING.md) · [Screenshots](docs/SCREENSHOTS.md) · [Changelog](CHANGELOG.md)
+
+
+[Magyar dokumentáció](README.hu.md)
+
+A compact monitor in the existing Omarchy bar, with hardware details and graphs available on click. The panel closes when you click outside it, press Escape, or use its close button.
+
+## Screenshots
+
+Real measurements from the test machine, captured from the installed panel component. See the [capture notes and all four language/theme views](docs/SCREENSHOTS.md).
+
+| English · Dark | English · Light |
+| --- | --- |
+| ![English dark panel](docs/screenshots/en-dark.png) | ![English light panel](docs/screenshots/en-light.png) |
+
+## What it shows
+
+| Location | Information |
+| --- | --- |
+| Bar | CPU load and temperature; primary GPU load and temperature; RAM use; download and upload rates |
+| CPU | Model, physical core/thread counts, hardware clock range, current clock and load per core, total load history, temperature, measured package/core power |
+| GPU | NVIDIA and AMD devices, separate load history for each device, temperature, graphics clock, memory use and reported power |
+| Memory | Used, total and available RAM; swap use |
+| Storage | HDD and SSD models, physical capacity, mounted filesystem usage, free space, read/write rates, available temperatures |
+| System sensors | Additional kernel temperature sensors, identified by their chip and sensor labels |
+| Network | Active interface names, current download/upload rates and history |
+
+Left-click opens the panel. Right-click opens **btop**. The panel also includes a btop button. Smaller screens can scroll through the details.
+
+### Appearance
+
+Choose **System**, **Light**, or **Dark** at the top of the panel. The selection is saved in the widget's `themeMode` setting in Omarchy's `shell.json` and shared across monitors.
+
+**System** is the default and follows the current Omarchy palette live. Light and Dark provide a fixed, readable panel palette. The bar label uses the bar's current colors. Fonts, spacing, borders and motion use Omarchy's style definitions.
+
+### Language
+
+All interface phrases come from the plugin's **41 bundled translation catalogs**. Linux and Omarchy translation catalogs are not used. The **Language** menu offers **Follow system** or an explicit language; the selection is saved and shared across monitors. New installations default to Follow system.
+
+Automatic selection reads Omarchy's language choice when present, then the desktop locale (`LC_ALL`, `LC_MESSAGES`, `LANG`). Regional variants use an exact catalog, then their base language; unsupported languages and missing strings fall back to the plugin's own English catalog. Chinese script/region variants select Simplified or Traditional Chinese. Changes to Omarchy's language choice are followed live in automatic mode.
+
+Number formatting and text direction follow the selected language using Qt's locale support. Arabic, Persian and Urdu mirror the panel independently of the desktop language. [Complete language list and fallback rules](docs/LANGUAGES.md).
+
+## Requirements
+
+- Omarchy with its Quickshell-based shell and plugin API. Verified on **Omarchy 4.6.0**.
+- Python 3 and `lsblk`, normally included with Omarchy.
+- NVIDIA metrics: a working NVIDIA driver and `nvidia-smi`.
+- AMD and other temperature sensors: matching kernel drivers exposing `/sys` data.
+- Optional HDD/ATA temperature support: `smartmontools` and the supplied system helper.
+
+## Install
+
+Install the Git-managed plugin using the provided installer:
+
+```bash
+git clone https://github.com/xhosting-official/omarchy-system-monitor.git
+cd omarchy-system-monitor
+./install.sh
+```
+
+A private repository requires an authorized GitHub account; authenticate with `gh auth login` and `gh auth setup-git` if needed. Public access, when enabled by the owner, requires no account for cloning.
+
+The installer validates the root manifest, backs up an existing manual installation and `shell.json`, and uses `omarchy plugin add` to install a Git checkout under `~/.config/omarchy/plugins/xhosting.system-monitor/`. Existing settings are preserved. It adds the widget at the beginning of the bar's right section and installs this app's `post-update` hook. Other widgets and repositories are unaffected.
+
+For direct Omarchy installation:
+
+```bash
+omarchy plugin add https://github.com/xhosting-official/omarchy-system-monitor.git --enable --yes
+~/.config/omarchy/plugins/xhosting.system-monitor/install-update-hook.sh
+```
+
+Backups are stored under `${XDG_STATE_HOME:-$HOME/.local/state}/omarchy-system-monitor/backups/`. The Git-managed installation uses Omarchy's standard `~/.config` plugin location. The `--local` installer option is intended for development copies before Git-managed installation.
+
+### HDD and SATA temperatures
+
+NVMe temperatures are read directly from kernel sensors. Supported ATA drives can also use UDisks' existing cached temperature data. USB enclosures may require direct SMART access; for these, install the optional reader:
+
+```bash
+sudo ./install-smart.sh
+```
+
+This installs `smartmontools` if needed and a root-owned reader under `/usr/local/lib/omarchy-system-monitor/`. A systemd timer reads SMART temperatures once a minute and publishes only a device-name/temperature map in `/run/omarchy-system-monitor/smart.json`.
+
+The helper requests standby-safe reads with `smartctl -n standby,0` and uses bounded timeouts. It does not mount drives or change their SMART/power settings. Access and standby reporting depend on the enclosure and driver. Unsupported or sleeping drives can show no temperature; their capacity remains visible. Cached SMART readings expire after three minutes.
+
+### Measured CPU power
+
+On systems where RAPL energy counters require root access, enable the optional reader:
+
+```bash
+sudo ./install-power.sh
+```
+
+This installs a root-owned, read-only service that publishes energy-counter differences as watts every two seconds in `/run/omarchy-system-monitor/power.json`. It has no device access or additional Linux capabilities. The CPU row shows measured package watts and, where provided by the hardware, a separate CPU-core domain reading. Package power can include the integrated GPU and other on-package components.
+
+Without a readable RAPL source, a compatible Ryzen APU can show the combined `PPT · APU` reading from the AMD driver. Unsupported readings remain unavailable. Measurement sources are identified in the panel; values are not estimated from utilization.
+
+## Update and remove
+
+The **Update** button in the details panel launches Omarchy's plugin updater, which can show changes before applying them. The current three-part version is displayed beside the button.
+
+```bash
+omarchy plugin update xhosting.system-monitor
+```
+
+The installed `post-update` hook also runs this app's update after `omarchy update`, fetching only `xhosting-official/omarchy-system-monitor`. It uses fast-forward updates and Omarchy's manifest validation. Network access occurs on these requested updates, not on a background polling schedule. Local Git changes are preserved by refusing conflicting updates.
+
+The privileged SMART and power readers are installed as root-owned copies. If their code changes, refresh the relevant copy with `sudo ./install-smart.sh` or `sudo ./install-power.sh` from an updated checkout. User-level Git updates do not silently replace privileged code.
+
+To remove the widget:
+
+```bash
+./uninstall.sh
+```
+
+This disables the plugin and archives its files. The optional system reader is removed separately:
+
+```bash
+sudo ./remove-smart.sh
+sudo ./remove-power.sh
+```
+
+`smartmontools` is retained because other tools may use it.
+
+## How the readings work
+
+- One shared Python process collects CPU, memory, disk I/O, network and kernel temperatures every **2 seconds**, including on multi-monitor desktops.
+- NVIDIA metrics refresh every **4 seconds**. A runtime-suspended NVIDIA device is left asleep and marked as sleeping.
+- Drive discovery and SMART-cache reads refresh every **30 seconds**. The privileged helper refreshes its cache every **60 seconds**.
+- CPU core/thread counts reflect the online Linux topology. Minimum and maximum clocks come from `cpuinfo_min_freq` / `cpuinfo_max_freq`: driver-reported hardware bounds, not the current power-policy limits or a separately verified marketing boost specification. Current clocks prefer `cpuinfo_cur_freq`, then `scaling_cur_freq`, then `/proc/cpuinfo`. Each physical core shows the highest available sibling-thread reading; the headline averages those core readings. Units switch automatically between MHz and GHz.
+- Physical-core load is the average CPU-time usage of the core's logical SMT threads; the topology distinguishes cores across CPU packages. Each GPU graph is keyed by its stable PCI device identity, so reordering devices does not mix histories.
+- Graphs keep up to **60 samples**, approximately two minutes, in memory. The user collector stops while the session is locked.
+- Network counters use the default-route interface(s), falling back to active physical interfaces. Rates are **bytes per second**. Compact K/M/G indicators use powers of 1024.
+- Physical drive capacity uses decimal GB/TB. Filesystem and memory figures use binary KiB/MiB/GiB/TiB. Available space can differ from total minus used because filesystems reserve space.
+- Multiple btrfs subvolume mounts are counted once per filesystem. Unmounted drives show capacity without being mounted automatically.
+- AMD APU power is identified as **PPT** because the driver can report the package's power rather than isolated GPU power.
+- Additional sensors retain their kernel chip names, for example `acpitz` or `mt7921_phy0`. An ACPI thermal zone is not automatically identified as a motherboard chipset.
+
+All collection is local. Metric collection has no network requests or external telemetry and does not retain history on disk. Hardware strings are bounded and rendered as plain text.
+
+## Development and verification
+
+```bash
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+node tests/test_format.js
+node tests/test_language.js
+python3 tests/visual_matrix.py
+python3 tests/privacy_audit.py
+omarchy plugin validate .
+omarchy agent look plugin .
+```
+
+Python tests cover CPU/SMT accounting, clock-source priority and frequency-unit conversion, energy-counter wraparound, catalog completeness, counter resets, filesystem deduplication, unavailable readings, standby handling and bounded sensor names. JavaScript tests cover language resolution, English fallback, per-device GPU histories, formatting and markup-shaped tooltip inputs. `omarchy agent look plugin` renders a preview using the current desktop theme.
+
+The QML service owns the single collector. `Widget.qml` is the bar entry and popup controller; `PanelContent.qml` renders the details; `Appearance.qml` supplies the three palettes; `Labels.qml` and `Language.js` select the plugin's own translation files and English fallbacks; `locales.json` owns the language metadata. The installed plugin is a Git checkout managed by Omarchy. Use a separate working checkout for development; committed updates are applied through the native updater.
+
+## Troubleshooting
+
+**No GPU reading:** confirm `nvidia-smi` works or the AMD driver exposes the relevant `/sys/class/drm` files. An unavailable value is displayed as `—`.
+
+**No HDD temperature:** check `systemctl status omarchy-system-monitor-smart.timer` and `/run/omarchy-system-monitor/smart.json`. The drive/enclosure must support SMART passthrough. An unmounted drive can still report temperature.
+
+**No additional chipset sensor:** only sensors provided by the kernel can appear. Check `sensors` for the available chip names.
+
+**Plugin does not appear:** run `omarchy plugin validate ~/.config/omarchy/plugins/xhosting.system-monitor`, then `omarchy-shell shell reloadPlugins` and `omarchy bar put xhosting.system-monitor --section right --index 0`.
+
+**Theme setting from the command line:** `omarchy bar set xhosting.system-monitor themeMode system` accepts `system`, `light` and `dark`.
+
+## Privacy and publication
+
+See [PRIVACY.md](docs/PRIVACY.md) for what is included in screenshots and release exports. Runtime samples, local backups, absolute workstation paths and diagnostic logs are excluded from the repository.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
