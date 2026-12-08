@@ -86,6 +86,31 @@ class MetricsTests(unittest.TestCase):
         rows = m.core_usage({}, {2: (100000, 90000)}, {})
         self.assertEqual(rows[0]['usage'], 0)
 
+    def test_total_cpu_time_matches_equal_smt_core_average(self):
+        # Four threads spend 80, 20, 40 and 0 ticks working out of 100 each.
+        previous = ('cpu 0 0 0 400 0 0 0 0\n'
+                    'cpu0 0 0 0 100\ncpu1 0 0 0 100\n'
+                    'cpu2 0 0 0 100\ncpu3 0 0 0 100\n')
+        current = ('cpu 140 0 0 660 0 0 0 0\n'
+                   'cpu0 80 0 0 120\ncpu1 20 0 0 180\n'
+                   'cpu2 40 0 0 160\ncpu3 0 0 0 200\n')
+        cores = m.core_usage(m.logical_counters(previous), m.logical_counters(current),
+                             {0: (0, 0), 1: (0, 0), 2: (0, 1), 3: (0, 1)})
+        total = m.cpu_percent(m.cpu_counters(previous), m.cpu_counters(current))
+        self.assertEqual([core['usage'] for core in cores], [50, 20])
+        self.assertEqual(total, 35)
+        self.assertEqual(total, sum(core['usage'] for core in cores) / len(cores))
+
+    def test_total_weights_threads_when_cores_have_different_smt_counts(self):
+        previous = {0: (100, 100), 1: (100, 100), 2: (100, 100)}
+        current = {0: (200, 120), 1: (200, 180), 2: (200, 200)}
+        cores = m.core_usage(previous, current, {0: (0, 0), 1: (0, 0), 2: (0, 1)})
+        total = m.cpu_percent((300, 300), (600, 500))
+        self.assertEqual([core['usage'] for core in cores], [50, 0])
+        self.assertEqual(total, 33.3)
+        self.assertNotEqual(total, sum(core['usage'] for core in cores) / len(cores))
+        self.assertEqual(total, round(sum(core['usage'] * len(core['logical']) for core in cores) / 3, 1))
+
     def test_guest_time_not_counted_twice(self):
         self.assertEqual(m.cpu_counters('cpu 100 20 30 400 5 6 7 8 40 10'), (576, 405))
 

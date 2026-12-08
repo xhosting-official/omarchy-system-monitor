@@ -6,7 +6,7 @@
 
 | Ellenőrzés | Eredmény és hatókör |
 | --- | --- |
-| Python regressziós tesztek | 60 teszt: fizikai CPU-topológia/SMT, órajelforrások sorrendje és Hz-re váltása, számlálók nullázódása, RAPL-számítás és átfordulás, fájlrendszerek foglaltsága, alvó és vegyes állapotú NVIDIA-eszközök, Intel/általános DRM-tesztadatok, fordítások, manifestek, frissítési/újraindítási döntések és a dokumentációellenőrző tesztjei |
+| Python regressziós tesztek | 62 teszt: fizikai CPU-topológia/SMT, az összterhelés és a magonkénti CPU-idő összevetése, órajelforrások sorrendje és Hz-re váltása, számlálók nullázódása, RAPL-számítás és átfordulás, fájlrendszerek foglaltsága, alvó és vegyes állapotú NVIDIA-eszközök, Intel/általános DRM-tesztadatok, fordítások, manifestek, frissítési/újraindítási döntések és a dokumentációellenőrző tesztjei |
 | JavaScript-ellenőrzések | Sikeres formázási, órajelegység-, szöveges buboréksúgó-, GPU-előzmény-, nyelvfelismerési és angol tartaléknyelvi ellenőrzések |
 | Teljes vizuális mátrix | 259 kirajzolt eset: 41 nyelv × rendszer/világos/sötét téma; továbbá betöltés, hiányzó mérés, alvó GPU, offline hálózat, elavult adat és nyelvmenü, valamint frissítési állapotok angolul, magyarul, arabul és egyszerűsített kínaiul; ismeretlen nyelv és élő automatikus nyelvváltás |
 | Natív integráció | Gyökérmanifest ellenőrzése; Omarchy-sávelőnézet; natív panel megnyitása/becsukása; mentett magyar nyelv és rendszertéma; közös adatgyűjtő a hárommonitoros asztalon |
@@ -14,6 +14,8 @@
 | Valós mérések | 8 fizikai mag / 16 szál; kb. 419 MHz–5,14 GHz jelentett hardverhatár; nyolc mag aktuális órajele; RAPL-csomag- és magfogyasztás; NVIDIA-/AMD-adatok; NVMe, USB HDD és további kernelhőmérők |
 | Képek | Valódi tömör sávkivágás és négy teljes panelkép a telepített komponensről, valós kétperces előzményekkel, magyar/angol nyelven, világos/sötét témával |
 | Publikálási ellenőrzés | Forrásfájlok és PNG-metaadatok vizsgálata privát elérési út, belépési adat, személyes e-mail-cím és IP-cím után; a tiszta kiadási export Git-szerzői adatainak külön ellenőrzése |
+
+A CPU-terhelés számítását **2026. december 8-án** ismét ellenőriztük a telepített adatgyűjtővel, amelynek forrása megegyezett ezzel a munkapéldánnyal. Három élő, kétmásodperces mintában összevetettük az összesített CPU-idő százalékát a nyolc fizikai mag / tizenhat szál átlagával; a legnagyobb eltérés fél százalékpont alatt maradt. A gépen `amd-pstate-epp` működött, `performance` órajel-szabályzóval és energiapreferenciával. Két további regressziós teszt vizsgálja az azonos és eltérő SMT-szálszámot. A számítás és az energiabeállítások változatlanok maradtak; a hőfokkorlát állítását későbbre halasztottuk.
 
 A valódi panelképen kiderült, hogy a bővítmény-újratöltés mellett a forrásfájlok és a Python-adatgyűjtő már frissek voltak, a beágyazott QML-nézet mégis a régi lefordított komponensből futott. A teljes, natív `omarchy restart shell` helyreállította a tényleges panelt; az 1.1.1 frissítő módosult commit után ezt automatikusan elvégzi. A képernyőn látható panelt előtte és utána is ellenőriztük.
 

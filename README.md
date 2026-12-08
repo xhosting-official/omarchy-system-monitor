@@ -160,6 +160,12 @@ sudo ./remove-power.sh
 
 All collection is local. Metric collection has no network requests or external telemetry and does not retain history on disk. Hardware strings are bounded and rendered as plain text.
 
+### CPU usage and clock speed
+
+CPU usage measures how much of the sampling interval the logical processors spent working, using differences in Linux's `/proc/stat` counters. Idle time and I/O-wait time are excluded. For example, working for 0.4 seconds during a 2-second interval means about **20% usage**, even if the core runs at 5 GHz while active. The clock reading describes frequency when sampled; a high frequency can coexist with substantial idle time. Dividing the current clock by the maximum would measure a frequency ratio, which is not CPU usage. See the [kernel's CPU-time documentation](https://docs.kernel.org/filesystems/proc.html#miscellaneous-kernel-statistics-in-proc-stat) and [frequency-scaling documentation](https://docs.kernel.org/admin-guide/pm/cpufreq.html).
+
+The total comes from the kernel's aggregate CPU-time counters. Each physical-core percentage averages its SMT threads. With the same number of threads per core, the displayed core average should closely match the total; short sampling intervals, counter granularity and rounding can cause small differences. With unequal SMT counts, cores must be weighted by their thread count. SMT usage percentages describe scheduled CPU time, not a proportional share of the core's maximum instruction throughput. The minimum/maximum clock range helps interpret the separate clock reading.
+
 ## Development and verification
 
 [GitHub Actions](https://github.com/xhosting-official/omarchy-system-monitor/actions/workflows/checks.yml) runs the regression suite on Python 3.10 and 3.14, plus JavaScript, shell syntax, documentation and publication-privacy checks on every push and pull request. Checks can also be started manually. See [verification](docs/TESTING.md#automatic-project-checks) for the scope and local commands.

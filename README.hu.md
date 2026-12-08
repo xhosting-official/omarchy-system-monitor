@@ -158,6 +158,12 @@ A `smartmontools` csomag megmarad, mert más program is használhatja.
 
 Az adatgyűjtés helyben történik. Az adatgyűjtő nem küld hálózati kéréseket vagy telemetriát, és nem ment mérési előzményeket lemezre. A hardvernevek hossza korlátozott, megjelenítésük egyszerű szövegként történik.
 
+### CPU-terhelés és órajel
+
+A CPU-terhelés azt mutatja, hogy a logikai processzorok a mérési időszak mekkora részében dolgoztak. Ezt a Linux `/proc/stat` számlálóinak változásából számítjuk; az üresjáratot és az I/O-várakozást kihagyjuk. Ha egy mag a két másodperces időszakból 0,4 másodpercet dolgozik, az körülbelül **20% terhelés**, akkor is, ha közben 5 GHz-en fut. Az órajel a leolvasáskor jelentett frekvencia, ezért magas órajel mellett is sok idő telhet pihenéssel. Az aktuális és maximális órajel aránya más adatot mutatna, nem a kihasználtságot. Részletek a kernel [CPU-időmérésről](https://docs.kernel.org/filesystems/proc.html#miscellaneous-kernel-statistics-in-proc-stat) és [órajel-szabályzásról](https://docs.kernel.org/admin-guide/pm/cpufreq.html) szóló leírásában.
+
+Az összterhelést a kernel összesített CPU-időszámlálói adják. A fizikai mag mellett az SMT-szálai átlagos terhelése jelenik meg. Ha minden maghoz ugyanannyi szál tartozik, a magok kijelzett átlaga közel azonos az összterheléssel; a rövid mérési időszak, a számlálók felbontása és a kerekítés kisebb eltérést okozhat. Eltérő szálszám esetén a magokat a hozzájuk tartozó szálak számával kell súlyozni. Az SMT-százalék processzoridőt fejez ki, nem a fizikai mag elméleti számítási teljesítményének arányát. A minimum- és maximumórajel a külön megjelenített órajel értelmezését segíti.
+
 ## Fejlesztés és ellenőrzés
 
 A [GitHub Actions](https://github.com/xhosting-official/omarchy-system-monitor/actions/workflows/checks.yml) minden feltöltésnél és módosítási javaslatnál lefuttatja a regressziós teszteket Python 3.10 és 3.14 alatt, valamint a JavaScript-, parancsfájl-, dokumentációs és publikálási adatvédelmi ellenőrzéseket. Kézzel is elindítható. A részleteket és a helyben futtatható parancsokat az [ellenőrzési leírás](docs/TESTING.hu.md#automatikus-projektellenőrzés) tartalmazza.

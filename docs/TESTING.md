@@ -6,7 +6,7 @@ Version **1.2.0**, verified on **7 December 2026**. Exact desktop and hardware v
 
 | Check | Result and scope |
 | --- | --- |
-| Python regression suite | 60 tests: physical CPU topology/SMT, clock-source priority and Hz conversion, counter resets, RAPL conversion/wraparound, disk filesystem accounting, sleeping and mixed-state NVIDIA devices, Intel/generic DRM fixtures, translations, manifests, update/restart decisions and documentation-checker regressions |
+| Python regression suite | 62 tests: physical CPU topology/SMT, aggregate versus per-core CPU-time usage, clock-source priority and Hz conversion, counter resets, RAPL conversion/wraparound, disk filesystem accounting, sleeping and mixed-state NVIDIA devices, Intel/generic DRM fixtures, translations, manifests, update/restart decisions and documentation-checker regressions |
 | JavaScript checks | Passing formatter, frequency units, plain-text tooltip, stable per-GPU history, language normalization and English fallback checks |
 | Complete visual matrix | 259 rendered cases: 41 languages × System/Light/Dark; plus loading, missing readings, sleeping GPU, offline network, stale readings and language-menu and update states in English, Hungarian, Arabic and Simplified Chinese; unsupported-language fallback and live automatic-language changes |
 | Native integration | Root plugin manifest validated; Omarchy bar preview rendered; native panel summon/hide; saved Hungarian/System preferences; shared collector across the three-monitor desktop |
@@ -14,6 +14,8 @@ Version **1.2.0**, verified on **7 December 2026**. Exact desktop and hardware v
 | Real telemetry | 8 physical cores / 16 threads; driver clock bounds about 419 MHz–5.14 GHz; eight live core clocks; RAPL package/core watts; NVIDIA and AMD metrics; NVMe/USB HDD and additional kernel temperatures |
 | Screenshots | Actual compact-bar crop and four complete panel images from the installed component with real two-minute histories, English/Hungarian and light/dark |
 | Publication checks | Source files and PNG metadata scanned for private paths, credentials, personal email addresses and IP addresses; fresh-history release export checked separately for Git author metadata |
+
+CPU accounting was checked again on **8 December 2026** against the installed collector, whose source matched this checkout. Three live two-second samples compared the aggregate CPU-time percentage with the average of eight physical cores / sixteen threads; the largest difference was under half a percentage point. The machine used `amd-pstate-epp` with the `performance` governor and energy preference. Two additional regression tests cover equal and unequal SMT thread counts. The calculation and power settings were left unchanged; temperature-limit control was deferred.
 
 A live screenshot exposed a limitation of plugin-only reloading: source files and the Python collector were current while nested QML still used the old compiled component. A complete native `omarchy restart shell` corrected the real panel, and the 1.1.1 updater now performs that restart after a changed commit. The physical screen was checked before and after the restart.
 
