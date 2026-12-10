@@ -56,15 +56,15 @@ jobs:
           package-manager-cache: false
       - name: Run JavaScript tests
         run: |
-          node tests/test_format.js
-          node tests/test_language.js
-          node tests/test_preferences.js
+          for test in tests/test_*.js; do
+            node "$test"
+          done
       - name: Check shell syntax without running installers
         shell: bash
         run: |
           while IFS= read -r -d '' script; do
             bash -n "$script"
-          done < <(git ls-files -z -- '*.sh' 'hooks/*')
+          done < <(git ls-files -z -- '*.sh' 'hooks/*' 'thermal-launcher')
       - name: Check documentation
         run: python tools/check_docs.py
       - name: Check publication privacy

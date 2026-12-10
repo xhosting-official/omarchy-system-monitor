@@ -13,6 +13,7 @@ import subprocess
 import sys
 import time
 from drm_stats import ClientStats
+from platform_state import PlatformState
 
 SYS = Path('/sys')
 PROC = Path('/proc')
@@ -170,6 +171,8 @@ class Sampler:
         self.smart_refresh = -100
         self.cpu_name = text(next((line.split(':', 1)[1].strip() for line in read(PROC / 'cpuinfo').splitlines()
                                    if line.startswith('model name')), 'CPU'))
+        self.platform = PlatformState()
+        self.drive_health = {}
 
     def discover(self, now):
         if now - self.discovery < 30:
@@ -218,13 +221,17 @@ class Sampler:
         if not chosen:
             chosen = {name for name in current if read(SYS / 'class/net' / name / 'operstate') == 'up'}
         rows = []
-        for name in sorted(chosen)[:8]:
+        for name in sorted(current)[:32]:
             if name in current:
                 down, up = rates(self.previous_net.get(name, current[name]), current[name], elapsed)
                 rows.append({'name': text(name, 32), 'down': down, 'up': up,
+                             'selected': name in chosen,
+                             'active': read(SYS / 'class/net' / name / 'operstate') == 'up',
                              'received': current[name][0], 'sent': current[name][1]})
         self.previous_net = current
-        return {'interfaces': rows, 'down': sum(r['down'] for r in rows), 'up': sum(r['up'] for r in rows)}
+        return {'interfaces': [r for r in rows if r['selected']], 'all_interfaces': rows,
+                'down': sum(r['down'] for r in rows if r['selected']),
+                'up': sum(r['up'] for r in rows if r['selected'])}
 
     def gpus(self, now):
         if now - self.gpu_refresh >= 4:
@@ -322,6 +329,7 @@ class Sampler:
             hw = next((p for p in self.hwmon if read(p / 'name') == 'nvme'
                        and (p / 'device').resolve().name == controller), None)
             rows.append({'name': name, 'model': text(disk.get('model') or name),
+                         'smart_warning': getattr(self, 'drive_health', {}).get(name),
                          'capacity': number(disk.get('size'), 0), 'temp': temperature(hw) if hw else self.drive_temperatures.get(name),
                          'read': rbps, 'write': wbps, **mounted_usage(disk)})
         self.previous_io = counters
@@ -329,12 +337,16 @@ class Sampler:
 
     def smart_temperatures(self):
         result = {}
-        # Optional root-owned helper publishes only temperatures, never SMART identities.
+        self.drive_health = {}
+        # Optional root-owned helper publishes temperatures and health flags, never identities.
         try:
             cached = json.loads(read('/run/omarchy-system-monitor/smart.json', '{}'))
             if 0 <= time.time() - number(cached.get('timestamp'), 0) < 180:
+                for name, value in cached.get('health', {}).items():
+                    if re.fullmatch(r'(?:sd[a-z]+|nvme\d+n\d+)', name) and type(value) is bool:
+                        self.drive_health[name] = value
                 for name, value in cached.get('temperatures', {}).items():
-                    if re.fullmatch(r'sd[a-z]+', name) and number(value) is not None:
+                    if re.fullmatch(r'(?:sd[a-z]+|nvme\d+n\d+)', name) and number(value) is not None:
                         result[name] = number(value)
         except (ValueError, AttributeError, TypeError):
             pass
@@ -430,6 +442,7 @@ class Sampler:
                        'swap_used': mem.get('SwapTotal', 0) - mem.get('SwapFree', 0)},
             'gpus': gpus, 'disks': self.storage(now, elapsed), 'network': self.network(elapsed),
             'sensors': self.sensors(),
+            'platform': self.platform.sample(now),
         }
 
 

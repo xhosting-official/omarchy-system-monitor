@@ -18,6 +18,13 @@ The supported desktop is Omarchy Linux with its Hyprland/Quickshell plugin host.
 | Optional smartmontools | `smartctl` ≥ 7.0 | ATA/USB SMART temperature JSON |
 | Optional NVIDIA tools | `nvidia-smi` with the matching NVIDIA driver | Official-driver GPU metrics; not required for AMD/Intel/nouveau |
 | Optional HTTPS trust | Working Python SSL CA store | GitHub version checks |
+| Optional libnotify | `/usr/bin/notify-send` | Local notifications; disabled by default |
+| Optional power-profiles-daemon | `/usr/bin/powerprofilesctl` | Read-only active power profile |
+| Optional polkit | `/usr/bin/pkexec` | Administrator authorization for temperature control |
+| Optional RyzenAdj | Root-owned `/usr/bin/ryzenadj` with working `--info` | Supported AMD temperature targets; tested with 0.19.0 |
+| Optional ryzen_smu | Compatible kernel module and matching kernel headers | RyzenAdj table access when strict memory protection blocks its other backend; explicitly installed, never a required monitor dependency |
+
+The temperature installer has its own `./check-dependencies.sh --component thermal` preflight. It requires Python, systemd, polkit and installation tools; RyzenAdj is optional because the Intel path does not use it. Presence checks do not prove a readable firmware table. See [temperature setup](THERMAL.md) for backend detection and verification. External packages retain their own licenses.
 
 Qt versions are obtained from Qt's own version tool, with an Arch package fallback, and the declarative package. These checks complement manifest validation; they do not prove every hardware model or driver exposes every sensor. Kernel sysfs sensors need no `lm-sensors` Python package. CPU power needs readable RAPL counters or the documented supported fallback.
 

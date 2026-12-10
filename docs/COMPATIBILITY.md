@@ -27,3 +27,9 @@ Additional test versions: **Linux 7.3.6-11-omarchy · Python 3.14.10 · smartmon
 DRM fdinfo follows the [kernel usage-statistics ABI](https://docs.kernel.org/gpu/drm-usage-stats.html), deduplicates shared clients and normalizes engine capacity. It sees accessible clients of the current user, so a `DRM clients` load is a best-effort client-engine reading, not a promise of system-wide GPU utilization. Missing data remains `—`. Device histories use stable identities and are kept separate for up to 16 GPUs.
 
 No application can expose a temperature, clock or power reading that a device and its Linux driver do not provide. “Supported adapter” means it is handled without inventing readings; it does not mean every CPU/GPU model has been physically tested. See [TESTING.md](TESTING.md) for what was actually run.
+
+## Version 1.3.0 additions
+
+Power profiles use a read-only `powerprofilesctl` request with an explicit unknown fallback. Recent CPU thermal events are available only where Linux exports `core_throttle_count`; the Ryzen test machine does not export that interface, so it displays unavailable instead of inferred throttling. Notifications and longer history are handled in the shared QML service.
+
+The optional Ryzen controller was physically checked on the listed 7840HS with RyzenAdj 0.19.0 and `ryzen_smu-dkms-git` 191.d298366-1: the target changed 100 → 95 → 100 °C with readback. The matching Phoenix PCI module alias was verified. Intel temperature writes are limited to an exposed, recognized TCC-offset interface and readable `coretemp` critical threshold; that path has fixture coverage only. Other models without verified ceilings remain unsupported for writes while ordinary monitoring continues. See [thermal compatibility and installation](THERMAL.md).

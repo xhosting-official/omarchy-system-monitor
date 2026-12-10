@@ -1,5 +1,5 @@
 [Unit]
-Description=Read disk temperatures for the Omarchy system monitor
+Description=Read disk temperatures and health for the Omarchy system monitor
 
 [Service]
 Type=oneshot
@@ -7,7 +7,7 @@ ExecStart=/usr/bin/python3 -I /usr/local/lib/omarchy-system-monitor/smart-reader
 RuntimeDirectory=omarchy-system-monitor
 RuntimeDirectoryMode=0755
 RuntimeDirectoryPreserve=yes
-TimeoutStartSec=45
+TimeoutStartSec=90
 UMask=0022
 NoNewPrivileges=yes
 ProtectSystem=strict

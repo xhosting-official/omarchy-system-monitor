@@ -27,3 +27,9 @@ További tesztverziók: **Linux 7.3.6-11-omarchy · Python 3.14.10 · smartmonto
 A DRM-fdinfo olvasás a [kernel szabványos felületét](https://docs.kernel.org/gpu/drm-usage-stats.html) követi. Az osztott klienseket egyszer számolja, és figyelembe veszi a motorok kapacitását. Csak az aktuális felhasználó számára olvasható klienseket látja, ezért a `DRM clients` jelölés részleges motorhasználati mérés, nem feltétlenül a teljes gép GPU-terhelése. A hiányzó adat helyén `—` marad. Legfeljebb 16 GPU előzményeit kezeli, eszközönként külön azonosítóval és grafikonnal.
 
 Ha a hardver vagy a Linux-illesztőprogram nem szolgáltat hőfokot, órajelet vagy fogyasztást, a program sem tud valós értéket megjeleníteni. A támogatott adatforrás nem jelenti minden CPU-/GPU-modell fizikai kipróbálását. A tényleges ellenőrzéseket a [ellenőrzési leírás](TESTING.hu.md) sorolja fel.
+
+## Az 1.3.0 kiegészítései
+
+Az energiaprofil csak olvasó `powerprofilesctl` lekérdezésből származik, egyértelmű ismeretlen tartalékállapottal. Friss CPU-hőkorlátozási esemény csak ott érhető el, ahol a Linux közli a `core_throttle_count` számlálót. A Ryzen tesztgép ezt nem adja meg, ezért következtetett hőkorlátozás helyett nem elérhető jelzés látszik. Az értesítéseket és hosszabb előzményt a közös QML-szolgáltatás kezeli.
+
+A felsorolt 7840HS gépen az opcionális Ryzen-vezérlő valódi próbája RyzenAdj 0.19.0 és `ryzen_smu-dkms-git` 191.d298366-1 mellett sikerült: a hőfokcél 100 → 95 → 100 °C-ra változott, visszaellenőrizve. A Phoenix eszközhöz illő automatikus PCI-modulbetöltési azonosítót is ellenőriztük. Intel hőfokírás csak ismert, elérhető TCC-eltolási interfésszel és kiolvasható `coretemp` kritikus határral működhet; ez az ág csak tesztadatokkal lett ellenőrizve. Igazolt plafon nélküli más modelleken az írás tiltott, a szokásos mérés továbbra is működik. Részletek a [hőfokvezérlés támogatásáról és telepítéséről](THERMAL.hu.md).

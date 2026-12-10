@@ -2,19 +2,15 @@
 
 [English](SCREENSHOTS.md)
 
-A képek a [kompatibilitási leírásban](COMPATIBILITY.hu.md) megadott tesztgép **valós méréseit** mutatják. 2026. december 7-én, a **telepített rendszerfigyelő QML-komponenséről** készültek. A komponens a panel szokásos tartalmi szélességével, képernyőn kívül lett kirajzolva; a teljes görgethető tartalom egyetlen képen látszik. A valódi adatgyűjtő a rögzítés előtt 60 darab, két másodpercenkénti mintát gyűjtött. A képek értékei eltérhetnek, mert a mérés a nyelv és a téma váltása közben is folytatódott.
+**1.3.0** verzió, **2026. december 10-i** felvételek a [tesztgép](COMPATIBILITY.hu.md) valós méréseivel. A valódi adatgyűjtő 60 mintát, körülbelül két percet gyűjtött. A nyelvi és témaváltozatok ugyanazt a tényleges pillanatképet és előzményt használják az összehasonlíthatóságért; nem generált illusztrációk vagy mesterséges mérési adatok.
 
-A panelgaléria és a sávkép az **1.2.0** verziót mutatja; a teljes panelen az új verziókeresési kezelőszervek is látszanak.
+A teljes QML-panel a szokásos, 510 képpontos tartalmi szélességével, képernyőn kívül lett kirajzolva; a görgethető tartalom egyetlen képen szerepel. A tömör sávkép az Omarchy widgetelőnézete kétszeres nagyításban, ugyanazzal a valódi pillanatképpel; nem más asztali ablakok kivágása. A szokásos felugró panel magassága korlátozott, ezért görgethető. A felvételek készítése nem módosította a mentett asztali nyelvet és témát.
 
-A négy teljes panelkép nem generált illusztráció vagy tesztadat. Csak a panel tartalmát mutatják; a környező asztal, más ablakok, értesítések és a sáv kimaradnak. A sávnézet külön kivágásként szerepel alább. A valódi asztali felugró panel magassága korlátozott, kisebb kijelzőn görgethető. A képeken szerepel a mag- és szálszám, az órajelhatár, a magonkénti aktuális órajel, a külön GPU-grafikonok, a fogyasztás, a tárhelyek és az érzékelők.
+A kilenc PNG nem tartalmaz szöveges vagy EXIF-metaadatot. A hardvertípus, mért érték, általános csatolási pont, interfésznév és PCI-hely szándékosan látható; sorozatszám, IP-cím, értesítés vagy más ablak nincs rajtuk. Részletek az [adatvédelemről](PRIVACY.hu.md). A látható 100 °C az utoljára ellenőrzött firmware-cél, nem ajánlott beállítás vagy pontosan garantált hőmérsékleti plafon.
 
-Az öt PNG nem tartalmaz szöveges vagy EXIF-metaadatot. A hardvertípusok, mért értékek, általános csatolási pontok és PCI-helyek szándékosan láthatók. Részletek: [PRIVACY.md](PRIVACY.hu.md).
+## Tömör sávnézet
 
-## Felső sáv
-
-A valóban futó widget kivágása a felső sávból, a rögzítőeszköz kétszeres nagyításával. Az aktív Omarchy-témát követi; más widget, tálcaikon és asztali tartalom nem kerül a képre. A CPU/GPU terhelése és hőfoka, a RAM és a hálózati sebesség a részletes panel megnyitása nélkül is látható. Újabb kiadásnál `↑ vX.Y.Z` egészíti ki; a képen naprakész telepítés látszik.
-
-![A telepített rendszerfigyelő a felső sávban](screenshots/bar-system.png)
+![A widget előnézete valós mérésekkel](screenshots/bar-system.png)
 
 ## Magyar · Sötét
 
@@ -31,3 +27,13 @@ A valóban futó widget kivágása a felső sávból, a rögzítőeszköz kétsz
 ## Angol · Világos
 
 ![Angol · Világos panel](screenshots/en-light.png)
+
+## Hőfokbeállítások
+
+| Magyar · Sötét | Magyar · Világos |
+| --- | --- |
+| ![Magyar sötét hőfokbeállítás](screenshots/hu-dark-thermal.png) | ![Magyar világos hőfokbeállítás](screenshots/hu-light-thermal.png) |
+
+| Angol · Sötét | Angol · Világos |
+| --- | --- |
+| ![Angol sötét hőfokbeállítás](screenshots/en-dark-thermal.png) | ![Angol világos hőfokbeállítás](screenshots/en-light-thermal.png) |

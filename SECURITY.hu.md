@@ -2,6 +2,16 @@
 
 [English](SECURITY.md)
 
+## Választható hőfokvezérlő
+
+Az 1.3.0 hőfokvezérlője külön telepíthető, jogosultságot igénylő író komponens. A védett indító elkülönített módban futtatja a rendszer Pythonját, és root tulajdonú telepített másolatot tölt be; nem a felhasználó által írható bővítménykönyvtárból importál. A grafikus műveletek rögzített `pkexec` programmal és argumentumlistával, aktív rendszergazdai jóváhagyást kérő polkit-szabállyal indulnak. Nincs jelszó nélküli sudo-szabály, állandó parancskiszolgáló vagy hálózati vezérlővégpont.
+
+A vezérlő csak az `init`, `status`, `set EGÉSZ_SZÁM` és `reset` műveleteket fogadja, felhasználói elérési út nélkül. Ellenőrzi a gyári plafont, az adott rendszerindításhoz rögzíti az eredeti célt, sorba rendezi a műveleteket, és a felülettől függetlenül ismét ellenőrzi a határokat. Csak 50 °C-tól, ötfokos lépésekben, a plafonon belüli cél engedélyezett; a rögzített eredeti pontosan visszaállítható. Ismeretlen vagy többértelmű hardver, virtuális gép, nem megbízható állapot, hibás cél és sikertelen visszaolvasás esetén nem ad sikerjelzést. A sikerhez második hardveres lekérdezés szükséges. A hibás visszaolvasás önmagában nem igazolja, hogy nem történt változás; ilyenkor külön ellenőrzés és visszaállítás kell.
+
+Az induláskori kiolvasó szolgáltatás hálózata, fájlrendszere, névterei és Linux-jogosultságai korlátozottak. A grafikus `pkexec` műveletek rövid életű root folyamatok, nem a szigorúan korlátozott, csak olvasó fogyasztásmérő szolgáltatásban futnak: a kernel, Python, RyzenAdj/kernelmodul vagy Intel kernelinterfész továbbra is kiemelt bizalmi függőség. Az SMU-modult külön, rendszergazda telepíti. Az alkalmazás nem lazítja a memóriavédelmet, Secure Bootot vagy modulaláírást, és nem állít órajelet, feszültséget, ventilátort vagy fogyasztási keretet. A root más eszközöket ettől függetlenül használhat. Részletek a [telepítésről, támogatásról és eltávolításról](docs/THERMAL.hu.md).
+
+Az értesítések külön bekapcsolhatók, és korlátozott hosszúságú egyszerű szöveget adnak át a helyi `notify-send` programnak. A küszöb, fennállási idő, hiszterézis és eszközönkénti/feltételenkénti ismétlési idő korlátozza a jelzéseket. Eszközből származó szöveg nem fut le parancsként. Az előzmény legfeljebb egy óra adata, csak memóriában; zároláskor törlődik, késve érkező sor sem tölti vissza. Egyik funkció sem küld mérési adatokat hálózatra.
+
 Ez a leírás a jelenlegi felépítést és ellenőrzéseket ismerteti; nem teljes kockázatmentességi ígéret vagy független behatolási tanúsítvány.
 
 - A rendszerfigyelő nem nyit TCP-/UDP-figyelőportot, és nincs internet felől elérhető távoli vezérlési felülete. A diagnosztikai IPC a Quickshell meglévő, felhasználói futási könyvtárban lévő helyi socketjét használja.

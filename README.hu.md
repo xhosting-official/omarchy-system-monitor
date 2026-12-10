@@ -10,11 +10,11 @@ Tömör rendszerfigyelő az Omarchy meglévő felső sávjában. A hardveradatok
 
 ## Képek
 
-A tesztgép valós mérései a telepített panelkomponensről rögzítve. A [képek leírása és mind a négy nyelvi/témaváltozat](docs/SCREENSHOTS.hu.md) külön oldalon található.
+A tesztgép valós mérései a valódi QML-panelről rögzítve. A [képek leírása és mind a négy nyelvi/témaváltozat](docs/SCREENSHOTS.hu.md) külön oldalon található.
 
-A telepített rendszerfigyelő tömör nézete a felső sávban, a tesztgépen rögzítve, kétszeres méretben:
+A widget előnézete valós mérésekkel, kétszeres nagyításban:
 
-![A telepített rendszerfigyelő a felső sávban](docs/screenshots/bar-system.png)
+![A widget előnézete valós mérésekkel](docs/screenshots/bar-system.png)
 
 | Magyar · Sötét | Magyar · Világos |
 | --- | --- |
@@ -31,6 +31,8 @@ A telepített rendszerfigyelő tömör nézete a felső sávban, a tesztgépen r
 | Tárhelyek | HDD-k és SSD-k típusa, fizikai kapacitása, felcsatolt fájlrendszereik foglaltsága és szabad helye, olvasási/írási sebessége, elérhető hőfoka |
 | Rendszerérzékelők | A kernel által szolgáltatott további hőmérsékletek, a chip és az érzékelő saját nevével |
 | Hálózat | Aktív interfészek, aktuális le- és feltöltési sebesség, forgalmi grafikon |
+
+Az **1.3.0** magyarázó súgókat, energiaprofil- és hőkorlátozási jelzést, testreszabható sávot, tartós feltételekre kapcsolható értesítéseket, választható 2/15/30/60 perces előzményt és külön rendszergazdai jóváhagyáshoz kötött CPU-hőfokcélt ad. Részletek a [beállítások és értesítések](docs/FEATURES.hu.md), illetve a [hőfokszabályzás telepítése és korlátai](docs/THERMAL.hu.md) leírásban.
 
 A bal kattintás a részletes panelt, a jobb kattintás a **btop** rendszerfigyelőt nyitja meg. A panelen külön btop-gomb is található. Kisebb képernyőn a részletek görgethetők.
 
@@ -149,7 +151,7 @@ A `smartmontools` csomag megmarad, mert más program is használhatja.
 - A meghajtók felderítése és a SMART-gyorsítótár olvasása **30 másodpercenként**, a rendszerszintű SMART-olvasó **60 másodpercenként** fut.
 - A mag- és szálszám az online Linux-topológiát mutatja. A minimum- és maximumórajel a `cpuinfo_min_freq` / `cpuinfo_max_freq` adatból származik: az illesztőprogram által jelentett hardverhatár, nem az aktuális energiaprofil korlátja vagy külön ellenőrzött gyártói boostígéret. Az aktuális órajel forrása sorrendben a `cpuinfo_cur_freq`, a `scaling_cur_freq`, majd a `/proc/cpuinfo`. Egy fizikai mag mellett az SMT-szálai közül a legmagasabb elérhető órajel látható; a fejléc ezek magonkénti átlaga. Az egység automatikusan MHz/GHz között vált.
 - A fizikai mag terhelése a hozzá tartozó logikai SMT-szálak CPU-idő szerinti terhelésének átlaga. A topológia a külön processzorcsomagok magjait is megkülönbözteti. A GPU-k grafikonja az állandó PCI-eszközazonosítóhoz kötődik, így az eszközsorrend változása nem keveri össze a görbéket.
-- A grafikonok legfeljebb **60 mintát**, körülbelül két percet őriznek a memóriában. A felhasználói adatgyűjtő zárolt munkamenetnél leáll.
+- A grafikonok **60 átlagolt időszakaszt** mutatnak, választható 2/15/30/60 perces ablakban. A memóriában legfeljebb egy óra korlátozott méretű mérési adata marad meg. Zároláskor az előzmény törlődik, és a felhasználói adatgyűjtő leáll. Az előzmény nem kerül lemezre.
 - A hálózati számlálók az alapértelmezett útvonal interfészeit, ennek hiányában az aktív fizikai kapcsolatokat figyelik. Az értékek **bájt/másodpercben** értendők; a rövid K/M/G jelölések 1024-es váltást használnak.
 - A fizikai lemezkapacitás tízes alapú GB/TB, a fájlrendszer- és memóriaadatok kettes alapú KiB/MiB/GiB/TiB egységben jelennek meg. A szabad hely a fájlrendszer által fenntartott tartalék miatt eltérhet a teljes és foglalt hely különbségétől.
 - Egy btrfs-fájlrendszer több alkötetét nem számolja többször. A nem felcsatolt lemeznél a kapacitást mutatja, automatikus felcsatolás nélkül.
@@ -173,6 +175,8 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 node tests/test_format.js
 node tests/test_language.js
 node tests/test_preferences.js
+node tests/test_history.js
+node tests/test_alerts.js
 python3 tools/check_docs.py
 python3 tests/visual_matrix.py
 python3 tests/privacy_audit.py

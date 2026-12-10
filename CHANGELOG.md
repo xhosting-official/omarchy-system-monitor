@@ -4,6 +4,16 @@
 
 Versions use **major.minor.patch**.
 
+## 1.3.0
+
+- Explanatory metric tooltips, read-only power-profile information and explicitly reported thermal-limit events.
+- Configurable bar fields and explicit GPU, drive and network-interface selection; missing selected devices remain unavailable.
+- Selectable 2/15/30/60-minute graphs with one hour of bounded, memory-only readings and averaged display buckets; lock clears the buffer, including late collector lines.
+- Opt-in sustained-temperature, free-space and SMART warnings, with hysteresis and per-condition/device cooldowns; updated SATA/USB/NVMe health reader.
+- Optional root-owned, administrator-authorized CPU temperature target: verified factory/captured firmware ceiling, 50 °C minimum and 5 °C steps, readback confirmation and restore. Supported RyzenAdj and exposed Intel TCC paths only; unsupported hardware stays disabled.
+- All 41 own language catalogs cover the new interface. Added control/history/notification/security regressions and expanded the visual matrix to 343 cases. Real Ryzen 7840HS target changes passed 100 → 95 → 100 °C without disabling strict memory protection.
+- Hungarian and English control, thermal, dependency, security, privacy and verification documentation updated.
+
 ## 1.2.0
 
 - Hardened optional root readers with Unix-only sockets and restricted namespace creation; documented security boundaries.

@@ -4,6 +4,16 @@
 
 A verziószám felosztása: **főverzió.újfunkció.javítás**.
 
+## 1.3.0
+
+- Magyarázó súgók, csak olvasott energiaprofil-adatok és kifejezetten jelentett hőkorlátozási események.
+- Választható sávmezők, konkrét GPU, meghajtó és hálózati interfész; eltűnt kiválasztott eszköznél hiányzó adat marad.
+- 2/15/30/60 perces grafikonok, legfeljebb egy óra korlátozott méretű adattal, csak memóriában és időszakaszonként átlagolt kijelzéssel. Zároláskor a puffer törlődik, későn érkező mérés sem tölti vissza.
+- Külön bekapcsolható tartós hőmérsékleti, szabadhely- és SMART-jelzések, hiszterézissel és eszközönkénti/feltételenkénti ismétlési idővel; frissített SATA/USB/NVMe állapotolvasó.
+- Külön root tulajdonú, rendszergazdai jóváhagyáshoz kötött CPU-hőfokcél: ellenőrzött gyári/rögzített firmware-plafon, legalább 50 °C, 5 °C-os lépések, visszaellenőrzés és visszaállítás. Csak támogatott RyzenAdj vagy kiolvasható Intel TCC interfésszel; ismeretlen hardveren tiltva marad.
+- Mind a 41 saját nyelvi fájl tartalmazza az új felületet. Új vezérlési, előzmény-, értesítési és biztonsági tesztek; 343 esetes képi mátrix. Ryzen 7840HS gépen a valódi 100 → 95 → 100 °C próba sikerült, a szigorú memóriavédelem kikapcsolása nélkül.
+- Friss magyar és angol beállítási, hőfokvezérlési, függőségi, biztonsági, adatvédelmi és ellenőrzési dokumentáció.
+
 ## 1.2.0
 
 - A külön rendszergazdai olvasók csak Unix-socketet használhatnak, névtér-létrehozásuk korlátozott; a biztonsági határok dokumentálva.

@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def fixtures():
     base = {
         'version': 1,
+        'platform': {'profile':'performance','driver':'amd-pstate-epp','governor':'performance','epp':'performance',
+                     'recent_thermal_events':None,'thermal_installed':True,
+                     'thermal':{'status':'ready','current':80,'ceiling':95,'confirmed_at':0,'backend':'ryzenadj'}},
         'cpu': {'name':'Example 8-core CPU','usage':42,'temp':63,'ghz':3.7,'power':36,'core_power':24,
                 'power_source':'RAPL · Package','physical_cores':8,'threads':16,
                 'frequency_hz':3.7e9,'min_frequency_hz':419421000,'max_frequency_hz':5.2e9,
@@ -54,6 +57,9 @@ def fixtures():
     states['language-menu']=copy.deepcopy(base)
     for name in ['updates-current','updates-error','updates-checking','updates-off']:
         states[name]=copy.deepcopy(base)
+    for name in ['settings-bar','settings-alerts','settings-history','settings-thermal','thermal-missing','thermal-busy','thermal-error']:
+        states[name]=copy.deepcopy(base)
+    states['thermal-missing']['platform'].update(thermal_installed=False,thermal={'status':'unavailable'})
     return states
 
 
@@ -84,6 +90,9 @@ def main():
               for code in ['en','hu','ar','zh-CN'] for theme in ['system','light','dark']
               for scenario in ['loading','missing','sleeping','offline','stale','many-gpus','language-menu',
                                'updates-current','updates-error','updates-checking','updates-off']]
+    cases += [{'language':code,'expected':code,'theme':theme,'scenario':scenario}
+              for code in ['en','hu','ar','zh-CN'] for theme in ['system','light','dark']
+              for scenario in ['settings-bar','settings-alerts','settings-history','settings-thermal','thermal-missing','thermal-busy','thermal-error']]
     cases += [{'language':'xx-YY','expected':'en','theme':'dark','scenario':'live'}]
     cases += [{'language':'system','system':code,'expected':expected,'theme':'dark','scenario':'live'}
               for code,expected in [('hu','hu'),('de','de'),('xx-YY','en')]]
@@ -92,6 +101,7 @@ def main():
 import Quickshell
 import qs.Commons as Commons
 import "Monitor" as Monitor
+import "Monitor/Preferences.js" as Preferences
 
 ShellRoot {
   id: root
@@ -117,6 +127,7 @@ ShellRoot {
         x: 18; y: 18; width: 464
         onLanguageRequested: function(code) { languageMode = code }
         onThemeRequested: function(mode) { themeMode = mode }
+        onPreferenceRequested: function(key, value) { var p = Object.assign({}, preferences); p[key] = value; preferences = Preferences.normalize(p) }
       }
     }
   }
@@ -125,6 +136,15 @@ ShellRoot {
     var children = item.children || []
     for (var i = 0; i < children.length; i++) {
       var found = findPicker(children[i])
+      if (found) return found
+    }
+    return null
+  }
+  function findSettings(item) {
+    if (item.objectName === "monitorSettings") return item
+    var children = item.children || []
+    for (var i = 0; i < children.length; i++) {
+      var found = findSettings(children[i])
       if (found) return found
     }
     return null
@@ -161,6 +181,13 @@ ShellRoot {
         details.history = root.current.scenario === "loading" ? [] : root.history(details.snapshot)
         details.stale = root.current.scenario === "stale"
         details.automaticUpdates = root.current.scenario !== "updates-off"
+        details.preferences = Preferences.normalize({historyMinutes:root.current.scenario === "settings-history" ? 60 : 2,alerts:true})
+        details.thermalBusy = root.current.scenario === "thermal-busy"
+        details.thermalResult = root.current.scenario === "thermal-error" ? "error" : ""
+        var settings = findSettings(details)
+        if (!settings) { console.log("MATRIX_ERROR no monitor settings");Qt.quit();return }
+        settings.expanded = /^(settings-|thermal-)/.test(root.current.scenario)
+        settings.section = root.current.scenario.indexOf("settings-") === 0 ? root.current.scenario.replace("settings-","") : "thermal"
         var updateState = root.current.scenario.replace("updates-", "")
         details.updateStatus = ["current", "error", "checking"].indexOf(updateState) !== -1
           ? {status:updateState,available:false} : updateState === "off" ? {status:"unknown",available:false}
@@ -201,7 +228,7 @@ ShellRoot {
     env.update({'QT_QPA_PLATFORM':'offscreen','QT_QUICK_BACKEND':'software','QT_QPA_PLATFORMTHEME':'',
                 'QT_STYLE_OVERRIDE':'','OMARCHY_LANGUAGE_FILE':str(system_file),'XDG_RUNTIME_DIR':runtime.name})
     process=subprocess.Popen(['quickshell','-p',str(config),'--no-color'],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-    guard=threading.Timer(180,process.kill);guard.start()
+    guard=threading.Timer(300,process.kill);guard.start()
     log=[];results=[];done=False
     try:
         for line in process.stdout:

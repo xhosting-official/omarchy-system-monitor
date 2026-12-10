@@ -19,6 +19,7 @@ BarWidget {
     property var history: monitorService ? monitorService.history : []
     property var updateStatus: monitorService ? monitorService.updateStatus || ({status: "unknown"}) : ({status: "unknown"})
     readonly property bool automaticUpdates: Preferences.automaticChecks(setting("automaticUpdates", true))
+    readonly property var preferences: Preferences.normalize(root.settings)
     property bool popupOpen: false
     readonly property bool opened: popupOpen
     property string selectedTheme: ""
@@ -50,6 +51,14 @@ BarWidget {
         if (root.bar && root.bar.shell)
             root.bar.shell.updateEntryInline(root.moduleName, Object.assign({}, root.settings, {automaticUpdates: enabled}))
     }
+    function chooseSetting(key, value) {
+        if (!Object.prototype.hasOwnProperty.call(Preferences.normalize({}), key)) return
+        if (root.bar && root.bar.shell) {
+            var entry = Object.assign({}, root.settings)
+            entry[key] = value
+            root.bar.shell.updateEntryInline(root.moduleName, entry)
+        }
+    }
     onSettingsChanged: { selectedTheme = ""; selectedLanguage = "" }
 
     Labels { id: strings; preference: root.languageMode }
@@ -70,8 +79,7 @@ BarWidget {
         anchors.fill: parent
         bar: root.bar
         fontSize: Style.font.bodySmall
-        text: root.vertical ? "CPU\n" + F.percent(root.snapshot.cpu ? root.snapshot.cpu.usage : null, strings.formatNumber)
-            : (root.stale ? strings.t("unavailable") : F.barLabel(root.snapshot, strings.formatNumber))
+        text: (root.stale ? strings.t("unavailable") : F.barLabel(root.snapshot, strings.formatNumber, root.preferences, root.vertical ? "\n" : "  "))
                 + (root.updateStatus.available ? "  ↑ v" + root.updateStatus.latest : "")
         tooltipText: F.safeTooltip(strings.t("tooltip") + (root.updateStatus.available ? "\n" + strings.t("updates.available").arg(root.updateStatus.latest) : ""))
         onPressed: function(mouseButton) {
@@ -127,6 +135,11 @@ BarWidget {
                 languageMode: root.languageMode
                 updateStatus: root.updateStatus
                 automaticUpdates: root.automaticUpdates
+                preferences: root.preferences
+                thermalBusy: root.monitorService ? root.monitorService.thermalBusy || false : false
+                thermalResult: root.monitorService ? root.monitorService.thermalResult || "" : ""
+                onPreferenceRequested: function(key, value) { root.chooseSetting(key, value) }
+                onThermalRequested: function(action, value) { if (root.monitorService) root.monitorService.setThermal(action, value) }
                 onAutomaticUpdatesRequested: function(enabled) { root.chooseAutomaticUpdates(enabled) }
                 onCheckUpdatesRequested: if (root.monitorService) root.monitorService.checkUpdates(true)
                 onLanguageRequested: function(code) { root.chooseLanguage(code) }

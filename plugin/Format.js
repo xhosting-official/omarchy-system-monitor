@@ -46,13 +46,29 @@ function safeTooltip(value) {
     return String(value || "").replace(/&/g, "＆").replace(/</g, "‹").replace(/>/g, "›")
 }
 
-function barLabel(snapshot, number) {
+function barLabel(snapshot, number, preferences, separator) {
     if (!snapshot.cpu || !snapshot.memory) return "CPU —  GPU —  RAM —"
-    var g = snapshot.gpus && snapshot.gpus.length ? snapshot.gpus[0] : null
-    return "CPU " + percent(snapshot.cpu.usage, number) + " " + temp(snapshot.cpu.temp, number)
-        + "  GPU " + (g && g.sleeping ? "⏾" : percent(g ? g.usage : null, number) + " " + temp(g ? g.temp : null, number))
-        + "  RAM " + percent(snapshot.memory.usage, number)
-        + "  ↓" + rate(snapshot.network.down, number, true) + " ↑" + rate(snapshot.network.up, number, true)
+    var p = preferences || {barCpu:true,barGpu:true,barMemory:true,barNetwork:true,barTemperature:true,gpu:"auto",interface:"auto",disk:"auto"}
+    var gpus = snapshot.gpus || [], disks = snapshot.disks || []
+    var g = p.gpu === "auto" ? gpus[0] : gpus.filter(function(row) { return row.id === p.gpu })[0]
+    var network = selectedNetwork(snapshot.network || {}, p.interface)
+    var d = p.disk === "auto" ? disks.filter(function(row) { return row.mounted })[0]
+        : disks.filter(function(row) { return row.name === p.disk })[0]
+    var parts = []
+    if (p.barCpu) parts.push("CPU " + percent(snapshot.cpu.usage, number) + (p.barTemperature ? " " + temp(snapshot.cpu.temp, number) : ""))
+    if (p.barClock) parts.push(frequency(snapshot.cpu.frequency_hz, number))
+    if (p.barPower) parts.push(finite(snapshot.cpu.power) ? number(snapshot.cpu.power, 1) + " W" : "— W")
+    if (p.barGpu) parts.push("GPU " + (g && g.sleeping ? "⏾" : percent(g ? g.usage : null, number)
+        + (p.barTemperature ? " " + temp(g ? g.temp : null, number) : "")))
+    if (p.barMemory) parts.push("RAM " + percent(snapshot.memory.usage, number))
+    if (p.barDisk) parts.push("SSD/HDD " + percent(d && d.mounted && d.total > 0 ? 100 * d.used / d.total : null, number))
+    if (p.barNetwork) parts.push("↓" + rate(network.down, number, true) + " ↑" + rate(network.up, number, true))
+    return parts.join(separator || "  ") || "◉"
+}
+
+function selectedNetwork(network, name) {
+    if (!name || name === "auto") return network
+    return (network.all_interfaces || network.interfaces || []).filter(function(row) { return row.name === name })[0] || {}
 }
 
 function historyPoint(value) {
@@ -61,5 +77,10 @@ function historyPoint(value) {
                  down: value.network.down, up: value.network.up}
     for (var i = 0; i < Math.min(16, gpus.length); i++)
         point["gpu:" + String(gpus[i].id || i)] = gpus[i].usage
+    var interfaces = value.network.all_interfaces || value.network.interfaces || []
+    for (var j = 0; j < Math.min(32, interfaces.length); j++) {
+        point["down:" + String(interfaces[j].name)] = interfaces[j].down
+        point["up:" + String(interfaces[j].name)] = interfaces[j].up
+    }
     return point
 }

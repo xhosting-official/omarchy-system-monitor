@@ -11,11 +11,11 @@ A compact monitor in the existing Omarchy bar, with hardware details and graphs 
 
 ## Screenshots
 
-Real measurements from the test machine, captured from the installed panel component. See the [capture notes and all four language/theme views](docs/SCREENSHOTS.md).
+Real measurements from the test machine, captured from the real QML panel component. See the [capture notes and all four language/theme views](docs/SCREENSHOTS.md).
 
-The compact installed bar view, captured on the test machine at 2× scale:
+The compact widget preview, rendered with real measurements at 2× scale:
 
-![Installed compact bar view](docs/screenshots/bar-system.png)
+![Compact widget preview](docs/screenshots/bar-system.png)
 
 | English · Dark | English · Light |
 | --- | --- |
@@ -32,6 +32,8 @@ The compact installed bar view, captured on the test machine at 2× scale:
 | Storage | HDD and SSD models, physical capacity, mounted filesystem usage, free space, read/write rates, available temperatures |
 | System sensors | Additional kernel temperature sensors, identified by their chip and sensor labels |
 | Network | Active interface names, current download/upload rates and history |
+
+Version **1.3.0** adds explanatory tooltips, power-profile and reported thermal-limit indicators, a configurable bar, optional sustained-condition notifications, selectable 2/15/30/60-minute history, and an optional administrator-authorized CPU temperature target. See [controls and notifications](docs/FEATURES.md) and [temperature-control setup and limits](docs/THERMAL.md).
 
 Left-click opens the panel. Right-click opens **btop**. The panel also includes a btop button. Smaller screens can scroll through the details.
 
@@ -151,7 +153,7 @@ sudo ./remove-power.sh
 - Drive discovery and SMART-cache reads refresh every **30 seconds**. The privileged helper refreshes its cache every **60 seconds**.
 - CPU core/thread counts reflect the online Linux topology. Minimum and maximum clocks come from `cpuinfo_min_freq` / `cpuinfo_max_freq`: driver-reported hardware bounds, not the current power-policy limits or a separately verified marketing boost specification. Current clocks prefer `cpuinfo_cur_freq`, then `scaling_cur_freq`, then `/proc/cpuinfo`. Each physical core shows the highest available sibling-thread reading; the headline averages those core readings. Units switch automatically between MHz and GHz.
 - Physical-core load is the average CPU-time usage of the core's logical SMT threads; the topology distinguishes cores across CPU packages. Each GPU graph is keyed by its stable PCI device identity, so reordering devices does not mix histories.
-- Graphs keep up to **60 samples**, approximately two minutes, in memory. The user collector stops while the session is locked.
+- Graphs show **60 averaged time buckets** across a selectable 2/15/30/60-minute window, backed by up to one hour of bounded readings in memory. History is cleared and the user collector stops while the session is locked. No history is saved to disk.
 - Network counters use the default-route interface(s), falling back to active physical interfaces. Rates are **bytes per second**. Compact K/M/G indicators use powers of 1024.
 - Physical drive capacity uses decimal GB/TB. Filesystem and memory figures use binary KiB/MiB/GiB/TiB. Available space can differ from total minus used because filesystems reserve space.
 - Multiple btrfs subvolume mounts are counted once per filesystem. Unmounted drives show capacity without being mounted automatically.
@@ -175,6 +177,8 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 node tests/test_format.js
 node tests/test_language.js
 node tests/test_preferences.js
+node tests/test_history.js
+node tests/test_alerts.js
 python3 tools/check_docs.py
 python3 tests/visual_matrix.py
 python3 tests/privacy_audit.py

@@ -4,6 +4,7 @@ import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
 import "Format.js" as F
+import "Preferences.js" as Preferences
 
 Column {
     id: root
@@ -14,6 +15,11 @@ Column {
     property string languageMode: "system"
     property var updateStatus: ({status: "unknown"})
     property bool automaticUpdates: true
+    property var preferences: Preferences.normalize({})
+    property bool thermalBusy: false
+    property string thermalResult: ""
+    signal preferenceRequested(string key, var value)
+    signal thermalRequested(string action, int target)
     readonly property color backgroundColor: appearance.background
     readonly property color foreground: appearance.foreground
     readonly property color accent: appearance.accent
@@ -59,16 +65,25 @@ Column {
         property string subtitle: ""
         property string value: ""
         property string detail: ""
+        property string help: ""
         spacing: Style.space(8)
         width: parent.width
         Column {
             width: parent.width - numbers.width - parent.spacing
             spacing: Style.space(3)
-            PanelLabel { width: parent.width; text: row.title; font.bold: true }
+            PanelLabel { width: parent.width; text: row.title + (row.help ? " ⓘ" : ""); font.bold: true }
             PanelLabel {
                 width: parent.width; text: row.subtitle; visible: text !== ""
                 font.pixelSize: Style.font.caption; opacity: 0.65
             }
+        }
+        HoverHandler { id: hover }
+        Controls.ToolTip {
+            visible: hover.hovered && row.help !== ""
+            delay: 500
+            width: Math.min(Style.space(360), root.width)
+            contentItem: PanelLabel { text: row.help; wrapMode: Text.Wrap }
+            background: Rectangle { color: root.backgroundColor; border.color: root.accent; radius: Style.cornerRadius }
         }
         Column {
             id: numbers
@@ -189,10 +204,23 @@ Column {
         spacing: Style.space(6)
         StatLine {
             title: "CPU"
+            help: strings.t("help.cpu") + (root.snapshot.platform ? "\n" + [root.snapshot.platform.driver, root.snapshot.platform.governor, root.snapshot.platform.epp].filter(function(v) { return !!v }).join(" · ") : "")
             subtitle: root.cpu.name || "—"
             value: root.percent(root.cpu.usage) + "  ·  " + root.temp(root.cpu.temp)
             detail: root.frequency(root.cpu.frequency_hz || (root.cpu.ghz ? root.cpu.ghz * 1e9 : null))
                 + (F.finite(root.cpu.power) ? "  ·  " + root.power(root.cpu.power) : "")
+        }
+        PanelLabel {
+            width: parent.width
+            text: strings.t("profile") + ": " + strings.t("profile." + (root.snapshot.platform && root.snapshot.platform.profile ? root.snapshot.platform.profile : "unknown"))
+            font.pixelSize: Style.font.caption; opacity: 0.75
+        }
+        PanelLabel {
+            width: parent.width
+            wrapMode: Text.Wrap
+            text: strings.t(!root.snapshot.platform || root.snapshot.platform.recent_thermal_events === null || root.snapshot.platform.recent_thermal_events === undefined
+                ? "throttle.unknown" : root.snapshot.platform.recent_thermal_events ? "throttle.events" : "throttle.none")
+            font.pixelSize: Style.font.caption; opacity: 0.75
         }
         PanelLabel {
             width: parent.width
@@ -249,6 +277,7 @@ Column {
                 width: parent.width
                 spacing: Style.space(4)
                 StatLine {
+                    help: strings.t("help.gpu")
                     title: "GPU " + root.n(index + 1, 0) + " · " + (modelData.vendor || (modelData.kind === "amd" ? "AMD" : "NVIDIA"))
                     subtitle: (modelData.id ? modelData.id + " · " : "") + modelData.name
                     value: modelData.sleeping ? strings.t("sleeping")
@@ -288,6 +317,7 @@ Column {
         spacing: Style.space(6)
         StatLine {
             title: "RAM"
+            help: strings.t("help.memory")
             subtitle: root.size(root.memory.used) + " / " + root.size(root.memory.total)
             value: root.percent(root.memory.usage)
             detail: strings.t("free").arg(root.size(root.memory.available))
@@ -313,6 +343,7 @@ Column {
                 width: parent.width
                 spacing: Style.space(5)
                 StatLine {
+                    help: strings.t("help.storage")
                     title: modelData.model
                     subtitle: modelData.name + "  ·  " + F.capacity(modelData.capacity, root.n)
                         + (modelData.mounted ? "  ·  " + modelData.mounts.join(", ") : "")
@@ -367,6 +398,7 @@ Column {
         spacing: Style.space(6)
         StatLine {
             title: strings.t("network")
+            help: strings.t("help.network")
             subtitle: (root.network.interfaces || []).map(function(item) { return item.name }).join(" · ") || strings.t("offline")
             value: "↓ " + root.rate(root.network.down)
             detail: "↑ " + root.rate(root.network.up)
@@ -381,13 +413,22 @@ Column {
     }
 
     PanelSeparator { foreground: root.foreground }
+    MonitorSettings {
+        objectName: "monitorSettings"
+        width: parent.width
+        preferences: root.preferences; snapshot: root.snapshot; languageMode: root.languageMode
+        foreground: root.foreground; backgroundColor: root.backgroundColor; accent: root.accent
+        thermalBusy: root.thermalBusy; thermalResult: root.thermalResult
+        onPreferenceRequested: function(key, value) { root.preferenceRequested(key, value) }
+        onThermalRequested: function(action, target) { root.thermalRequested(action, target) }
+    }
     Row {
         width: parent.width
         spacing: Style.space(8)
         PanelLabel {
             width: parent.width - activityButton.implicitWidth - parent.spacing
             anchors.verticalCenter: parent.verticalCenter
-            text: strings.t("history")
+            text: strings.t("history.window").arg(root.n(root.preferences.historyMinutes,0)).arg(root.n(root.preferences.historyMinutes,0))
             opacity: 0.65; font.pixelSize: Style.font.caption
         }
         Button { id: activityButton; text: "btop ↗"; foreground: root.foreground; accent: root.accent; onClicked: root.activityRequested() }

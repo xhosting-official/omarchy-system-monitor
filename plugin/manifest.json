@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "xhosting.system-monitor",
   "name": "System Monitor",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": "xhosting-official",
   "license": "MIT",
   "description": "CPU, GPU, memory, storage and network metrics with an on-demand details panel.",
@@ -87,6 +87,132 @@
         "type": "boolean",
         "label": "Check for updates daily",
         "defaultValue": true
+      },
+      {
+        "key": "barCpu",
+        "type": "boolean",
+        "label": "Show CPU",
+        "defaultValue": true
+      },
+      {
+        "key": "barGpu",
+        "type": "boolean",
+        "label": "Show GPU",
+        "defaultValue": true
+      },
+      {
+        "key": "barMemory",
+        "type": "boolean",
+        "label": "Show memory",
+        "defaultValue": true
+      },
+      {
+        "key": "barNetwork",
+        "type": "boolean",
+        "label": "Show network",
+        "defaultValue": true
+      },
+      {
+        "key": "barDisk",
+        "type": "boolean",
+        "label": "Show disk usage",
+        "defaultValue": false
+      },
+      {
+        "key": "barTemperature",
+        "type": "boolean",
+        "label": "Show temperatures",
+        "defaultValue": true
+      },
+      {
+        "key": "barClock",
+        "type": "boolean",
+        "label": "Show CPU clock",
+        "defaultValue": false
+      },
+      {
+        "key": "barPower",
+        "type": "boolean",
+        "label": "Show CPU power",
+        "defaultValue": false
+      },
+      {
+        "key": "alerts",
+        "type": "boolean",
+        "label": "Enable notifications",
+        "defaultValue": false
+      },
+      {
+        "key": "smartAlerts",
+        "type": "boolean",
+        "label": "Enable SMART notifications",
+        "defaultValue": true
+      },
+      {
+        "key": "gpu",
+        "type": "string",
+        "label": "GPU",
+        "defaultValue": "auto"
+      },
+      {
+        "key": "disk",
+        "type": "string",
+        "label": "Drive",
+        "defaultValue": "auto"
+      },
+      {
+        "key": "interface",
+        "type": "string",
+        "label": "Network interface",
+        "defaultValue": "auto"
+      },
+      {
+        "key": "historyMinutes",
+        "type": "number",
+        "label": "History in minutes",
+        "defaultValue": 2,
+        "min": 2,
+        "max": 60
+      },
+      {
+        "key": "cpuAlert",
+        "type": "number",
+        "label": "CPU warning temperature",
+        "defaultValue": 90,
+        "min": 50,
+        "max": 110
+      },
+      {
+        "key": "gpuAlert",
+        "type": "number",
+        "label": "GPU warning temperature",
+        "defaultValue": 90,
+        "min": 50,
+        "max": 110
+      },
+      {
+        "key": "spaceAlert",
+        "type": "number",
+        "label": "Available space warning percentage",
+        "defaultValue": 10,
+        "min": 1,
+        "max": 50
+      },
+      {
+        "key": "alertDelay",
+        "type": "number",
+        "label": "Warning duration in seconds",
+        "defaultValue": 30,
+        "min": 10,
+        "max": 120
+      },
+      {
+        "key": "alertCooldown",
+        "type": "number",
+        "label": "Warning cooldown in minutes",
+        "defaultValue": 10,
+        "min": 5,
+        "max": 60
       }
     ]
   }

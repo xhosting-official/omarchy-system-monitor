@@ -2,6 +2,18 @@
 
 [English](DEPENDENCIES.md)
 
+Az 1.3.0 új választható összetevői:
+
+| Összetevő | Feladat |
+| --- | --- |
+| `libnotify`, `/usr/bin/notify-send` | Helyi értesítések; kezdetben kikapcsolva |
+| `power-profiles-daemon`, `/usr/bin/powerprofilesctl` | Az aktív energiaprofil kiolvasása |
+| `polkit`, `/usr/bin/pkexec` | Rendszergazdai jóváhagyás a hőfokvezérléshez |
+| Root tulajdonú `/usr/bin/ryzenadj` | Támogatott AMD hőfokcélok, működő `--info` kiolvasással; ellenőrizve a 0.19.0 verzióval |
+| Kompatibilis `ryzen_smu` kernelmodul és a kernelhez illő fejlécfájlok | A mérési tábla elérése, ha a szigorú memóriavédelem a másik háttéreszközt tiltja; külön telepíthető, nem kötelező a rendszerfigyelőhöz |
+
+A hőfoktelepítő saját elővizsgálata a `./check-dependencies.sh --component thermal`. Python, systemd, polkit és telepítőeszközök kellenek; a RyzenAdj választható, mert az Intel-ág nem használja. Egy program jelenléte még nem bizonyítja a firmware-tábla elérhetőségét. A [hőfokszabályzás leírása](THERMAL.hu.md) tartalmazza a támogatás felderítését és ellenőrzését. A külső csomagokra a saját licencük vonatkozik.
+
 A támogatott asztal az Omarchy Linux Hyprland/Quickshell bővítménykörnyezete. A telepítő és a frissítő **telepítési fájlmódosítás előtt** csak olvasó előzetes ellenőrzést futtat. Kötelező összetevő hibájánál nem nulla kilépési kóddal, csomagjavaslattal leáll. Választható összetevő hiányában az alkalmazás használható, az érintett lehetőség marad elérhetetlen. Az ellenőrző magától nem telepít csomagot vagy illesztőprogramot.
 
 Az alábbi táblázat az ellenőrzött minimumokat tartalmazza: Python 3.10, Omarchy 4.6, Git 2.0, util-linux/lsblk 2.37, Quickshell 0.3.0, Qt Base/Declarative 6.8. Szükségesek az Omarchy indítói, a hyprctl, a jq és a felsorolt coreutils-parancsok is. A btop, a smartctl, az NVIDIA hivatalos illesztőprogramjához való nvidia-smi és a HTTPS-verziókeresés tanúsítványai külön, választható összetevők. AMD/Intel/nouveau használatához nem követel NVIDIA-eszközöket.

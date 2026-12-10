@@ -14,7 +14,8 @@ MINIMUMS = {'python3': (3,10,0), 'omarchy': (4,6,0), 'git': (2,0,0),
 PACKAGES = {'python3':'python','git':'git','lsblk':'util-linux','quickshell':'quickshell',
             'Qt':'qt6-base qt6-declarative','omarchy':'omarchy','jq':'jq',
             'hyprctl':'hyprland','btop':'btop','smartctl':'smartmontools',
-            'systemctl':'systemd','nvidia-smi':'nvidia-utils'}
+            'systemctl':'systemd','nvidia-smi':'nvidia-utils','notify-send':'libnotify',
+            'powerprofilesctl':'power-profiles-daemon','pkexec':'polkit','ryzenadj':'ryzenadj (AUR)'}
 
 
 def parse_version(text):
@@ -30,7 +31,7 @@ def output(args):
 def command_path(name):
     # Runtime collectors use these fixed paths, so PATH aliases alone do not
     # satisfy their requirements.
-    if name in ('python3','lsblk','smartctl','nvidia-smi'):
+    if name in ('python3','lsblk','smartctl','nvidia-smi','notify-send','powerprofilesctl','pkexec','ryzenadj'):
         path=Path('/usr/bin')/name
         return str(path) if path.is_file() and os.access(path, os.X_OK) else None
     return shutil.which(name)
@@ -65,6 +66,7 @@ def inspect(component='core', require_smartctl=False):
         qt_reported=min(qtversion,qmlversion) if qtversion is not None and qmlversion is not None else None
         rows.append({'name':'Qt','required':True,'ok':qt_ok,'version':qt_reported,'minimum':MINIMUMS['Qt'],'package':PACKAGES['Qt']})
         add('btop',False)
+        for optional in ('notify-send','powerprofilesctl','pkexec','ryzenadj'): add(optional,False)
         add('smartctl',False,args=['--version'],minimum=MINIMUMS['smartctl'])
         nvidia=False
         for p in Path('/sys/bus/pci/devices').glob('*/vendor'):
@@ -76,14 +78,17 @@ def inspect(component='core', require_smartctl=False):
             trust=ssl.create_default_context().cert_store_stats().get('x509_ca',0)>0
         except (ImportError,OSError): trust=False
         rows.append({'name':'HTTPS certificates','required':False,'ok':trust,'version':None,'minimum':None,'package':'ca-certificates'})
-    if component in ('smart','power'): add('systemctl')
+    if component in ('smart','power','thermal'): add('systemctl')
+    if component=='thermal':
+        add('pkexec')
+        add('ryzenadj',False)
     if component=='smart': add('smartctl',require_smartctl,args=['--version'],minimum=MINIMUMS['smartctl'])
     return rows
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--component',choices=['core','update','smart','power'],default='core')
+    parser.add_argument('--component',choices=['core','update','smart','power','thermal'],default='core')
     parser.add_argument('--require-smartctl',action='store_true')
     parser.add_argument('--json',action='store_true')
     parser.add_argument('--language',choices=['hu','en'])

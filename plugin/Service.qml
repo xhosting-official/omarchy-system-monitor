@@ -5,12 +5,20 @@ import qs.Commons as Commons
 import "Language.js" as Language
 import "Preferences.js" as Preferences
 import "Format.js" as F
+import "History.js" as History
+import "Alerts.js" as Alerts
 
 Item {
     id: root
     property var shell: null
     property var snapshot: ({})
-    property var history: []
+    property bool collectionEnabled: true
+    property var rawHistory: []
+    readonly property var history: History.series(rawHistory, preferences.historyMinutes, lastUpdate)
+    property var alertState: ({})
+    property var noticeQueue: []
+    property bool thermalBusy: false
+    property string thermalResult: ""
     property double lastUpdate: 0
     readonly property bool locked: !!shell && shell.sessionLocked === true
     property var updateStatus: ({status: "unknown", available: false})
@@ -18,6 +26,19 @@ Item {
     property bool manualUpdateCheck: false
     property string configurationPath: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/omarchy/shell.json"
     Commons.WatchedFile { id: configuration; path: root.configurationPath }
+    readonly property var savedEntry: {
+        var saved = Language.parseCatalog(configuration.text)
+        var layout = saved.bar ? saved.bar.layout || {} : {}
+        for (var section in layout) {
+            var entries = layout[section] || []
+            for (var i = 0; i < entries.length; i++)
+                if (entries[i] && entries[i].id === "xhosting.system-monitor") return entries[i]
+        }
+        return ({})
+    }
+    readonly property var preferences: Preferences.normalize(savedEntry)
+    onPreferencesChanged: if (!preferences.alerts) { root.noticeQueue = []; root.alertState = ({}) }
+    Labels { id: strings; preference: root.savedEntry.language || "system" }
     readonly property bool automaticUpdates: {
         // Watch our saved preference directly; accept both GUI booleans and
         // the string values written by the native Omarchy CLI.
@@ -87,6 +108,7 @@ Item {
     }
 
     function receive(line) {
+        if (root.locked) return
         if (line.length > 131072) return
         try {
             var value = JSON.parse(line)
@@ -94,22 +116,71 @@ Item {
                 || !Array.isArray(value.gpus) || !Array.isArray(value.disks)) return
             root.snapshot = value
             root.lastUpdate = Date.now()
-            root.history = root.history.slice(-59).concat([F.historyPoint(value)])
+            root.rawHistory = History.append(root.rawHistory, F.historyPoint(value), root.lastUpdate)
+            var evaluated = Alerts.evaluate(value, root.preferences, root.lastUpdate, root.alertState)
+            root.alertState = evaluated.state
+            if (root.shell && !root.locked) root.noticeQueue = root.noticeQueue.concat(evaluated.notices).slice(-8)
         } catch (error) {
             console.warn("System monitor: ignored invalid metrics")
         }
     }
 
     onLockedChanged: {
-        collector.running = !locked
-        if (locked) root.history = []
+        collector.running = root.collectionEnabled && !locked
+        if (locked) {
+            root.rawHistory = []
+            root.noticeQueue = []
+            for (var key in root.alertState) { root.alertState[key].since = undefined; root.alertState[key].lastSeen = 0 }
+        }
         if (locked) updateChecker.running = false
+    }
+
+    function sendNextNotice() {
+        if (!root.preferences.alerts) { if (root.noticeQueue.length) root.noticeQueue = []; return }
+        if (root.locked || !root.shell || notification.running || !root.noticeQueue.length) return
+        var item = root.noticeQueue[0]
+        root.noticeQueue = root.noticeQueue.slice(1)
+        var message = strings.t(item.key)
+        for (var i = 0; i < item.args.length; i++) message = message.arg(typeof item.args[i] === "number" ? strings.formatNumber(item.args[i],0) : String(item.args[i]))
+        notification.command = ["/usr/bin/notify-send", "--app-name=System Monitor", "--icon=utilities-system-monitor",
+            "--expire-time=8000", "--", F.safeTooltip(strings.t("title")), F.safeTooltip(message)]
+        notification.running = true
+    }
+    onNoticeQueueChanged: Qt.callLater(root.sendNextNotice)
+    Process { id: notification; onExited: Qt.callLater(root.sendNextNotice) }
+
+    function setThermal(action, target) {
+        if (!root.shell || root.locked || root.thermalBusy || ["set", "reset", "status"].indexOf(action) === -1) return
+        var thermal = root.snapshot.platform ? root.snapshot.platform.thermal || {} : {}
+        if (!root.snapshot.platform || !root.snapshot.platform.thermal_installed) return
+        if (action !== "status" && thermal.status !== "ready") return
+        if (action === "set" && (!F.finite(thermal.ceiling) || !F.finite(target) || target % 5 || target < 50 || target > thermal.ceiling)) return
+        thermalCommand.command = ["/usr/bin/pkexec", "/usr/local/bin/omarchy-system-monitor-thermal", action]
+            .concat(action === "set" ? [String(target)] : [])
+        root.thermalBusy = true
+        root.thermalResult = ""
+        authorizationReason.command = ["omarchy-shell", "-q", "omarchy.polkit", "expect",
+            thermalCommand.command.slice(1).join(" "), strings.t("thermal.auth")]
+        authorizationReason.running = true
+    }
+    Process {
+        id: authorizationReason
+        onExited: thermalCommand.running = true
+    }
+    Process {
+        id: thermalCommand
+        stdout: StdioCollector { id: thermalOutput }
+        onExited: function(code, status) {
+            root.thermalBusy = false
+            var value = Language.parseCatalog(thermalOutput.text)
+            root.thermalResult = code === 0 && value.status === "ready" ? "success" : "error"
+        }
     }
 
     Process {
         id: collector
         command: ["/usr/bin/python3", "-u", decodeURIComponent(String(Qt.resolvedUrl("sampler.py")).replace(/^file:\/\//, ""))]
-        running: !root.locked
+        running: root.collectionEnabled && !root.locked
         stdout: SplitParser { onRead: function(line) { root.receive(line) } }
         stderr: StdioCollector {
             onStreamFinished: if (text.trim()) console.warn("System monitor collector: " + text.slice(0, 500))
@@ -119,7 +190,7 @@ Item {
     Timer {
         interval: 10000
         repeat: true
-        running: !root.locked && !collector.running
+        running: root.collectionEnabled && !root.locked && !collector.running
         onTriggered: collector.running = true
     }
 }
