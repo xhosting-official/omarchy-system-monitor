@@ -28,3 +28,5 @@ A regressziós ellenőrzés hibás kiadási adatot, tiltott átirányítást, t�
 A segédszolgáltatások unitfájljainak változása után a telepített másolatokat a `sudo ./install-smart.sh`, illetve `sudo ./install-power.sh` paranccsal kell frissíteni; a felhasználói frissítő ezt szándékosan nem végzi el csendben.
 
 Belépési adatot és privát diagnosztikát ne tegyél nyilvános hibajegybe. Feltételezett sérülékenységet a tároló [privát sérülékenység-bejelentő felületén](https://github.com/xhosting-official/omarchy-system-monitor/security/advisories/new) jelezz.
+
+Az 1.4.0 a jóváhagyott célt root tulajdonú, `0600` jogosultságú `/etc/omarchy-system-monitor/thermal.json` fájlban tartja. Az indulási szolgáltatás ezt csak olvassa; írni a jóváhagyott interaktív művelet tud, sikeres hardveres visszaolvasás után, teljes fájlcserével és szinkronizálással. Új indulásnál a hardverazonosság, a gyári és aktuális firmware-plafon újraellenőrzött. Az alacsonyabb új határ nyer; hibás vagy más hardverhez tartozó beállítás nem okoz automatikus írást. A visszaállítás a mentett kérést is törli.

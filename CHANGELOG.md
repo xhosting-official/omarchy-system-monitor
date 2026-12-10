@@ -4,6 +4,14 @@
 
 Versions use **major.minor.patch**.
 
+## 1.4.0
+
+- Save approved temperature targets in a root-owned policy and reapply them through the startup service, with fresh factory/firmware ceiling checks and readback. Restore deletes the saved request.
+- Place the temperature selector directly in the CPU section and block persistence with an outdated privileged helper.
+- Make Preferences visibly bordered and highlighted.
+- Fix broken graph segments caused by small sampling delays; preserve actual pauses and missing readings.
+- Add persistence, changed-boot/ceiling and graph-jitter regressions; verify 355 language/theme/state views and a real saved-target/startup-service exercise.
+
 ## 1.3.0
 
 - Explanatory metric tooltips, read-only power-profile information and explicitly reported thermal-limit events.

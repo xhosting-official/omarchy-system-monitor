@@ -2,7 +2,7 @@
 
 [Magyar](FEATURES.hu.md)
 
-Available from version **1.3.0**. Open the monitor and expand **Preferences** near the bottom of the panel. Settings are saved in the monitor's own entry in Omarchy's `shell.json`; the shared collector reads them live. The normal language and theme choices continue to work independently.
+Current controls in version **1.4.0**. Open the monitor and expand **Preferences** near the bottom of the panel. Settings are saved in the monitor's own entry in Omarchy's `shell.json`; the shared collector reads them live. The normal language and theme choices continue to work independently.
 
 ## Reading the values
 
@@ -24,7 +24,7 @@ Drive percentage refers to mounted filesystems, not raw disk capacity. Network r
 
 Choose **2, 15, 30 or 60 minutes**. All CPU, per-GPU and network graphs use the same selected window. The collector continues sampling about every two seconds; the display averages available readings into 60 time buckets of 2, 15, 30 or 60 seconds. Longer windows can smooth short peaks.
 
-Up to one hour of bounded readings is held in memory, even when the visible window is shorter. A longer window initially contains only the time already collected. Empty buckets break the curve. The buffer is cleared on session lock, shell/plugin restart or backward wall-clock adjustment. No graph history is written to disk or uploaded. All monitors share one service and one buffer.
+Up to one hour of bounded readings is held in memory, even when the visible window is shorter. A longer window initially contains only the time already collected. The renderer bridges short empty buckets when the actual readings are at most eight seconds apart. Longer pauses and explicitly unavailable readings still break the curve. The buffer is cleared on session lock, shell/plugin restart or backward wall-clock adjustment. No graph history is written to disk or uploaded. All monitors share one service and one buffer.
 
 ## Notifications
 
@@ -41,3 +41,5 @@ Conditions must persist across fresh readings for the chosen duration. A five-de
 SMART health needs the updated optional reader: run `sudo ./install-smart.sh` from the checkout. It reads SATA/USB and NVMe health without starting self-tests or changing drives. Unsupported, standby or stale readings remain unknown; a missing warning is not a storage-health guarantee. Keep normal backups independently.
 
 CPU temperature targets are described separately in [temperature control](THERMAL.md).
+
+The temperature target is directly visible in the CPU section instead of inside Preferences. The Preferences button is now full-width, bordered and highlighted.

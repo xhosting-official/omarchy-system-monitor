@@ -1,11 +1,12 @@
 [Unit]
-Description=Capture the current CPU temperature target without changing it
-After=systemd-modules-load.service
+Description=Check CPU temperature limits and apply the saved target
+After=systemd-modules-load.service systemd-udev-trigger.service
 
 [Service]
 Type=oneshot
 ExecStart=/usr/local/bin/omarchy-system-monitor-thermal init
 RemainAfterExit=yes
+TimeoutStartSec=65
 RuntimeDirectory=omarchy-system-monitor
 RuntimeDirectoryMode=0755
 RuntimeDirectoryPreserve=yes

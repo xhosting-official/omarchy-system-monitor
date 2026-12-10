@@ -51,7 +51,7 @@
   "power": "Poraba",
   "alerts.delay": "Najkrajše trajanje (sekunde)",
   "alerts.cooldown": "Ponovi po (minute)",
-  "apply": "Uporabi",
+  "apply": "Uporabi in shrani",
   "restore": "Obnovi cilj strojne programske opreme",
   "profile": "Energijski profil",
   "profile.performance": "Zmogljivost",
@@ -80,5 +80,9 @@
   "help.gpu": "Obremenitev GPE po podatkih gonilnika; — pomeni manjkajoč podatek.",
   "help.memory": "Zasedeni pomnilnik ne vključuje pomnilnika, ki ga jedro šteje za razpoložljivega.",
   "help.storage": "Zasedenost datotečnega sistema in fizična zmogljivost pogona sta različna podatka.",
-  "help.network": "Bajti na sekundo, ne biti na sekundo."
+  "help.network": "Bajti na sekundo, ne biti na sekundo.",
+  "thermal.title": "Ciljna temperatura CPE",
+  "thermal.saved": "Shranjeno: %1 °C · ob zagonu v trenutnih mejah",
+  "thermal.saveNotice": "Uporabi shrani cilj za naslednje zagone. Obnovi odstrani shranjeni cilj.",
+  "thermal.updateHelper": "Za shranjevanje posodobite pomočnika za upravljanje temperature."
 }

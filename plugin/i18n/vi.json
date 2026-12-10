@@ -51,7 +51,7 @@
   "power": "Công suất",
   "alerts.delay": "Thời gian duy trì (giây)",
   "alerts.cooldown": "Nhắc lại sau (phút)",
-  "apply": "Áp dụng",
+  "apply": "Áp dụng và lưu",
   "restore": "Khôi phục mục tiêu của firmware",
   "profile": "Chế độ nguồn",
   "profile.performance": "Hiệu năng",
@@ -80,5 +80,9 @@
   "help.gpu": "Mức sử dụng GPU do trình điều khiển báo cáo; — nghĩa là không có dữ liệu.",
   "help.memory": "Bộ nhớ đã dùng không bao gồm phần được nhân hệ thống xem là khả dụng.",
   "help.storage": "Dung lượng đã dùng của hệ thống tệp và dung lượng vật lý của ổ đĩa là hai chỉ số khác nhau.",
-  "help.network": "Byte mỗi giây, không phải bit mỗi giây."
+  "help.network": "Byte mỗi giây, không phải bit mỗi giây.",
+  "thermal.title": "Nhiệt độ mục tiêu của CPU",
+  "thermal.saved": "Đã lưu: %1 °C · tự động áp dụng khi khởi động trong giới hạn hiện tại",
+  "thermal.saveNotice": "Áp dụng sẽ lưu mục tiêu cho các lần khởi động sau. Khôi phục sẽ xóa mục tiêu đã lưu.",
+  "thermal.updateHelper": "Cập nhật trình trợ giúp nhiệt độ để bật chức năng lưu."
 }

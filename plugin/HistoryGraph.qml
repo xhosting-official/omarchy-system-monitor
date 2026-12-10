@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Commons
 import qs.Commons as Commons
+import "History.js" as History
 
 Canvas {
     id: root
@@ -36,13 +37,12 @@ Canvas {
         function draw(key, color, fill) {
             if (!key || samples.length < 2) return
             ctx.beginPath()
-            var started = false
-            for (var i = 0; i < samples.length; i++) {
-                var v = samples[i][key]
-                if (typeof v !== "number" || !isFinite(v)) { started = false; continue }
-                var x = width * (60 - samples.length + i) / 59
-                var y = height - 2 - Math.min(1, Math.max(0, v / maxValue)) * (height - 4)
-                if (!started) { ctx.moveTo(x, y); started = true } else ctx.lineTo(x, y)
+            var points = History.graphPoints(samples, key)
+            for (var i = 0; i < points.length; i++) {
+                var point = points[i]
+                var x = width * (60 - samples.length + point.index) / 59
+                var y = height - 2 - Math.min(1, Math.max(0, point.value / maxValue)) * (height - 4)
+                if (point.begin) ctx.moveTo(x, y); else ctx.lineTo(x, y)
             }
             ctx.strokeStyle = color; ctx.lineWidth = Style.spaceReal(1.5); ctx.stroke()
         }

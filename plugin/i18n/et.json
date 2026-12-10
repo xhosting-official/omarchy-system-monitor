@@ -51,7 +51,7 @@
   "power": "Võimsustarve",
   "alerts.delay": "Minimaalne kestus (sekundit)",
   "alerts.cooldown": "Korda pärast (minutit)",
-  "apply": "Rakenda",
+  "apply": "Rakenda ja salvesta",
   "restore": "Taasta püsivara sihtväärtus",
   "profile": "Energiaprofiil",
   "profile.performance": "Jõudlus",
@@ -80,5 +80,9 @@
   "help.gpu": "Draiveri teatatud GPU koormus; — tähendab puuduvat teavet.",
   "help.memory": "Kasutatud mälu ei sisalda mälu, mida tuum peab saadaolevaks.",
   "help.storage": "Failisüsteemi ruumikasutus ja ketta füüsiline maht on erinevad näitajad.",
-  "help.network": "Baiti sekundis, mitte bitti sekundis."
+  "help.network": "Baiti sekundis, mitte bitti sekundis.",
+  "thermal.title": "CPU temperatuuri sihtväärtus",
+  "thermal.saved": "Salvestatud: %1 °C · rakendatakse käivitamisel kehtivate piiride järgi",
+  "thermal.saveNotice": "Rakenda salvestab sihi järgmisteks käivitusteks. Taasta eemaldab salvestatud sihi.",
+  "thermal.updateHelper": "Salvestamiseks uuenda temperatuuri juhtimise abiprogrammi."
 }

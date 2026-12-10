@@ -51,7 +51,7 @@
   "power": "Strømforbrug",
   "alerts.delay": "Mindste varighed (sekunder)",
   "alerts.cooldown": "Gentag efter (minutter)",
-  "apply": "Anvend",
+  "apply": "Anvend og gem",
   "restore": "Gendan firmwarens mål",
   "profile": "Energiprofil",
   "profile.performance": "Ydeevne",
@@ -80,5 +80,9 @@
   "help.gpu": "GPU-belastning meldt af driveren; — betyder ikke tilgængelig.",
   "help.memory": "Brugt hukommelse omfatter ikke det, kernen regner som tilgængeligt.",
   "help.storage": "Filsystemets pladsforbrug og drevets fysiske kapacitet er forskellige værdier.",
-  "help.network": "Byte pr. sekund, ikke bit pr. sekund."
+  "help.network": "Byte pr. sekund, ikke bit pr. sekund.",
+  "thermal.title": "CPU-temperaturmål",
+  "thermal.saved": "Gemt: %1 °C · bruges ved opstart inden for de aktuelle grænser",
+  "thermal.saveNotice": "Anvend gemmer målet til næste opstart. Gendan sletter det gemte mål.",
+  "thermal.updateHelper": "Opdater temperaturhjælperen for at kunne gemme målet."
 }

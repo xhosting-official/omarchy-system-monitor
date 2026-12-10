@@ -12,15 +12,9 @@ Column {
     property color foreground
     property color backgroundColor
     property color accent
-    property bool thermalBusy: false
-    property string thermalResult: ""
     property bool expanded: false
     property string section: "bar"
-    property int pendingTarget: -1
-    readonly property var thermal: snapshot.platform ? snapshot.platform.thermal || {} : {}
-    readonly property bool thermalInstalled: !!snapshot.platform && snapshot.platform.thermal_installed === true
     signal preferenceRequested(string key, var value)
-    signal thermalRequested(string action, int target)
     spacing: Style.space(8)
     Labels { id: strings; preference: root.languageMode }
 
@@ -113,6 +107,9 @@ Column {
 
     Action {
         objectName: "settingsToggle"
+        width: parent.width
+        bordered: true
+        background: Qt.rgba(root.accent.r,root.accent.g,root.accent.b,0.12)
         text: (root.expanded ? "▾ " : "▸ ") + F.safeTooltip(strings.t("settings"))
         onClicked: root.expanded = !root.expanded
     }
@@ -123,7 +120,7 @@ Column {
         Grid {
             width: parent.width; columns: 2; spacing: Style.space(5)
             Repeater {
-                model: ["bar", "alerts", "thermal", "history"]
+                model: ["bar", "alerts", "history"]
                 Action {
                     required property string modelData
                     width: (parent.width - parent.spacing) / 2
@@ -181,34 +178,6 @@ Column {
                 onClicked: root.preferenceRequested("smartAlerts", !root.preferences.smartAlerts)
             }
         }
-        Column {
-            objectName: "thermalSettings"
-            visible: root.section === "thermal"; width: parent.width; spacing: Style.space(7)
-            Label {
-                text: root.thermal.status === "ready" ? strings.t("thermal.confirmed").arg(strings.formatNumber(root.thermal.current,0))
-                    : strings.t(root.thermalInstalled ? "thermal.unsupported" : "thermal.setup")
-            }
-            Label { visible: root.thermal.status === "ready"; text: strings.t("thermal.range").arg(strings.formatNumber(root.thermal.ceiling,0)); opacity: 0.7 }
-            Choice {
-                objectName: "thermalPicker"
-                visible: root.thermal.status === "ready"
-                enabled: !root.thermalBusy
-                options: {
-                    var rows = []
-                    for (var v = 50; v <= root.thermal.ceiling; v += 5) rows.push({value:v,label:strings.formatNumber(v,0) + " °C"})
-                    return rows
-                }
-                selected: root.pendingTarget >= 50 && root.pendingTarget <= root.thermal.ceiling ? root.pendingTarget : Math.floor(root.thermal.current / 5) * 5
-                onChosen: function(value) { root.pendingTarget = value }
-            }
-            Flow {
-                width: parent.width; spacing: Style.space(5)
-                Action { text: F.safeTooltip(strings.t("apply")); enabled: !root.thermalBusy && root.thermal.status === "ready"; onClicked: root.thermalRequested("set", root.pendingTarget >= 50 && root.pendingTarget <= root.thermal.ceiling ? root.pendingTarget : Math.floor(root.thermal.current / 5) * 5) }
-                Action { text: F.safeTooltip(strings.t("restore")); enabled: !root.thermalBusy && root.thermal.status === "ready"; onClicked: root.thermalRequested("reset", 0) }
-                Action { text: F.safeTooltip(strings.t("updates.check")); enabled: !root.thermalBusy && root.thermalInstalled; onClicked: root.thermalRequested("status", 0) }
-            }
-            Label { text: strings.t("thermal.notice"); opacity: 0.7 }
-            Label { visible: root.thermalBusy || root.thermalResult !== ""; text: strings.t(root.thermalBusy ? "thermal.busy" : "thermal." + (root.thermalResult || "error")) }
-        }
+
     }
 }

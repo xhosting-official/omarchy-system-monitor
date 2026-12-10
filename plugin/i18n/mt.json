@@ -51,7 +51,7 @@
   "power": "Konsum",
   "alerts.delay": "Tul minimu (sekondi)",
   "alerts.cooldown": "Irrepeti wara (minuti)",
-  "apply": "Applika",
+  "apply": "Applika u ssejvja",
   "restore": "Irrestawra l-mira tal-firmware",
   "profile": "Profil tal-enerġija",
   "profile.performance": "Prestazzjoni",
@@ -80,5 +80,9 @@
   "help.gpu": "Użu tal-GPU irrappurtat mid-driver; — ifisser li l-valur mhuwiex disponibbli.",
   "help.memory": "Il-memorja użata ma tinkludix dik li l-kernel iqis disponibbli.",
   "help.storage": "L-użu tas-sistema tal-fajls u l-kapaċità fiżika tad-diska huma dejta differenti.",
-  "help.network": "Bytes kull sekonda, mhux bits kull sekonda."
+  "help.network": "Bytes kull sekonda, mhux bits kull sekonda.",
+  "thermal.title": "Mira tat-temperatura tas-CPU",
+  "thermal.saved": "Issejvjata: %1 °C · tapplika mal-bidu fil-limiti attwali",
+  "thermal.saveNotice": "Applika jsalva l-mira għall-bidu li jmiss. Irrestawra jħassar il-mira ssejvjata.",
+  "thermal.updateHelper": "Aġġorna l-assistent tat-temperatura biex tkun tista’ tissejvja l-mira."
 }

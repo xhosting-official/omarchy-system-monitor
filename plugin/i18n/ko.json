@@ -51,7 +51,7 @@
   "power": "소비 전력",
   "alerts.delay": "최소 지속 시간(초)",
   "alerts.cooldown": "다시 알림 간격(분)",
-  "apply": "적용",
+  "apply": "적용하고 저장",
   "restore": "펌웨어 목표값 복원",
   "profile": "전원 프로필",
   "profile.performance": "성능",
@@ -80,5 +80,9 @@
   "help.gpu": "드라이버가 보고한 GPU 사용률입니다. —는 데이터를 읽을 수 없다는 뜻입니다.",
   "help.memory": "사용 중인 메모리에는 커널이 사용 가능하다고 판단한 메모리가 포함되지 않습니다.",
   "help.storage": "파일 시스템 사용량과 드라이브의 물리적 용량은 다른 수치입니다.",
-  "help.network": "초당 비트가 아니라 초당 바이트입니다."
+  "help.network": "초당 비트가 아니라 초당 바이트입니다.",
+  "thermal.title": "CPU 온도 목표값",
+  "thermal.saved": "저장됨: %1 °C · 시작 시 현재 제한 내에서 자동 적용",
+  "thermal.saveNotice": "적용하면 다음 시작을 위해 목표값을 저장합니다. 복원하면 저장된 목표값을 삭제합니다.",
+  "thermal.updateHelper": "저장 기능을 사용하려면 온도 제어 도우미를 업데이트하세요."
 }

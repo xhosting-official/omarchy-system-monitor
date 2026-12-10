@@ -51,7 +51,7 @@
   "power": "Effekt",
   "alerts.delay": "Minsta varaktighet (sekunder)",
   "alerts.cooldown": "Upprepa efter (minuter)",
-  "apply": "Verkställ",
+  "apply": "Verkställ och spara",
   "restore": "Återställ firmwaremålet",
   "profile": "Energiprofil",
   "profile.performance": "Prestanda",
@@ -80,5 +80,9 @@
   "help.gpu": "GPU-belastning enligt drivrutinen; — betyder att uppgiften saknas.",
   "help.memory": "Använt minne omfattar inte minne som kärnan räknar som tillgängligt.",
   "help.storage": "Filsystemets utrymmesanvändning och enhetens fysiska kapacitet är olika uppgifter.",
-  "help.network": "Byte per sekund, inte bit per sekund."
+  "help.network": "Byte per sekund, inte bit per sekund.",
+  "thermal.title": "CPU-temperaturmål",
+  "thermal.saved": "Sparat: %1 °C · används vid start inom aktuella gränser",
+  "thermal.saveNotice": "Verkställ sparar målet för kommande starter. Återställ tar bort det sparade målet.",
+  "thermal.updateHelper": "Uppdatera temperaturhjälpen för att kunna spara målet."
 }

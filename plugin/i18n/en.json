@@ -51,7 +51,7 @@
   "power": "Power",
   "alerts.delay": "Sustain for (seconds)",
   "alerts.cooldown": "Repeat after (minutes)",
-  "apply": "Apply",
+  "apply": "Apply and save",
   "restore": "Restore firmware target",
   "profile": "Power profile",
   "profile.performance": "Performance",
@@ -80,5 +80,9 @@
   "help.gpu": "Driver-reported GPU usage; — means unavailable.",
   "help.memory": "Used memory excludes memory the kernel considers available.",
   "help.storage": "Filesystem usage and physical drive capacity are different.",
-  "help.network": "Bytes per second, not bits per second."
+  "help.network": "Bytes per second, not bits per second.",
+  "thermal.title": "CPU temperature target",
+  "thermal.saved": "Saved: %1 °C · automatic at startup within current limits",
+  "thermal.saveNotice": "Apply saves the target for future startups. Restore removes the saved target.",
+  "thermal.updateHelper": "Update the optional temperature-control helper to enable saving."
 }

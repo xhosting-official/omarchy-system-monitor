@@ -51,7 +51,7 @@
   "power": "Tomhaltas cumhachta",
   "alerts.delay": "Fad íosta (soicindí)",
   "alerts.cooldown": "Athdhéan tar éis (nóiméid)",
-  "apply": "Cuir i bhfeidhm",
+  "apply": "Cuir i bhfeidhm agus sábháil",
   "restore": "Athchóirigh sprioc an dochtearra",
   "profile": "Próifíl chumhachta",
   "profile.performance": "Feidhmíocht",
@@ -80,5 +80,9 @@
   "help.gpu": "Úsáid GPU de réir an tiománaí; ciallaíonn — nach bhfuil an luach ar fáil.",
   "help.memory": "Ní áirítear sa chuimhne úsáidte an chuimhne a mheasann an eithne a bheith ar fáil.",
   "help.storage": "Is sonraí éagsúla iad úsáid an chórais comhad agus toilleadh fisiciúil an tiomántáin.",
-  "help.network": "Bearta sa soicind, ní giotáin sa soicind."
+  "help.network": "Bearta sa soicind, ní giotáin sa soicind.",
+  "thermal.title": "Sprioc teochta an CPU",
+  "thermal.saved": "Sábháilte: %1 °C · curtha i bhfeidhm ag am tosaithe laistigh de na teorainneacha reatha",
+  "thermal.saveNotice": "Sábhálann Cuir i bhfeidhm an sprioc do thosaithe amach anseo. Scriosann Athchóirigh an sprioc shábháilte.",
+  "thermal.updateHelper": "Nuashonraigh an cúntóir teochta chun an sprioc a shábháil."
 }

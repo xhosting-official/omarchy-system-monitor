@@ -51,7 +51,7 @@
   "power": "Energijos sąnaudos",
   "alerts.delay": "Mažiausia trukmė (sekundės)",
   "alerts.cooldown": "Kartoti po (minutės)",
-  "apply": "Taikyti",
+  "apply": "Taikyti ir išsaugoti",
   "restore": "Atkurti programinės aparatinės įrangos tikslą",
   "profile": "Energijos profilis",
   "profile.performance": "Našumas",
@@ -80,5 +80,9 @@
   "help.gpu": "Tvarkyklės nurodyta GPU apkrova; — reiškia, kad duomenų nėra.",
   "help.memory": "Naudojama atmintis neapima atminties, kurią branduolys laiko prieinama.",
   "help.storage": "Failų sistemos užimta vieta ir fizinė disko talpa yra skirtingi rodikliai.",
-  "help.network": "Baitai per sekundę, ne bitai per sekundę."
+  "help.network": "Baitai per sekundę, ne bitai per sekundę.",
+  "thermal.title": "CPU tikslinė temperatūra",
+  "thermal.saved": "Išsaugota: %1 °C · taikoma paleidžiant pagal dabartines ribas",
+  "thermal.saveNotice": "Taikyti išsaugo tikslą kitiems paleidimams. Atkurti pašalina išsaugotą tikslą.",
+  "thermal.updateHelper": "Norėdami išsaugoti tikslą, atnaujinkite temperatūros valdymo pagalbininką."
 }

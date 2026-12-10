@@ -51,7 +51,7 @@
   "power": "Puissance",
   "alerts.delay": "Durée minimale (secondes)",
   "alerts.cooldown": "Répéter après (minutes)",
-  "apply": "Appliquer",
+  "apply": "Appliquer et enregistrer",
   "restore": "Rétablir la cible du firmware",
   "profile": "Profil énergétique",
   "profile.performance": "Performances",
@@ -80,5 +80,9 @@
   "help.gpu": "Utilisation du GPU indiquée par le pilote ; — signifie indisponible.",
   "help.memory": "La mémoire utilisée exclut celle que le noyau considère comme disponible.",
   "help.storage": "L’occupation du système de fichiers et la capacité physique du disque sont deux données distinctes.",
-  "help.network": "Octets par seconde, et non bits par seconde."
+  "help.network": "Octets par seconde, et non bits par seconde.",
+  "thermal.title": "Température cible du CPU",
+  "thermal.saved": "Enregistrée : %1 °C · appliquée au démarrage dans les limites actuelles",
+  "thermal.saveNotice": "Appliquer enregistre la cible pour les prochains démarrages. Rétablir supprime la cible enregistrée.",
+  "thermal.updateHelper": "Mettez à jour l’assistant de température pour activer l’enregistrement."
 }

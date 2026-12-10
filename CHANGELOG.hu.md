@@ -4,6 +4,14 @@
 
 A verziószám felosztása: **főverzió.újfunkció.javítás**.
 
+## 1.4.0
+
+- A jóváhagyott hőfokcél root tulajdonú fájlba mentődik, az indulási szolgáltatás új gyári/firmware-határellenőrzés és visszaolvasás mellett alkalmazza. A visszaállítás törli a mentett kérést.
+- A hőfokválasztó közvetlenül a CPU-részbe került; régi védett segédprogrammal a tartós mentés tiltott.
+- A Beállítások gomb keretet és kiemelt hátteret kapott.
+- A kis mérési késések miatt megszakadó grafikonok javítva; a valódi szünetek és hiányzó adatok továbbra is hézagok.
+- Új mentési, indulási, plafonváltozási és grafikonidőzítési tesztek; 355 nyelvi/téma/állapotnézet és valódi mentési/indulásiszolgáltatás-próba ellenőrizve.
+
 ## 1.3.0
 
 - Magyarázó súgók, csak olvasott energiaprofil-adatok és kifejezetten jelentett hőkorlátozási események.

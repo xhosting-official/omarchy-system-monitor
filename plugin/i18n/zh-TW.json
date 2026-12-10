@@ -51,7 +51,7 @@
   "power": "耗電功率",
   "alerts.delay": "持續時間（秒）",
   "alerts.cooldown": "重複提醒間隔（分鐘）",
-  "apply": "套用",
+  "apply": "套用並儲存",
   "restore": "還原韌體目標值",
   "profile": "電源模式",
   "profile.performance": "效能",
@@ -80,5 +80,9 @@
   "help.gpu": "由驅動程式回報的 GPU 使用率；— 表示無法取得資料。",
   "help.memory": "已用記憶體不包含核心認為仍可供使用的記憶體。",
   "help.storage": "檔案系統的空間用量與磁碟機的實體容量是不同的指標。",
-  "help.network": "每秒位元組數，而不是每秒位元數。"
+  "help.network": "每秒位元組數，而不是每秒位元數。",
+  "thermal.title": "CPU 溫度目標值",
+  "thermal.saved": "已儲存：%1 °C · 啟動時在目前限制內自動套用",
+  "thermal.saveNotice": "套用後會儲存目標值，供之後啟動時使用。還原會刪除已儲存的目標值。",
+  "thermal.updateHelper": "請更新溫度控制輔助程式，以啟用儲存功能。"
 }

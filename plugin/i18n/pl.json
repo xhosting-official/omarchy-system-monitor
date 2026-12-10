@@ -51,7 +51,7 @@
   "power": "Pobór mocy",
   "alerts.delay": "Minimalny czas (sekundy)",
   "alerts.cooldown": "Ponów po (minuty)",
-  "apply": "Zastosuj",
+  "apply": "Zastosuj i zapisz",
   "restore": "Przywróć cel firmware",
   "profile": "Profil zasilania",
   "profile.performance": "Wydajność",
@@ -80,5 +80,9 @@
   "help.gpu": "Obciążenie GPU zgłoszone przez sterownik; — oznacza brak danych.",
   "help.memory": "Używana pamięć nie obejmuje pamięci uznanej przez jądro za dostępną.",
   "help.storage": "Zajętość systemu plików i fizyczna pojemność dysku to różne dane.",
-  "help.network": "Bajty na sekundę, nie bity na sekundę."
+  "help.network": "Bajty na sekundę, nie bity na sekundę.",
+  "thermal.title": "Docelowa temperatura CPU",
+  "thermal.saved": "Zapisano: %1 °C · stosowane przy starcie w aktualnych granicach",
+  "thermal.saveNotice": "Zastosuj zapisuje cel na kolejne uruchomienia. Przywróć usuwa zapisany cel.",
+  "thermal.updateHelper": "Zaktualizuj pomocnika temperatury, aby włączyć zapisywanie."
 }

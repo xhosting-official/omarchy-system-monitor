@@ -2,13 +2,13 @@
 
 [Magyar](TESTING.hu.md)
 
-Version **1.3.0**, verified on **10 December 2026**. Earlier desktop and screenshot checks are dated separately. Exact desktop and hardware versions are listed in [COMPATIBILITY.md](COMPATIBILITY.md).
+Version **1.4.0**, verified on **10 December 2026**. Earlier desktop and screenshot checks are dated separately. Exact desktop and hardware versions are listed in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 | Check | Result and scope |
 | --- | --- |
-| Python regression suite | 80 tests: physical CPU topology/SMT, aggregate versus per-core CPU-time usage, clock-source priority and Hz conversion, counter resets, RAPL conversion/wraparound, disk filesystem accounting, sleeping and mixed-state NVIDIA devices, Intel/generic DRM fixtures, translations, manifests, update/restart decisions and documentation-checker regressions |
+| Python regression suite | 89 tests: physical CPU topology/SMT, aggregate versus per-core CPU-time usage, clock-source priority and Hz conversion, counter resets, RAPL conversion/wraparound, disk filesystem accounting, sleeping and mixed-state NVIDIA devices, Intel/generic DRM fixtures, translations, manifests, update/restart decisions and documentation-checker regressions |
 | JavaScript checks | Passing formatter, frequency units, plain-text tooltip, stable per-GPU history, language normalization and English fallback checks |
-| Complete visual matrix | 343 rendered cases: 41 languages × System/Light/Dark; 84 additional settings/temperature-control states; plus loading, missing readings, sleeping GPU, offline network, stale readings and language-menu and update states in English, Hungarian, Arabic and Simplified Chinese; unsupported-language fallback and live automatic-language changes |
+| Complete visual matrix | 355 rendered cases: 41 languages × System/Light/Dark; 96 additional settings/temperature-control states; plus loading, missing readings, sleeping GPU, offline network, stale readings and language-menu and update states in English, Hungarian, Arabic and Simplified Chinese; unsupported-language fallback and live automatic-language changes |
 | Native integration | Root plugin manifest validated; Omarchy bar preview rendered; native panel summon/hide; saved Hungarian/System preferences; shared collector across the three-monitor desktop |
 | Git-managed installation/update | Native Git clone and manifest validation completed; Hungarian/System settings preserved; installed worktree clean; native updater's up-to-date path passed; app-specific post-update hook installed |
 | Real telemetry | 8 physical cores / 16 threads; driver clock bounds about 419 MHz–5.14 GHz; eight live core clocks; RAPL package/core watts; NVIDIA and AMD metrics; NVMe/USB HDD and additional kernel temperatures |
@@ -19,7 +19,7 @@ CPU accounting was checked again on **8 December 2026** against the installed co
 
 A live screenshot exposed a limitation of plugin-only reloading: source files and the Python collector were current while nested QML still used the old compiled component. A complete native `omarchy restart shell` corrected the real panel, and the 1.1.1 updater now performs that restart after a changed commit. The physical screen was checked before and after the restart.
 
-The visual matrix was repeated while developing the panel. Its final run must report `complete: true`, `rendered: 343` and an empty `errors` list. Synthetic fixtures exercise unavailable and alternative-driver states; they do not prove physical compatibility with every hardware model. Automated rendering also does not replace a native-speaker review of every translation. Hungarian and English screenshots are individually inspected; representative RTL, CJK and longer-label cases are also inspected.
+The visual matrix was repeated while developing the panel. Its final run must report `complete: true`, `rendered: 355` and an empty `errors` list. Synthetic fixtures exercise unavailable and alternative-driver states; they do not prove physical compatibility with every hardware model. Automated rendering also does not replace a native-speaker review of every translation. Hungarian and English screenshots are individually inspected; representative RTL, CJK and longer-label cases are also inspected.
 
 Reproduce the checks from the repository root:
 
@@ -33,6 +33,7 @@ node tests/test_alerts.js
 python3 tests/visual_matrix.py --output /tmp/omarchy-system-monitor-visual
 python3 tests/service_state.py
 python3 tests/controls_state.py
+python3 tests/thermal_controls.py
 python3 tests/privacy_audit.py
 python3 tools/check_docs.py
 omarchy plugin validate .
@@ -59,7 +60,7 @@ The [Project checks workflow](https://github.com/xhosting-official/omarchy-syste
 
 All jobs use GitHub-hosted Ubuntu 24.04 machines, read-only repository permissions and official actions pinned to full commit hashes. Checkout credentials are not retained. The workflow uses no repository secrets, does not install the application or privileged readers, and does not publish releases or update a user's desktop. Tests simulate installation and update behavior in temporary directories. Future automatic runs do not consume Codex message allowance; GitHub's own Actions limits apply.
 
-The 343-case QML visual matrix, native service tests, desktop interaction and real hardware readings remain separate checks on an Omarchy machine. A successful GitHub run proves only that the automated checks above passed for that commit; it is not a hardware-compatibility certification, independent security audit or mandatory merge/release gate. Release signing remains outside this workflow.
+The 355-case QML visual matrix, native service tests, desktop interaction and real hardware readings remain separate checks on an Omarchy machine. A successful GitHub run proves only that the automated checks above passed for that commit; it is not a hardware-compatibility certification, independent security audit or mandatory merge/release gate. Release signing remains outside this workflow.
 
 
 ### Dependency and release-check verification
@@ -79,3 +80,5 @@ JavaScript checks cover notification timing, cooldown, hysteresis, missing data,
 `python3 tests/controls_state.py` runs the real QML service to verify live saved preferences, longer history, rejection of late collector lines after locking, and temperature-operation guards for locked/out-of-range requests. It changes no hardware and starts no Internet requests.
 
 The visual matrix rendered 343 cases without errors. Bar, notification, history and temperature settings, missing-helper, waiting-for-authorization and failed states are included in English, Hungarian, Arabic and Simplified Chinese with all three themes. The real target test environment and successful 100 → 95 → 100 °C result are recorded in [temperature control](THERMAL.md). Root ownership, permissions and source equality of the installed controller and updated SMART reader were also checked.
+
+Nine additional 1.4.0 unit tests cover persistent state, a new boot, lower new ceilings, invalid policies, failed readback and restore. The JavaScript suite reproduces jitter-induced gaps and checks continuity while preserving real interruptions. `python3 tests/thermal_controls.py` checks direct CPU-section controls, picker signals and the old-helper guard without privileged operations.

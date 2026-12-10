@@ -51,7 +51,7 @@
   "power": "Matumizi ya umeme",
   "alerts.delay": "Muda wa chini (sekunde)",
   "alerts.cooldown": "Rudia baada ya (dakika)",
-  "apply": "Tumia",
+  "apply": "Tumia na uhifadhi",
   "restore": "Rejesha lengo la programu dhibiti",
   "profile": "Wasifu wa nishati",
   "profile.performance": "Utendaji",
@@ -80,5 +80,9 @@
   "help.gpu": "Matumizi ya GPU yanayoripotiwa na kiendeshi; — ina maana taarifa haipatikani.",
   "help.memory": "Kumbukumbu iliyotumika haijumuishi sehemu ambayo kiini cha mfumo kinaiona kuwa inapatikana.",
   "help.storage": "Matumizi ya mfumo wa faili na ujazo halisi wa diski ni vipimo tofauti.",
-  "help.network": "Baiti kwa sekunde, si biti kwa sekunde."
+  "help.network": "Baiti kwa sekunde, si biti kwa sekunde.",
+  "thermal.title": "Lengo la halijoto ya CPU",
+  "thermal.saved": "Limehifadhiwa: %1 °C · hutumika kiotomatiki wakati wa kuwasha ndani ya mipaka ya sasa",
+  "thermal.saveNotice": "Tumia huhifadhi lengo kwa kuwasha kunakofuata. Rejesha hufuta lengo lililohifadhiwa.",
+  "thermal.updateHelper": "Sasisha msaidizi wa halijoto ili kuwezesha kuhifadhi."
 }

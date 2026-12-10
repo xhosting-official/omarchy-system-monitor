@@ -33,3 +33,7 @@ Ha a hardver vagy a Linux-illesztőprogram nem szolgáltat hőfokot, órajelet v
 Az energiaprofil csak olvasó `powerprofilesctl` lekérdezésből származik, egyértelmű ismeretlen tartalékállapottal. Friss CPU-hőkorlátozási esemény csak ott érhető el, ahol a Linux közli a `core_throttle_count` számlálót. A Ryzen tesztgép ezt nem adja meg, ezért következtetett hőkorlátozás helyett nem elérhető jelzés látszik. Az értesítéseket és hosszabb előzményt a közös QML-szolgáltatás kezeli.
 
 A felsorolt 7840HS gépen az opcionális Ryzen-vezérlő valódi próbája RyzenAdj 0.19.0 és `ryzen_smu-dkms-git` 191.d298366-1 mellett sikerült: a hőfokcél 100 → 95 → 100 °C-ra változott, visszaellenőrizve. A Phoenix eszközhöz illő automatikus PCI-modulbetöltési azonosítót is ellenőriztük. Intel hőfokírás csak ismert, elérhető TCC-eltolási interfésszel és kiolvasható `coretemp` kritikus határral működhet; ez az ág csak tesztadatokkal lett ellenőrizve. Igazolt plafon nélküli más modelleken az írás tiltott, a szokásos mérés továbbra is működik. Részletek a [hőfokvezérlés támogatásáról és telepítéséről](THERMAL.hu.md).
+
+## Az 1.4.0 ellenőrzése
+
+Ugyanezen a Ryzen gépen a mentett 95 °C-os célt a valódi indulási szolgáltatás is alkalmazta, majd a próba visszaállította a korábbi 100 °C-os célt és mentési állapotot. A teljes gép újraindítása nem része ennek a próbának. Az új rendszerindítást és a csökkent gyári vagy firmware-plafont külön tesztadatok ellenőrzik.

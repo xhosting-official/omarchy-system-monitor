@@ -34,7 +34,9 @@ class ThermalTests(unittest.TestCase):
         backend.current.side_effect = readings
         state = existing if existing is not None else {}
         with patch.object(m, 'Backend', return_value=backend), patch.object(m, 'read', return_value='boot'), \
-             patch.object(m, 'read_state', return_value=state), patch.object(m, 'publish') as publish:
+             patch.object(m, 'read_state', return_value=state), patch.object(m, 'read_saved', return_value=None), \
+             patch.object(m, 'save_target', side_effect=lambda backend,target,ceiling:{'target':target}), \
+             patch.object(m, 'clear_saved'), patch.object(m, 'publish') as publish:
             value = m.operate(action, argument)
         return value, backend, publish
 
@@ -54,7 +56,7 @@ class ThermalTests(unittest.TestCase):
     def test_request_above_captured_firmware_ceiling_never_writes(self):
         backend = Mock(); backend.name = 'ryzenadj'; backend.identity = 'test'; backend.factory = 100; backend.current.return_value = 95
         with patch.object(m, 'Backend', return_value=backend), patch.object(m, 'read', return_value='boot'), \
-             patch.object(m, 'read_state', return_value={}), patch.object(m, 'publish'), self.assertRaises(ValueError):
+             patch.object(m, 'read_state', return_value={}), patch.object(m, 'read_saved',return_value=None), patch.object(m, 'publish'), self.assertRaises(ValueError):
             m.operate('set', '100')
         backend.write.assert_not_called()
 
@@ -62,7 +64,7 @@ class ThermalTests(unittest.TestCase):
         backend = Mock(); backend.name = 'ryzenadj'; backend.identity = 'test'; backend.factory = 100
         backend.current.side_effect = [95, 90]
         with patch.object(m, 'Backend', return_value=backend), patch.object(m, 'read', return_value='boot'), \
-             patch.object(m, 'read_state', return_value={}), patch.object(m, 'publish') as publish, self.assertRaises(ValueError):
+             patch.object(m, 'read_state', return_value={}), patch.object(m, 'read_saved',return_value=None), patch.object(m, 'publish') as publish, self.assertRaises(ValueError):
             m.operate('set', '75')
         self.assertEqual(publish.call_args.args[0]['status'], 'error')
 
@@ -107,6 +109,104 @@ class ThermalTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'virtual machines'):
                 m.Backend()
             identity.assert_not_called()
+
+
+class PersistenceTests(unittest.TestCase):
+    def backend(self, readings=(100,75), factory=100):
+        value=Mock();value.name='ryzenadj';value.identity='test';value.factory=factory
+        value.current.side_effect=readings
+        return value
+
+    def policy(self, target=75):
+        return {'version':1,'identity':'test','backend':'ryzenadj','target':target,'ceiling':100}
+
+    def test_policy_rejects_changed_hardware_and_invalid_bounds(self):
+        backend=self.backend()
+        self.assertEqual(m.validate_saved(self.policy(),backend)['target'],75)
+        for change in ({'identity':'other'},{'backend':'other'},{'target':True},{'target':76},
+                       {'target':130},{'ceiling':200},{'version':True},{'version':2}):
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                m.validate_saved(dict(self.policy(),**change),backend)
+
+    def test_cold_boot_rechecks_limits_and_applies_saved_target(self):
+        backend=self.backend()
+        old={'boot':'old-boot','identity':'test','backend':'ryzenadj','baseline':100,'ceiling':100}
+        with patch.object(m,'Backend',return_value=backend),patch.object(m,'read',return_value='new-boot'), \
+             patch.object(m,'read_state',return_value=old),patch.object(m,'read_saved',return_value=self.policy()), \
+             patch.object(m,'publish'),patch.object(m,'save_target') as save:
+            result=m.operate('init')
+        backend.write.assert_called_once_with(75)
+        self.assertEqual(result['boot'],'new-boot')
+        self.assertEqual(result['baseline'],100)
+        self.assertEqual(result['saved_target'],75)
+        save.assert_not_called()
+
+    def test_lower_current_firmware_ceiling_wins_over_saved_target(self):
+        backend=self.backend((90,90))
+        with patch.object(m,'Backend',return_value=backend),patch.object(m,'read',return_value='boot'), \
+             patch.object(m,'read_state',return_value={}),patch.object(m,'read_saved',return_value=self.policy(95)),patch.object(m,'publish'):
+            result=m.operate('init')
+        backend.write.assert_called_once_with(90)
+        self.assertEqual(result['saved_target'],95)
+        self.assertEqual(result['current'],90)
+
+    def test_new_factory_ceiling_is_respected(self):
+        backend=self.backend((80,75),factory=85)
+        with patch.object(m,'Backend',return_value=backend),patch.object(m,'read',return_value='boot'), \
+             patch.object(m,'read_state',return_value={}),patch.object(m,'read_saved',return_value=self.policy()),patch.object(m,'publish'):
+            result=m.operate('init')
+        self.assertEqual(result['ceiling'],80)
+        backend.write.assert_called_once_with(75)
+
+    def test_bad_saved_policy_does_not_write_at_boot(self):
+        backend=self.backend((100,))
+        with patch.object(m,'Backend',return_value=backend),patch.object(m,'read',return_value='boot'), \
+             patch.object(m,'read_state',return_value={}),patch.object(m,'read_saved',side_effect=ValueError('bad policy')),patch.object(m,'publish'):
+            result=m.operate('init')
+        backend.write.assert_not_called()
+        self.assertTrue(result['persistence_error'])
+
+    def test_failed_readback_never_saves_target(self):
+        backend=self.backend((100,90))
+        with patch.object(m,'Backend',return_value=backend),patch.object(m,'read',return_value='boot'), \
+             patch.object(m,'read_state',return_value={}),patch.object(m,'read_saved',return_value=None), \
+             patch.object(m,'publish'),patch.object(m,'save_target') as save,self.assertRaises(ValueError):
+            m.operate('set','75')
+        save.assert_not_called()
+
+    def test_successful_set_is_saved_only_after_readback(self):
+        backend=self.backend()
+        def save(device,target,ceiling):
+            self.assertEqual(backend.current.call_count,2)
+            self.assertEqual((target,ceiling),(75,100))
+            return self.policy()
+        with patch.object(m,'Backend',return_value=backend),patch.object(m,'read',return_value='boot'), \
+             patch.object(m,'read_state',return_value={}),patch.object(m,'read_saved',return_value=None), \
+             patch.object(m,'publish'),patch.object(m,'save_target',side_effect=save):
+            result=m.operate('set','75')
+        self.assertEqual(result['saved_target'],75)
+
+    def test_reset_clears_automatic_startup_policy_after_confirmation(self):
+        backend=self.backend((75,100))
+        old={'boot':'boot','identity':'test','backend':'ryzenadj','baseline':100,'ceiling':100}
+        with patch.object(m,'Backend',return_value=backend),patch.object(m,'read',return_value='boot'), \
+             patch.object(m,'read_state',return_value=old),patch.object(m,'read_saved',return_value=self.policy()), \
+             patch.object(m,'publish'),patch.object(m,'clear_saved') as clear:
+            result=m.operate('reset')
+        clear.assert_called_once()
+        self.assertIsNone(result['saved_target'])
+
+    def test_saved_file_is_private_atomic_and_can_be_cleared(self):
+        with tempfile.TemporaryDirectory() as name,patch.object(m,'CONFIG',Path(name)),patch.object(m,'trusted_directory'):
+            backend=self.backend()
+            m.save_target(backend,75,100)
+            path=Path(name)/'thermal.json'
+            self.assertEqual(path.stat().st_mode & 0o777,0o600)
+            import json
+            self.assertEqual(json.loads(path.read_text())['target'],75)
+            self.assertEqual(len(list(Path(name).iterdir())),1)
+            m.clear_saved()
+            self.assertFalse(path.exists())
 
 
 if __name__ == '__main__':

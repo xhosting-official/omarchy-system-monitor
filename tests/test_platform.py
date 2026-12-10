@@ -42,7 +42,7 @@ class PlatformTests(unittest.TestCase):
     def test_cache_boot_identity_and_bounds_are_checked(self):
         with tempfile.TemporaryDirectory() as name, patch.object(m,'RUN',Path(name)), patch.object(m.time,'time',return_value=1000):
             path=Path(name)/'thermal.json'
-            valid={'status':'ready','boot':'boot','current':75,'ceiling':95,'factory':100,'confirmed_at':999,'backend':'ryzenadj'}
+            valid={'status':'ready','boot':'boot','current':75,'ceiling':95,'factory':100,'confirmed_at':999,'backend':'ryzenadj','persistence_supported':True}
             info=SimpleNamespace(st_mode=stat.S_IFREG | 0o644,st_uid=0,st_size=512)
             original=m.read
             with patch.object(Path,'lstat',return_value=info), patch.object(m,'read',side_effect=lambda p:'boot' if p.name=='boot_id' else original(p)):
@@ -50,3 +50,4 @@ class PlatformTests(unittest.TestCase):
                 for change in ({'boot':'other'},{'current':110},{'ceiling':130},{'confirmed_at':2000},{'current':True}):
                     path.write_text(json.dumps(dict(valid,**change)))
                     self.assertEqual(m.thermal_state()['status'],'unavailable')
+                    self.assertTrue(m.thermal_state()['persistence_supported'])

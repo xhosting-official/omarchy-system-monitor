@@ -51,7 +51,7 @@
   "power": "Leistungsaufnahme",
   "alerts.delay": "Dauer (Sekunden)",
   "alerts.cooldown": "Erneut nach (Minuten)",
-  "apply": "Anwenden",
+  "apply": "Anwenden und speichern",
   "restore": "Firmware-Ziel wiederherstellen",
   "profile": "Energieprofil",
   "profile.performance": "Leistung",
@@ -80,5 +80,9 @@
   "help.gpu": "Vom Treiber gemeldete GPU-Auslastung; — bedeutet nicht verfügbar.",
   "help.memory": "Als belegt gilt Speicher, den der Kernel nicht als verfügbar einstuft.",
   "help.storage": "Dateisystembelegung und physische Laufwerkskapazität sind unterschiedliche Werte.",
-  "help.network": "Byte pro Sekunde, nicht Bit pro Sekunde."
+  "help.network": "Byte pro Sekunde, nicht Bit pro Sekunde.",
+  "thermal.title": "CPU-Temperaturziel",
+  "thermal.saved": "Gespeichert: %1 °C · beim Start innerhalb der aktuellen Grenzen",
+  "thermal.saveNotice": "Anwenden speichert das Ziel für künftige Starts. Wiederherstellen löscht das gespeicherte Ziel.",
+  "thermal.updateHelper": "Aktualisiere den optionalen Temperaturhelfer, um Ziele zu speichern."
 }

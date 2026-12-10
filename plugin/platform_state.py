@@ -27,19 +27,25 @@ def thermal_state():
         if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022 or info.st_size > 8192:
             return {'status': 'unavailable'}
         value = json.loads(read(path))
+        persistence = value.get('persistence_supported') is True
         if value.get('status') == 'unsupported':
-            return {'status': 'unsupported'}
+            return {'status': 'unsupported', 'persistence_supported': persistence}
         if value.get('boot') != read(PROC / 'sys/kernel/random/boot_id'):
-            return {'status': 'unavailable'}
+            return {'status': 'unavailable', 'persistence_supported': persistence}
         if value.get('status') != 'ready':
-            return {'status': 'error'}
+            return {'status': 'error', 'persistence_supported': persistence}
         values = [value.get(key) for key in ('current', 'ceiling', 'factory', 'confirmed_at')]
         if not all(type(v) in (float, int) and math.isfinite(v) for v in values):
-            return {'status': 'unavailable'}
+            return {'status': 'unavailable', 'persistence_supported': persistence}
         current, ceiling, factory, confirmed = values
         if not 50 <= current <= ceiling <= factory <= 125 or not 0 <= time.time() - confirmed < 7 * 86400:
-            return {'status': 'unavailable'}
+            return {'status': 'unavailable', 'persistence_supported': persistence}
+        saved = value.get('saved_target')
+        if saved is not None and (type(saved) is not int or not 50 <= saved <= 125 or saved % 5):
+            return {'status': 'error', 'persistence_supported': persistence}
         return {'status': 'ready', 'current': current, 'ceiling': ceiling, 'confirmed_at': confirmed,
+                'persistence_supported': persistence, 'saved_target': saved,
+                'persistence_error': value.get('persistence_error') is True,
                 'backend': value.get('backend') if value.get('backend') in ('ryzenadj', 'intel-tcc') else ''}
     except (OSError, ValueError, TypeError, AttributeError):
         return {'status': 'unavailable'}

@@ -51,7 +51,7 @@
   "power": "Stroumverbrauch",
   "alerts.delay": "Minimal Dauer (Sekonnen)",
   "alerts.cooldown": "Widderhuelen no (Minutten)",
-  "apply": "Uwenden",
+  "apply": "Uwenden a späicheren",
   "restore": "Firmware-Zil zerécksetzen",
   "profile": "Energieprofil",
   "profile.performance": "Leeschtung",
@@ -80,5 +80,9 @@
   "help.gpu": "GPU-Auslaaschtung laut Chauffer; — bedeit net verfügbar.",
   "help.memory": "De benotzte Späicher enthält net dat, wat de Kernel als verfügbar betruecht.",
   "help.storage": "D’Beleeung vum Dateiesystem an déi physesch Kapazitéit vum Lafwierk si verschidde Wäerter.",
-  "help.network": "Byte pro Sekonn, net Bit pro Sekonn."
+  "help.network": "Byte pro Sekonn, net Bit pro Sekonn.",
+  "thermal.title": "CPU-Temperaturzil",
+  "thermal.saved": "Gespäichert: %1 °C · beim Start bannent den aktuelle Grenzen",
+  "thermal.saveNotice": "Uwenden späichert d’Zil fir déi nächst Starten. Zerécksetzen läscht dat gespäichert Zil.",
+  "thermal.updateHelper": "Aktualiséier den Temperaturhëllefsprogramm, fir d’Zil ze späicheren."
 }

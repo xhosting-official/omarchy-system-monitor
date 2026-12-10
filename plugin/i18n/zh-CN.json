@@ -51,7 +51,7 @@
   "power": "功耗",
   "alerts.delay": "持续时间（秒）",
   "alerts.cooldown": "重复提醒间隔（分钟）",
-  "apply": "应用",
+  "apply": "应用并保存",
   "restore": "恢复固件目标值",
   "profile": "电源模式",
   "profile.performance": "性能",
@@ -80,5 +80,9 @@
   "help.gpu": "由驱动程序报告的 GPU 使用率；— 表示数据不可用。",
   "help.memory": "已用内存不包含内核认为仍可供使用的内存。",
   "help.storage": "文件系统的空间占用与驱动器的物理容量是不同的指标。",
-  "help.network": "每秒字节数，而不是每秒位数。"
+  "help.network": "每秒字节数，而不是每秒位数。",
+  "thermal.title": "CPU 温度目标值",
+  "thermal.saved": "已保存：%1 °C · 启动时在当前限制内自动应用",
+  "thermal.saveNotice": "应用后将保存目标值，供以后启动时使用。恢复会删除已保存的目标值。",
+  "thermal.updateHelper": "请更新温度控制辅助程序，以启用保存功能。"
 }

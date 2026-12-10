@@ -51,7 +51,7 @@
   "power": "Jaudas patēriņš",
   "alerts.delay": "Minimālais ilgums (sekundes)",
   "alerts.cooldown": "Atkārtot pēc (minūtes)",
-  "apply": "Lietot",
+  "apply": "Lietot un saglabāt",
   "restore": "Atjaunot aparātprogrammatūras mērķi",
   "profile": "Enerģijas profils",
   "profile.performance": "Veiktspēja",
@@ -80,5 +80,9 @@
   "help.gpu": "Draivera ziņotā GPU noslodze; — nozīmē, ka dati nav pieejami.",
   "help.memory": "Izmantotā atmiņa neietver atmiņu, ko kodols uzskata par pieejamu.",
   "help.storage": "Failu sistēmas aizņemtā vieta un diska fiziskā ietilpība ir dažādi rādītāji.",
-  "help.network": "Baiti sekundē, nevis biti sekundē."
+  "help.network": "Baiti sekundē, nevis biti sekundē.",
+  "thermal.title": "CPU mērķa temperatūra",
+  "thermal.saved": "Saglabāts: %1 °C · tiek piemērots palaižot, ievērojot pašreizējās robežas",
+  "thermal.saveNotice": "Lietot saglabā mērķi nākamajām palaišanas reizēm. Atjaunot dzēš saglabāto mērķi.",
+  "thermal.updateHelper": "Lai saglabātu mērķi, atjauniniet temperatūras vadības palīgu."
 }

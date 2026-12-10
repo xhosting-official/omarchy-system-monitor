@@ -51,7 +51,7 @@
   "power": "Potrošnja",
   "alerts.delay": "Najkraće trajanje (sekunde)",
   "alerts.cooldown": "Ponovi nakon (minute)",
-  "apply": "Primijeni",
+  "apply": "Primijeni i spremi",
   "restore": "Vrati cilj firmvera",
   "profile": "Energetski profil",
   "profile.performance": "Performanse",
@@ -80,5 +80,9 @@
   "help.gpu": "Opterećenje GPU-a prema upravljačkom programu; — znači nedostupan podatak.",
   "help.memory": "Zauzeta memorija ne obuhvaća memoriju koju jezgra smatra dostupnom.",
   "help.storage": "Zauzeće datotečnog sustava i fizički kapacitet pogona različiti su podaci.",
-  "help.network": "Bajtovi u sekundi, a ne bitovi u sekundi."
+  "help.network": "Bajtovi u sekundi, a ne bitovi u sekundi.",
+  "thermal.title": "Ciljana temperatura CPU-a",
+  "thermal.saved": "Spremljeno: %1 °C · primjenjuje se pri pokretanju unutar trenutačnih granica",
+  "thermal.saveNotice": "Primijeni sprema cilj za sljedeća pokretanja. Vrati briše spremljeni cilj.",
+  "thermal.updateHelper": "Ažurirajte pomoćnik za temperaturu kako biste omogućili spremanje."
 }

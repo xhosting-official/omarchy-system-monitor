@@ -51,7 +51,7 @@
   "power": "Tehonkulutus",
   "alerts.delay": "Vähimmäiskesto (sekuntia)",
   "alerts.cooldown": "Toista tämän ajan jälkeen (minuuttia)",
-  "apply": "Käytä",
+  "apply": "Käytä ja tallenna",
   "restore": "Palauta laiteohjelmiston tavoite",
   "profile": "Virrankäyttöprofiili",
   "profile.performance": "Suorituskyky",
@@ -80,5 +80,9 @@
   "help.gpu": "Näytönohjaimen ajurin ilmoittama kuormitus; — tarkoittaa puuttuvaa tietoa.",
   "help.memory": "Käytetty muisti ei sisällä muistia, jonka ydin katsoo olevan saatavilla.",
   "help.storage": "Tiedostojärjestelmän tilankäyttö ja aseman fyysinen kapasiteetti ovat eri tietoja.",
-  "help.network": "Tavua sekunnissa, ei bittiä sekunnissa."
+  "help.network": "Tavua sekunnissa, ei bittiä sekunnissa.",
+  "thermal.title": "CPU:n lämpötilatavoite",
+  "thermal.saved": "Tallennettu: %1 °C · käytetään käynnistyksessä nykyisten rajojen sisällä",
+  "thermal.saveNotice": "Käytä tallentaa tavoitteen tulevia käynnistyksiä varten. Palauta poistaa tallennetun tavoitteen.",
+  "thermal.updateHelper": "Päivitä lämpötilan ohjausohjelma, jotta tavoitteen voi tallentaa."
 }

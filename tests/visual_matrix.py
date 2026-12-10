@@ -19,7 +19,7 @@ def fixtures():
         'version': 1,
         'platform': {'profile':'performance','driver':'amd-pstate-epp','governor':'performance','epp':'performance',
                      'recent_thermal_events':None,'thermal_installed':True,
-                     'thermal':{'status':'ready','current':80,'ceiling':95,'confirmed_at':0,'backend':'ryzenadj'}},
+                     'thermal':{'status':'ready','current':80,'ceiling':95,'confirmed_at':0,'backend':'ryzenadj','persistence_supported':True,'saved_target':80}},
         'cpu': {'name':'Example 8-core CPU','usage':42,'temp':63,'ghz':3.7,'power':36,'core_power':24,
                 'power_source':'RAPL · Package','physical_cores':8,'threads':16,
                 'frequency_hz':3.7e9,'min_frequency_hz':419421000,'max_frequency_hz':5.2e9,
@@ -57,9 +57,10 @@ def fixtures():
     states['language-menu']=copy.deepcopy(base)
     for name in ['updates-current','updates-error','updates-checking','updates-off']:
         states[name]=copy.deepcopy(base)
-    for name in ['settings-bar','settings-alerts','settings-history','settings-thermal','thermal-missing','thermal-busy','thermal-error']:
+    for name in ['settings-bar','settings-alerts','settings-history','thermal-ready','thermal-missing','thermal-busy','thermal-error','thermal-update']:
         states[name]=copy.deepcopy(base)
     states['thermal-missing']['platform'].update(thermal_installed=False,thermal={'status':'unavailable'})
+    states['thermal-update']['platform']['thermal']['persistence_supported']=False
     return states
 
 
@@ -92,7 +93,7 @@ def main():
                                'updates-current','updates-error','updates-checking','updates-off']]
     cases += [{'language':code,'expected':code,'theme':theme,'scenario':scenario}
               for code in ['en','hu','ar','zh-CN'] for theme in ['system','light','dark']
-              for scenario in ['settings-bar','settings-alerts','settings-history','settings-thermal','thermal-missing','thermal-busy','thermal-error']]
+              for scenario in ['settings-bar','settings-alerts','settings-history','thermal-ready','thermal-missing','thermal-busy','thermal-error','thermal-update']]
     cases += [{'language':'xx-YY','expected':'en','theme':'dark','scenario':'live'}]
     cases += [{'language':'system','system':code,'expected':expected,'theme':'dark','scenario':'live'}
               for code,expected in [('hu','hu'),('de','de'),('xx-YY','en')]]
@@ -186,8 +187,8 @@ ShellRoot {
         details.thermalResult = root.current.scenario === "thermal-error" ? "error" : ""
         var settings = findSettings(details)
         if (!settings) { console.log("MATRIX_ERROR no monitor settings");Qt.quit();return }
-        settings.expanded = /^(settings-|thermal-)/.test(root.current.scenario)
-        settings.section = root.current.scenario.indexOf("settings-") === 0 ? root.current.scenario.replace("settings-","") : "thermal"
+        settings.expanded = /^settings-/.test(root.current.scenario)
+        settings.section = root.current.scenario.indexOf("settings-") === 0 ? root.current.scenario.replace("settings-","") : "bar"
         var updateState = root.current.scenario.replace("updates-", "")
         details.updateStatus = ["current", "error", "checking"].indexOf(updateState) !== -1
           ? {status:updateState,available:false} : updateState === "off" ? {status:"unknown",available:false}

@@ -51,7 +51,7 @@
   "power": "Consum",
   "alerts.delay": "Durată minimă (secunde)",
   "alerts.cooldown": "Repetă după (minute)",
-  "apply": "Aplică",
+  "apply": "Aplică și salvează",
   "restore": "Restabilește ținta firmware-ului",
   "profile": "Profil energetic",
   "profile.performance": "Performanță",
@@ -80,5 +80,9 @@
   "help.gpu": "Utilizarea GPU raportată de driver; — înseamnă indisponibil.",
   "help.memory": "Memoria utilizată exclude memoria pe care nucleul o consideră disponibilă.",
   "help.storage": "Ocuparea sistemului de fișiere și capacitatea fizică a unității sunt date diferite.",
-  "help.network": "Octeți pe secundă, nu biți pe secundă."
+  "help.network": "Octeți pe secundă, nu biți pe secundă.",
+  "thermal.title": "Temperatura țintă a CPU",
+  "thermal.saved": "Salvată: %1 °C · aplicată la pornire în limitele actuale",
+  "thermal.saveNotice": "Aplică salvează ținta pentru pornirile viitoare. Restabilește șterge ținta salvată.",
+  "thermal.updateHelper": "Actualizează asistentul de temperatură pentru a permite salvarea."
 }

@@ -16,6 +16,7 @@ import time
 SYS = Path('/sys')
 PROC = Path('/proc')
 RUN = Path('/run/omarchy-system-monitor')
+CONFIG = Path('/etc/omarchy-system-monitor')
 RYZENADJ = Path('/usr/bin/ryzenadj')
 # Model-specific fallback, independently published by AMD (see docs/THERMAL.md).
 AMD_LIMITS = {'AMD Ryzen 7 7840HS w/ Radeon 780M Graphics': 100}
@@ -148,6 +149,88 @@ def read_state():
     return value
 
 
+def trusted_directory(path, create=False):
+    if create:
+        path.mkdir(mode=0o755, exist_ok=True)
+    info = path.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+        raise ValueError('Untrusted configuration directory')
+
+
+def validate_saved(value, backend):
+    if not isinstance(value, dict) or type(value.get('version')) is not int or value['version'] != 1:
+        raise ValueError('Invalid saved policy version')
+    if value.get('identity') != backend.identity or value.get('backend') != backend.name:
+        raise ValueError('Saved policy belongs to different hardware')
+    ceiling, target = value.get('ceiling'), value.get('target')
+    if not finite(ceiling) or not 50 <= ceiling <= 125 or type(target) is not int:
+        raise ValueError('Invalid saved temperature policy')
+    target_value(str(target), ceiling)
+    return value
+
+
+def read_saved(backend):
+    try:
+        trusted_directory(CONFIG)
+        path = CONFIG / 'thermal.json'
+        trusted_file(path)
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(fd) as stream:
+            value = json.loads(stream.read(8193))
+        return validate_saved(value, backend)
+    except FileNotFoundError:
+        return None
+
+
+def save_target(backend, target, ceiling):
+    trusted_directory(CONFIG, create=True)
+    value = validate_saved({'version': 1, 'identity': backend.identity, 'backend': backend.name,
+                            'target': target, 'ceiling': ceiling}, backend)
+    fd, name = tempfile.mkstemp(prefix='.thermal-', dir=CONFIG)
+    try:
+        with os.fdopen(fd, 'w') as stream:
+            json.dump(value, stream, allow_nan=False)
+            stream.write('\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.chmod(name, 0o600)
+        os.replace(name, CONFIG / 'thermal.json')
+        sync_directory(CONFIG)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+    return value
+
+
+def sync_directory(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def clear_saved():
+    if not CONFIG.exists():
+        return
+    trusted_directory(CONFIG)
+    (CONFIG / 'thermal.json').unlink(missing_ok=True)
+    sync_directory(CONFIG)
+
+
+def probe_backend(action):
+    # PCI/module initialization can finish shortly after early boot services.
+    attempts = 5 if action == 'init' and (CONFIG / 'thermal.json').exists() else 1
+    for attempt in range(attempts):
+        try:
+            backend = Backend()
+            return backend, backend.current()
+        except (OSError, ValueError, subprocess.SubprocessError):
+            if attempt + 1 == attempts:
+                raise
+            time.sleep(2)
+
+
 def publish(value):
     fd, name = tempfile.mkstemp(prefix='.thermal-', dir=RUN)
     try:
@@ -162,11 +245,10 @@ def publish(value):
 
 
 def operate(action, argument=None):
-    backend = Backend()
+    backend, current = probe_backend(action)
     boot = read(PROC / 'sys/kernel/random/boot_id')
     if not boot:
         raise ValueError('Boot identity unavailable')
-    current = backend.current()
     if not finite(current) or current != int(current) or not 50 <= current <= backend.factory:
         raise ValueError('Initial target exceeds the verified factory ceiling')
     try:
@@ -179,11 +261,23 @@ def operate(action, argument=None):
     baseline, ceiling = state.get('baseline'), state.get('ceiling')
     if not all(finite(v) for v in (baseline, ceiling)) or not 50 <= baseline <= ceiling <= backend.factory:
         raise ValueError('Invalid captured thermal ceiling')
+    policy_error = False
+    try:
+        saved = read_saved(backend)
+    except (OSError, ValueError):
+        # A broken or hardware-mismatched policy cannot cause a startup write.
+        saved, policy_error = None, True
+    state.update(persistence_supported=True, saved_target=saved['target'] if saved else None,
+                 persistence_error=policy_error)
     target = None
     if action == 'set':
         target = target_value(argument, ceiling)
     elif action == 'reset':
         target = baseline
+    elif action == 'init' and saved:
+        # Revalidate against fresh boot/factory limits; a lower new ceiling wins.
+        target = 5 * int(min(saved['target'], saved['ceiling'], ceiling, backend.factory) // 5)
+        target_value(str(target), ceiling)
     elif action not in ('init', 'status'):
         raise ValueError('Unknown operation')
     if target is not None:
@@ -194,6 +288,12 @@ def operate(action, argument=None):
         if not finite(current) or abs(current - target) > 0.1:
             publish(dict(state, status='error', confirmed_at=0))
             raise ValueError('Hardware did not confirm the requested target')
+        if action == 'set':
+            saved = save_target(backend, target, ceiling)
+            state.update(saved_target=saved['target'], persistence_error=False)
+        elif action == 'reset':
+            clear_saved()
+            state.update(saved_target=None, persistence_error=False)
     state.update(status='ready', current=current, confirmed_at=time.time())
     publish(state)
     return state
@@ -215,10 +315,11 @@ def main(argv):
             value = operate(argv[0], argv[1] if len(argv) == 2 else None)
         except (OSError, ValueError, subprocess.SubprocessError):
             if argv[0] == 'init':
-                publish({'status': 'unsupported', 'confirmed_at': 0})
+                publish({'status': 'unsupported', 'confirmed_at': 0, 'persistence_supported': True})
                 return 0
             raise
-    print(json.dumps({key: value[key] for key in ('status', 'current', 'ceiling', 'confirmed_at')}))
+    print(json.dumps({key: value[key] for key in ('status', 'current', 'ceiling', 'confirmed_at',
+                                               'saved_target', 'persistence_supported', 'persistence_error')}))
     return 0
 
 

@@ -51,7 +51,7 @@
   "power": "Fogyasztás",
   "alerts.delay": "Ennyi ideig álljon fenn (másodperc)",
   "alerts.cooldown": "Ismétlés ennyi perc után",
-  "apply": "Alkalmaz",
+  "apply": "Mentés és alkalmazás",
   "restore": "Firmware-cél visszaállítása",
   "profile": "Energiaprofil",
   "profile.performance": "Teljesítmény",
@@ -80,5 +80,9 @@
   "help.gpu": "Az illesztőprogram által jelentett GPU-terhelés; a — hiányzó adatot jelöl.",
   "help.memory": "A foglalt memória nem tartalmazza azt, amit a kernel felhasználhatónak tekint.",
   "help.storage": "A fájlrendszer foglaltsága és a fizikai meghajtó kapacitása különböző adat.",
-  "help.network": "Bájt másodpercenként, nem bit másodpercenként."
+  "help.network": "Bájt másodpercenként, nem bit másodpercenként.",
+  "thermal.title": "CPU-hőfokcél",
+  "thermal.saved": "Mentett cél: %1 °C · induláskor, az aktuális határokon belül alkalmazva",
+  "thermal.saveNotice": "Az alkalmazás elmenti a célt a következő indulásokhoz. A visszaállítás törli a mentett célt.",
+  "thermal.updateHelper": "A mentéshez frissítsd a választható hőfokvezérlő segédprogramot."
 }

@@ -2,7 +2,7 @@
 
 [English](FEATURES.md)
 
-Az **1.3.0** verziótól érhetők el. Nyisd meg a rendszerfigyelőt, majd a panel alsó részén nyisd le a **Beállítások** részt. A választásokat az alkalmazás a saját bejegyzésében menti az Omarchy `shell.json` fájljába; a közös adatgyűjtő élőben követi őket. A nyelv és a téma továbbra is külön választható.
+Az **1.4.0** aktuális beállításai. Nyisd meg a rendszerfigyelőt, majd a panel alsó részén nyisd le a **Beállítások** részt. A választásokat az alkalmazás a saját bejegyzésében menti az Omarchy `shell.json` fájljába; a közös adatgyűjtő élőben követi őket. A nyelv és a téma továbbra is külön választható.
 
 ## Az értékek értelmezése
 
@@ -24,7 +24,7 @@ A tárhelyszázalék a felcsatolt fájlrendszerek foglaltsága, nem a nyers leme
 
 **2, 15, 30 vagy 60 perces** időablak választható. A CPU, a GPU-k és a hálózat grafikonjai ugyanazt az időablakot használják. A mérés továbbra is körülbelül kétmásodpercenként történik; a kijelzés 60 időszakaszra átlagolja az elérhető adatokat, szakaszonként 2, 15, 30 vagy 60 másodperccel. Hosszabb ablakban a rövid csúcsok elsimulhatnak.
 
-Legfeljebb egy óra korlátozott méretű mérési adata marad memóriában akkor is, ha rövidebb időablakot nézel. A hosszabb nézetben kezdetben csak az addig összegyűlt adatok látszanak. Az üres időszakaszok megszakítják a görbét. Zároláskor, a shell/bővítmény újraindításakor vagy az óra visszaállításakor a puffer törlődik. A grafikonelőzmények nem kerülnek lemezre vagy hálózatra. Több monitor esetén is egy közös szolgáltatás és puffer működik.
+Legfeljebb egy óra korlátozott méretű mérési adata marad memóriában akkor is, ha rövidebb időablakot nézel. A hosszabb nézetben kezdetben csak az addig összegyűlt adatok látszanak. A rövid üres időszakaszokat a rajzolás áthidalja, ha a tényleges mérések között legfeljebb nyolc másodperc telt el. A hosszabb szünetek és a kifejezetten hiányzó mérések megszakítják a görbét. Zároláskor, a shell/bővítmény újraindításakor vagy az óra visszaállításakor a puffer törlődik. A grafikonelőzmények nem kerülnek lemezre vagy hálózatra. Több monitor esetén is egy közös szolgáltatás és puffer működik.
 
 ## Értesítések
 
@@ -41,3 +41,5 @@ A feltételnek a választott ideig friss mérésekben folyamatosan fenn kell ál
 A SMART-állapothoz a frissített választható olvasó kell: a projektből futtasd a `sudo ./install-smart.sh` parancsot. SATA/USB és NVMe állapotot olvas, önellenőrző teszt indítása és a meghajtók módosítása nélkül. A nem támogatott, alvó vagy elavult mérés ismeretlen marad; a figyelmeztetés hiánya nem igazolja a lemez hibátlanságát. A rendszeres biztonsági mentés továbbra is szükséges.
 
 A CPU-hőfokcél külön, a [hőfokszabályzás leírásában](THERMAL.hu.md) szerepel.
+
+A hőfokcél közvetlenül a CPU-részben látható; nem kell a Beállítások között keresni. A Beállítások gomb most teljes szélességű, keretes és kiemelt hátterű.

@@ -51,7 +51,7 @@
   "power": "Příkon",
   "alerts.delay": "Minimální doba (sekundy)",
   "alerts.cooldown": "Opakovat po (minuty)",
-  "apply": "Použít",
+  "apply": "Použít a uložit",
   "restore": "Obnovit cíl firmwaru",
   "profile": "Profil napájení",
   "profile.performance": "Výkon",
@@ -80,5 +80,9 @@
   "help.gpu": "Vytížení GPU hlášené ovladačem; — znamená nedostupný údaj.",
   "help.memory": "Využitá paměť nezahrnuje paměť, kterou jádro považuje za dostupnou.",
   "help.storage": "Využití souborového systému a fyzická kapacita jednotky jsou různé údaje.",
-  "help.network": "Bajty za sekundu, nikoli bity za sekundu."
+  "help.network": "Bajty za sekundu, nikoli bity za sekundu.",
+  "thermal.title": "Cílová teplota CPU",
+  "thermal.saved": "Uloženo: %1 °C · při spuštění v rámci aktuálních mezí",
+  "thermal.saveNotice": "Použít uloží cíl pro další spuštění. Obnovit uložený cíl odstraní.",
+  "thermal.updateHelper": "Pro ukládání aktualizujte pomocníka pro řízení teploty."
 }

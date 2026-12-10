@@ -51,7 +51,7 @@
   "power": "Güç tüketimi",
   "alerts.delay": "En az süre (saniye)",
   "alerts.cooldown": "Tekrar aralığı (dakika)",
-  "apply": "Uygula",
+  "apply": "Uygula ve kaydet",
   "restore": "Ürün yazılımı hedefini geri yükle",
   "profile": "Güç profili",
   "profile.performance": "Performans",
@@ -80,5 +80,9 @@
   "help.gpu": "Sürücünün bildirdiği GPU kullanımı; — verinin alınamadığını gösterir.",
   "help.memory": "Kullanılan bellek, çekirdeğin kullanılabilir saydığı belleği içermez.",
   "help.storage": "Dosya sistemi kullanımı ve sürücünün fiziksel kapasitesi farklı verilerdir.",
-  "help.network": "Saniyede bayt; saniyede bit değil."
+  "help.network": "Saniyede bayt; saniyede bit değil.",
+  "thermal.title": "CPU sıcaklık hedefi",
+  "thermal.saved": "Kaydedildi: %1 °C · başlangıçta güncel sınırlar içinde otomatik uygulanır",
+  "thermal.saveNotice": "Uygula hedefi sonraki açılışlar için kaydeder. Geri yükle kayıtlı hedefi siler.",
+  "thermal.updateHelper": "Kaydetmeyi etkinleştirmek için sıcaklık denetimi yardımcısını güncelleyin."
 }

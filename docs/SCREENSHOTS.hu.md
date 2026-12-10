@@ -2,7 +2,7 @@
 
 [English](SCREENSHOTS.md)
 
-**1.3.0** verzió, **2026. december 10-i** felvételek a [tesztgép](COMPATIBILITY.hu.md) valós méréseivel. A valódi adatgyűjtő 60 mintát, körülbelül két percet gyűjtött. A nyelvi és témaváltozatok ugyanazt a tényleges pillanatképet és előzményt használják az összehasonlíthatóságért; nem generált illusztrációk vagy mesterséges mérési adatok.
+**1.4.0** verzió, **2026. december 10-i** felvételek a [tesztgép](COMPATIBILITY.hu.md) valós méréseivel. A valódi adatgyűjtő 60 mintát, körülbelül két percet gyűjtött. A nyelvi és témaváltozatok ugyanazt a tényleges pillanatképet és előzményt használják az összehasonlíthatóságért; nem generált illusztrációk vagy mesterséges mérési adatok.
 
 A teljes QML-panel a szokásos, 510 képpontos tartalmi szélességével, képernyőn kívül lett kirajzolva; a görgethető tartalom egyetlen képen szerepel. A tömör sávkép az Omarchy widgetelőnézete kétszeres nagyításban, ugyanazzal a valódi pillanatképpel; nem más asztali ablakok kivágása. A szokásos felugró panel magassága korlátozott, ezért görgethető. A felvételek készítése nem módosította a mentett asztali nyelvet és témát.
 
@@ -27,6 +27,8 @@ A kilenc PNG nem tartalmaz szöveges vagy EXIF-metaadatot. A hardvertípus, mér
 ## Angol · Világos
 
 ![Angol · Világos panel](screenshots/en-light.png)
+
+A négy hőfokbeállítási részletkép ugyanennek a panelnek a felső része: a vezérlő már közvetlenül a CPU-adatok alatt, a grafikon fölött látható.
 
 ## Hőfokbeállítások
 

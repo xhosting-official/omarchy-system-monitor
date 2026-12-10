@@ -32,7 +32,7 @@ A widget előnézete valós mérésekkel, kétszeres nagyításban:
 | Rendszerérzékelők | A kernel által szolgáltatott további hőmérsékletek, a chip és az érzékelő saját nevével |
 | Hálózat | Aktív interfészek, aktuális le- és feltöltési sebesség, forgalmi grafikon |
 
-Az **1.3.0** magyarázó súgókat, energiaprofil- és hőkorlátozási jelzést, testreszabható sávot, tartós feltételekre kapcsolható értesítéseket, választható 2/15/30/60 perces előzményt és külön rendszergazdai jóváhagyáshoz kötött CPU-hőfokcélt ad. Részletek a [beállítások és értesítések](docs/FEATURES.hu.md), illetve a [hőfokszabályzás telepítése és korlátai](docs/THERMAL.hu.md) leírásban.
+Az **1.4.0** magyarázó súgókat, energiaprofil- és hőkorlátozási jelzést, testreszabható sávot, tartós feltételekre kapcsolható értesítéseket, választható 2/15/30/60 perces előzményt és külön rendszergazdai jóváhagyáshoz kötött CPU-hőfokcélt ad. Részletek a [beállítások és értesítések](docs/FEATURES.hu.md), illetve a [hőfokszabályzás telepítése és korlátai](docs/THERMAL.hu.md) leírásban.
 
 A bal kattintás a részletes panelt, a jobb kattintás a **btop** rendszerfigyelőt nyitja meg. A panelen külön btop-gomb is található. Kisebb képernyőn a részletek görgethetők.
 
@@ -106,6 +106,8 @@ sudo ./install-power.sh
 Ez egy root tulajdonú, csak olvasó szolgáltatást telepít. Az energiaszámlálók két másodpercenkénti különbségéből számít wattban kifejezett fogyasztást, és a `/run/omarchy-system-monitor/power.json` fájlban teszi közzé. Nincs eszközhozzáférése vagy további Linux-jogosultsága. A CPU-sor a mért csomagfogyasztást mutatja; ha a hardver külön méri, a CPU-magok fogyasztása is megjelenik. A teljes csomagfogyasztás az integrált GPU-t és más lapkán belüli részeket is tartalmazhatja.
 
 Olvasható RAPL-adat hiányában támogatott Ryzen APU-nál az AMD driver közös `PPT · APU` értéke jelenhet meg. A nem támogatott érték hiányzó marad. A mérés forrását a panel jelzi; a terhelésből nem becsül fogyasztást.
+
+A hőfokcél közvetlenül a CPU-részben, a grafikon fölött állítható. A **Mentés és alkalmazás** gomb a következő rendszerindításokra is menti a jóváhagyott értéket; az aktuális gyári/firmware-határok minden induláskor újra érvényesülnek. A régi védett vezérlőt külön frissítsd: `sudo ./install-thermal.sh`.
 
 ## Frissítés és eltávolítás
 

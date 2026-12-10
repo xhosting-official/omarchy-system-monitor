@@ -51,7 +51,7 @@
   "power": "Consumo",
   "alerts.delay": "Duração mínima (segundos)",
   "alerts.cooldown": "Repetir após (minutos)",
-  "apply": "Aplicar",
+  "apply": "Aplicar e salvar",
   "restore": "Restaurar o alvo do firmware",
   "profile": "Perfil energético",
   "profile.performance": "Desempenho",
@@ -80,5 +80,9 @@
   "help.gpu": "Uso da GPU informado pelo driver; — significa indisponível.",
   "help.memory": "A memória usada exclui a que o kernel considera disponível.",
   "help.storage": "O uso do sistema de arquivos e a capacidade física da unidade são dados diferentes.",
-  "help.network": "Bytes por segundo, não bits por segundo."
+  "help.network": "Bytes por segundo, não bits por segundo.",
+  "thermal.title": "Temperatura alvo da CPU",
+  "thermal.saved": "Salvo: %1 °C · aplicado ao iniciar dentro dos limites atuais",
+  "thermal.saveNotice": "Aplicar salva o alvo para as próximas inicializações. Restaurar remove o alvo salvo.",
+  "thermal.updateHelper": "Atualize o assistente de temperatura para permitir salvar o alvo."
 }

@@ -154,6 +154,7 @@ Item {
         var thermal = root.snapshot.platform ? root.snapshot.platform.thermal || {} : {}
         if (!root.snapshot.platform || !root.snapshot.platform.thermal_installed) return
         if (action !== "status" && thermal.status !== "ready") return
+        if (action !== "status" && thermal.persistence_supported !== true) return
         if (action === "set" && (!F.finite(thermal.ceiling) || !F.finite(target) || target % 5 || target < 50 || target > thermal.ceiling)) return
         thermalCommand.command = ["/usr/bin/pkexec", "/usr/local/bin/omarchy-system-monitor-thermal", action]
             .concat(action === "set" ? [String(target)] : [])

@@ -28,3 +28,5 @@ The boot-time capture unit has restricted networking, filesystem access, namespa
 Notifications are opt-in and use bounded plain-text arguments to local `notify-send`; thresholds, sustained duration, hysteresis and per-condition/device cooldowns limit noise. They do not execute device-provided text as code. The history buffer is bounded to one hour in memory and cleared on lock, including late collector output. Neither feature uploads readings.
 
 Do not post credentials or private diagnostics in public issues. Report a suspected vulnerability through the repository's private **Security → Report a vulnerability** channel.
+
+Version 1.4.0 stores an approved target in root-owned `/etc/omarchy-system-monitor/thermal.json` with mode `0600`. The startup unit only reads that policy; an authorized interactive operation writes it after successful hardware readback, using atomic replacement and disk synchronization. Each boot revalidates hardware identity and factory/current firmware ceilings. A lower new limit wins; invalid or mismatched policies cannot trigger automatic writes. Restore also deletes the saved request.

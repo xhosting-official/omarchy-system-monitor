@@ -240,6 +240,13 @@ Column {
             text: root.powerSource() + (F.finite(root.cpu.core_power) ? "  ·  CPU " + root.power(root.cpu.core_power) : "")
             font.pixelSize: Style.font.caption; opacity: 0.65
         }
+        ThermalControls {
+            width: parent.width
+            snapshot: root.snapshot; languageMode: root.languageMode
+            foreground: root.foreground; backgroundColor: root.backgroundColor; accent: root.accent
+            thermalBusy: root.thermalBusy; thermalResult: root.thermalResult
+            onThermalRequested: function(action, target) { root.thermalRequested(action, target) }
+        }
         HistoryGraph { width: parent.width; samples: root.history; metric: "cpu"; lineColor: root.accent; secondColor: root.foreground }
         Grid {
             width: parent.width
@@ -418,9 +425,7 @@ Column {
         width: parent.width
         preferences: root.preferences; snapshot: root.snapshot; languageMode: root.languageMode
         foreground: root.foreground; backgroundColor: root.backgroundColor; accent: root.accent
-        thermalBusy: root.thermalBusy; thermalResult: root.thermalResult
         onPreferenceRequested: function(key, value) { root.preferenceRequested(key, value) }
-        onThermalRequested: function(action, target) { root.thermalRequested(action, target) }
     }
     Row {
         width: parent.width

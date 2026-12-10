@@ -17,3 +17,5 @@ Installation and updates use the public `xhosting-official/omarchy-system-monito
 The graph buffer contains up to one hour of bounded readings in memory; locking or restarting clears it. Notification decisions also stay in memory. Desktop notifications can reveal temperatures, block-device names or free-space conditions on screen and are opt-in. The notification daemon controls their own display/retention.
 
 The updated SMART cache contains only timestamps, block-device temperatures and boolean health-warning flags. The optional temperature cache additionally holds a boot identity, CPU model identity, captured ceiling, last confirmed target and confirmation time in a root-owned runtime file. None is added to Git, sent to GitHub or embedded as screenshot metadata. Device selections and thresholds are stored with other local widget preferences.
+
+The 1.4.0 persistent target file, `/etc/omarchy-system-monitor/thermal.json`, is readable/writable by root only. It retains the target, CPU model identity, backend and captured ceiling across boots. It is not committed or uploaded. The GUI reads only the target and persistence state from the protected runtime cache.

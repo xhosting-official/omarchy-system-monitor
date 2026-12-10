@@ -33,7 +33,7 @@ The compact widget preview, rendered with real measurements at 2× scale:
 | System sensors | Additional kernel temperature sensors, identified by their chip and sensor labels |
 | Network | Active interface names, current download/upload rates and history |
 
-Version **1.3.0** adds explanatory tooltips, power-profile and reported thermal-limit indicators, a configurable bar, optional sustained-condition notifications, selectable 2/15/30/60-minute history, and an optional administrator-authorized CPU temperature target. See [controls and notifications](docs/FEATURES.md) and [temperature-control setup and limits](docs/THERMAL.md).
+Version **1.4.0** includes explanatory tooltips, power-profile and reported thermal-limit indicators, a configurable bar, optional sustained-condition notifications, selectable 2/15/30/60-minute history, and an optional administrator-authorized CPU temperature target. See [controls and notifications](docs/FEATURES.md) and [temperature-control setup and limits](docs/THERMAL.md).
 
 Left-click opens the panel. Right-click opens **btop**. The panel also includes a btop button. Smaller screens can scroll through the details.
 
@@ -108,6 +108,8 @@ sudo ./install-power.sh
 This installs a root-owned, read-only service that publishes energy-counter differences as watts every two seconds in `/run/omarchy-system-monitor/power.json`. It has no device access or additional Linux capabilities. The CPU row shows measured package watts and, where provided by the hardware, a separate CPU-core domain reading. Package power can include the integrated GPU and other on-package components.
 
 Without a readable RAPL source, a compatible Ryzen APU can show the combined `PPT · APU` reading from the AMD driver. Unsupported readings remain unavailable. Measurement sources are identified in the panel; values are not estimated from utilization.
+
+The temperature target is directly in the CPU section, above its graph. **Apply and save** also stores the approved value for future startups; current factory/firmware limits are revalidated on each boot. Explicitly update the old privileged controller with `sudo ./install-thermal.sh`.
 
 ## Update and remove
 

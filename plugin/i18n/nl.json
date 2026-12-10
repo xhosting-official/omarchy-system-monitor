@@ -51,7 +51,7 @@
   "power": "Vermogen",
   "alerts.delay": "Minimale duur (seconden)",
   "alerts.cooldown": "Herhalen na (minuten)",
-  "apply": "Toepassen",
+  "apply": "Toepassen en opslaan",
   "restore": "Firmwaredoel herstellen",
   "profile": "Energieprofiel",
   "profile.performance": "Prestaties",
@@ -80,5 +80,9 @@
   "help.gpu": "GPU-belasting volgens het stuurprogramma; — betekent niet beschikbaar.",
   "help.memory": "Gebruikt geheugen omvat niet het geheugen dat de kernel als beschikbaar beschouwt.",
   "help.storage": "Bestandssysteemgebruik en fysieke schijfcapaciteit zijn verschillende gegevens.",
-  "help.network": "Bytes per seconde, niet bits per seconde."
+  "help.network": "Bytes per seconde, niet bits per seconde.",
+  "thermal.title": "CPU-temperatuurdoel",
+  "thermal.saved": "Opgeslagen: %1 °C · bij opstarten binnen de huidige grenzen",
+  "thermal.saveNotice": "Toepassen slaat het doel op voor volgende starts. Herstellen wist het opgeslagen doel.",
+  "thermal.updateHelper": "Werk de temperatuurhulp bij om doelen te kunnen opslaan."
 }
