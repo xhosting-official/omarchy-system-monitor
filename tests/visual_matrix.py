@@ -57,7 +57,7 @@ def fixtures():
     states['language-menu']=copy.deepcopy(base)
     for name in ['updates-current','updates-error','updates-checking','updates-off']:
         states[name]=copy.deepcopy(base)
-    for name in ['settings-bar','settings-alerts','settings-history','thermal-ready','thermal-missing','thermal-busy','thermal-error','thermal-update']:
+    for name in ['settings-general','settings-updates','settings-bar','settings-alerts','settings-history','thermal-ready','thermal-missing','thermal-busy','thermal-error','thermal-update']:
         states[name]=copy.deepcopy(base)
     states['thermal-missing']['platform'].update(thermal_installed=False,thermal={'status':'unavailable'})
     states['thermal-update']['platform']['thermal']['persistence_supported']=False
@@ -85,15 +85,15 @@ def main():
     if not link.exists(): link.symlink_to(ROOT/'plugin',target_is_directory=True)
     registry=json.loads((ROOT/'plugin/locales.json').read_text())
     languages=['en','hu','ar','zh-CN'] if args.quick else list(registry)
-    cases=[{'language':code,'expected':code,'theme':theme,'scenario':'live'}
-           for code in languages for theme in ['system','light','dark']]
+    cases=[{'language':code,'expected':code,'theme':theme,'scenario':scenario}
+           for code in languages for theme in ['system','light','dark'] for scenario in ['live','settings-general']]
     cases += [{'language':code,'expected':code,'theme':theme,'scenario':scenario}
               for code in ['en','hu','ar','zh-CN'] for theme in ['system','light','dark']
               for scenario in ['loading','missing','sleeping','offline','stale','many-gpus','language-menu',
                                'updates-current','updates-error','updates-checking','updates-off']]
     cases += [{'language':code,'expected':code,'theme':theme,'scenario':scenario}
               for code in ['en','hu','ar','zh-CN'] for theme in ['system','light','dark']
-              for scenario in ['settings-bar','settings-alerts','settings-history','thermal-ready','thermal-missing','thermal-busy','thermal-error','thermal-update']]
+              for scenario in ['settings-updates','settings-bar','settings-alerts','settings-history','thermal-ready','thermal-missing','thermal-busy','thermal-error','thermal-update']]
     cases += [{'language':'xx-YY','expected':'en','theme':'dark','scenario':'live'}]
     cases += [{'language':'system','system':code,'expected':expected,'theme':'dark','scenario':'live'}
               for code,expected in [('hu','hu'),('de','de'),('xx-YY','en')]]
@@ -187,8 +187,10 @@ ShellRoot {
         details.thermalResult = root.current.scenario === "thermal-error" ? "error" : ""
         var settings = findSettings(details)
         if (!settings) { console.log("MATRIX_ERROR no monitor settings");Qt.quit();return }
-        settings.expanded = /^settings-/.test(root.current.scenario)
-        settings.section = root.current.scenario.indexOf("settings-") === 0 ? root.current.scenario.replace("settings-","") : "bar"
+        details.settingsOpen = /^(settings-|thermal-|updates-)/.test(root.current.scenario) || root.current.scenario === "language-menu"
+        settings.section = root.current.scenario.indexOf("thermal-") === 0 ? "thermal"
+            : root.current.scenario.indexOf("updates-") === 0 ? "updates"
+            : root.current.scenario.indexOf("settings-") === 0 ? root.current.scenario.replace("settings-","") : "general"
         var updateState = root.current.scenario.replace("updates-", "")
         details.updateStatus = ["current", "error", "checking"].indexOf(updateState) !== -1
           ? {status:updateState,available:false} : updateState === "off" ? {status:"unknown",available:false}

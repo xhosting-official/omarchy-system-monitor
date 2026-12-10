@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "xhosting.system-monitor",
   "name": "System Monitor",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "author": "xhosting-official",
   "license": "MIT",
   "description": "CPU, GPU, memory, storage and network metrics with an on-demand details panel.",

@@ -84,5 +84,8 @@
   "thermal.title": "Cieľová teplota CPU",
   "thermal.saved": "Uložené: %1 °C · pri spustení v rámci aktuálnych hraníc",
   "thermal.saveNotice": "Použiť uloží cieľ pre ďalšie spustenia. Obnoviť uložený cieľ odstráni.",
-  "thermal.updateHelper": "Pre ukladanie aktualizujte pomocníka na riadenie teploty."
+  "thermal.updateHelper": "Pre ukladanie aktualizujte pomocníka na riadenie teploty.",
+  "settings.general": "Všeobecné",
+  "theme.label": "Motív",
+  "back": "Späť"
 }

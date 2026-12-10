@@ -84,5 +84,8 @@
   "thermal.title": "Target suhu CPU",
   "thermal.saved": "Tersimpan: %1 °C · otomatis saat mulai sesuai batas saat ini",
   "thermal.saveNotice": "Terapkan menyimpan target untuk pengaktifan berikutnya. Pulihkan menghapus target tersimpan.",
-  "thermal.updateHelper": "Perbarui pembantu kontrol suhu agar target dapat disimpan."
+  "thermal.updateHelper": "Perbarui pembantu kontrol suhu agar target dapat disimpan.",
+  "settings.general": "Umum",
+  "theme.label": "Tema",
+  "back": "Kembali"
 }

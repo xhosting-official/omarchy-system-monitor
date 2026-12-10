@@ -2,7 +2,18 @@
 
 [Magyar](FEATURES.hu.md)
 
-Current controls in version **1.4.0**. Open the monitor and expand **Preferences** near the bottom of the panel. Settings are saved in the monitor's own entry in Omarchy's `shell.json`; the shared collector reads them live. The normal language and theme choices continue to work independently.
+Current controls in version **1.4.1**. Open **Preferences** at the top of the monitor. This separate view displays one settings group at a time; **Back** returns to measurements. Only the version number remains at the bottom of the main view. Settings are saved in the monitor's own entry in Omarchy's `shell.json`; the shared collector reads them live. The normal language and theme choices continue to work independently.
+
+## Settings groups
+
+| Group | Contents |
+| --- | --- |
+| General | Language, system following, light and dark themes |
+| Bar | Visible fields, GPU, drive and network interface |
+| History | Graph window, storage explanation and btop launcher |
+| Notifications | Enablement, thresholds, delay, repeats and SMART |
+| CPU °C | Save, apply, check and restore the temperature target |
+| Update | Status, manual checking, updating and daily checks |
 
 ## Reading the values
 
@@ -42,4 +53,4 @@ SMART health needs the updated optional reader: run `sudo ./install-smart.sh` fr
 
 CPU temperature targets are described separately in [temperature control](THERMAL.md).
 
-The temperature target is directly visible in the CPU section instead of inside Preferences. The Preferences button is now full-width, bordered and highlighted.
+All temperature-target controls are under **Preferences → CPU °C**. Update status, manual checking, updating and the daily-check toggle are under **Update**. The compact bar still indicates a new release. Escape returns from preferences to measurements; from the main view it closes the panel.

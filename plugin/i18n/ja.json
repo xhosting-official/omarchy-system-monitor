@@ -84,5 +84,8 @@
   "thermal.title": "CPU 温度の目標値",
   "thermal.saved": "保存済み：%1 °C · 起動時に現在の上限内で自動適用",
   "thermal.saveNotice": "適用すると次回以降の起動用に保存します。元に戻すと保存した目標値を削除します。",
-  "thermal.updateHelper": "保存機能を使うには温度制御ヘルパーを更新してください。"
+  "thermal.updateHelper": "保存機能を使うには温度制御ヘルパーを更新してください。",
+  "settings.general": "一般",
+  "theme.label": "テーマ",
+  "back": "戻る"
 }

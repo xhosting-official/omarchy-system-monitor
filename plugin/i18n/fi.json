@@ -84,5 +84,8 @@
   "thermal.title": "CPU:n lämpötilatavoite",
   "thermal.saved": "Tallennettu: %1 °C · käytetään käynnistyksessä nykyisten rajojen sisällä",
   "thermal.saveNotice": "Käytä tallentaa tavoitteen tulevia käynnistyksiä varten. Palauta poistaa tallennetun tavoitteen.",
-  "thermal.updateHelper": "Päivitä lämpötilan ohjausohjelma, jotta tavoitteen voi tallentaa."
+  "thermal.updateHelper": "Päivitä lämpötilan ohjausohjelma, jotta tavoitteen voi tallentaa.",
+  "settings.general": "Yleiset",
+  "theme.label": "Teema",
+  "back": "Takaisin"
 }

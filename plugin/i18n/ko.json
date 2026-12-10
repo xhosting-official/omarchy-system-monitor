@@ -84,5 +84,8 @@
   "thermal.title": "CPU 온도 목표값",
   "thermal.saved": "저장됨: %1 °C · 시작 시 현재 제한 내에서 자동 적용",
   "thermal.saveNotice": "적용하면 다음 시작을 위해 목표값을 저장합니다. 복원하면 저장된 목표값을 삭제합니다.",
-  "thermal.updateHelper": "저장 기능을 사용하려면 온도 제어 도우미를 업데이트하세요."
+  "thermal.updateHelper": "저장 기능을 사용하려면 온도 제어 도우미를 업데이트하세요.",
+  "settings.general": "일반",
+  "theme.label": "테마",
+  "back": "뒤로"
 }

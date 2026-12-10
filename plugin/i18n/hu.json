@@ -84,5 +84,8 @@
   "thermal.title": "CPU-hőfokcél",
   "thermal.saved": "Mentett cél: %1 °C · induláskor, az aktuális határokon belül alkalmazva",
   "thermal.saveNotice": "Az alkalmazás elmenti a célt a következő indulásokhoz. A visszaállítás törli a mentett célt.",
-  "thermal.updateHelper": "A mentéshez frissítsd a választható hőfokvezérlő segédprogramot."
+  "thermal.updateHelper": "A mentéshez frissítsd a választható hőfokvezérlő segédprogramot.",
+  "settings.general": "Általános",
+  "theme.label": "Téma",
+  "back": "Vissza"
 }

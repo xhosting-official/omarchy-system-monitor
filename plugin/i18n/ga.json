@@ -84,5 +84,8 @@
   "thermal.title": "Sprioc teochta an CPU",
   "thermal.saved": "Sábháilte: %1 °C · curtha i bhfeidhm ag am tosaithe laistigh de na teorainneacha reatha",
   "thermal.saveNotice": "Sábhálann Cuir i bhfeidhm an sprioc do thosaithe amach anseo. Scriosann Athchóirigh an sprioc shábháilte.",
-  "thermal.updateHelper": "Nuashonraigh an cúntóir teochta chun an sprioc a shábháil."
+  "thermal.updateHelper": "Nuashonraigh an cúntóir teochta chun an sprioc a shábháil.",
+  "settings.general": "Ginearálta",
+  "theme.label": "Téama",
+  "back": "Ar ais"
 }

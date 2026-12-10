@@ -84,5 +84,8 @@
   "thermal.title": "CPU temperature target",
   "thermal.saved": "Saved: %1 °C · automatic at startup within current limits",
   "thermal.saveNotice": "Apply saves the target for future startups. Restore removes the saved target.",
-  "thermal.updateHelper": "Update the optional temperature-control helper to enable saving."
+  "thermal.updateHelper": "Update the optional temperature-control helper to enable saving.",
+  "settings.general": "General",
+  "theme.label": "Theme",
+  "back": "Back"
 }

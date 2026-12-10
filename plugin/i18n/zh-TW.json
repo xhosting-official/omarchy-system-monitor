@@ -84,5 +84,8 @@
   "thermal.title": "CPU 溫度目標值",
   "thermal.saved": "已儲存：%1 °C · 啟動時在目前限制內自動套用",
   "thermal.saveNotice": "套用後會儲存目標值，供之後啟動時使用。還原會刪除已儲存的目標值。",
-  "thermal.updateHelper": "請更新溫度控制輔助程式，以啟用儲存功能。"
+  "thermal.updateHelper": "請更新溫度控制輔助程式，以啟用儲存功能。",
+  "settings.general": "一般",
+  "theme.label": "主題",
+  "back": "返回"
 }

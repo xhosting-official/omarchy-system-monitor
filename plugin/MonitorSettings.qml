@@ -12,10 +12,21 @@ Column {
     property color foreground
     property color backgroundColor
     property color accent
-    property bool expanded: false
-    property string section: "bar"
+    property string section: "general"
+    property string themeMode: "system"
+    property var updateStatus: ({status: "unknown"})
+    property bool automaticUpdates: true
+    property bool thermalBusy: false
+    property string thermalResult: ""
+    signal themeRequested(string mode)
+    signal languageRequested(string code)
+    signal thermalRequested(string action, int target)
+    signal updateRequested()
+    signal checkUpdatesRequested()
+    signal automaticUpdatesRequested(bool enabled)
+    signal activityRequested()
     signal preferenceRequested(string key, var value)
-    spacing: Style.space(8)
+    spacing: Style.space(16)
     Labels { id: strings; preference: root.languageMode }
 
     component Label: PlainText {
@@ -23,7 +34,7 @@ Column {
         color: root.foreground
         wrapMode: Text.Wrap
     }
-    component Action: Button {
+    component Action: PanelButton {
         foreground: root.foreground
         accent: root.accent
     }
@@ -33,6 +44,7 @@ Column {
         property var selected: "auto"
         signal chosen(var value)
         width: parent.width
+        implicitHeight: Style.space(32)
         model: options
         textRole: "label"
         valueRole: "value"
@@ -105,32 +117,58 @@ Column {
         return choices
     }
 
-    Action {
-        objectName: "settingsToggle"
+    Grid {
         width: parent.width
-        bordered: true
-        background: Qt.rgba(root.accent.r,root.accent.g,root.accent.b,0.12)
-        text: (root.expanded ? "▾ " : "▸ ") + F.safeTooltip(strings.t("settings"))
-        onClicked: root.expanded = !root.expanded
+        columns: 2
+        spacing: Style.space(6)
+        Repeater {
+            model: ["general", "bar", "history", "alerts", "thermal", "updates"]
+            Action {
+                required property string modelData
+                objectName: "settingsTab_" + modelData
+                width: (parent.width - parent.spacing) / 2
+                text: (root.section === modelData ? "✓ " : "") + F.safeTooltip(strings.t(modelData === "updates" ? "update" : "settings." + modelData))
+                background: root.section === modelData ? Qt.rgba(root.accent.r,root.accent.g,root.accent.b,0.16) : "transparent"
+                onClicked: root.section = modelData
+            }
+        }
     }
+    PanelSeparator { foreground: root.foreground }
     Column {
-        visible: root.expanded
         width: parent.width
-        spacing: Style.space(9)
-        Grid {
-            width: parent.width; columns: 2; spacing: Style.space(5)
-            Repeater {
-                model: ["bar", "alerts", "history"]
-                Action {
-                    required property string modelData
-                    width: (parent.width - parent.spacing) / 2
-                    text: (root.section === modelData ? "✓ " : "") + F.safeTooltip(strings.t("settings." + modelData))
-                    onClicked: root.section = modelData
+        spacing: Style.space(14)
+        Column {
+            objectName: "appearanceSettings"
+            visible: root.section === "general"
+            width: parent.width; spacing: Style.space(10)
+            Label { text: strings.t("language.label"); font.bold: true }
+            Choice {
+                objectName: "languagePicker"
+                options: strings.choices.map(function(row) { return {value:row.code,label:row.name} })
+                selected: root.languageMode
+                onChosen: function(value) { root.languageRequested(value) }
+            }
+            Item { width: 1; height: Style.space(4) }
+            Label { text: strings.t("theme.label"); font.bold: true }
+            Row {
+                width: parent.width; spacing: Style.space(5)
+                Repeater {
+                    model: ["system", "light", "dark"]
+                    Action {
+                        required property string modelData
+                        objectName: "themeChoice_" + modelData
+                        width: (parent.width - parent.spacing * 2) / 3
+                        text: (root.themeMode === modelData ? "✓ " : "") + F.safeTooltip(strings.t("theme." + modelData))
+                        background: root.themeMode === modelData ? Qt.rgba(root.accent.r,root.accent.g,root.accent.b,0.16) : "transparent"
+                        onClicked: root.themeRequested(modelData)
+                    }
                 }
             }
         }
         Column {
+            objectName: "barSettings"
             visible: root.section === "bar"; width: parent.width; spacing: Style.space(7)
+            Label { text: strings.t("settings.bar"); font.bold: true }
             Flow {
                 width: parent.width; spacing: Style.space(4)
                 Repeater {
@@ -153,17 +191,23 @@ Column {
             Choice { options: root.devices(root.snapshot.network ? root.snapshot.network.all_interfaces || root.snapshot.network.interfaces || [] : [], "name", root.preferences.interface); selected: root.preferences.interface; onChosen: function(value) { root.preferenceRequested("interface", value) } }
         }
         Column {
+            objectName: "historySettings"
             visible: root.section === "history"; width: parent.width; spacing: Style.space(7)
+            Label { text: strings.t("settings.history"); font.bold: true }
             Choice {
                 objectName: "historyPicker"
                 options: [2, 15, 30, 60].map(function(v) { return {value:v,label:strings.formatNumber(v,0) + " min"} })
                 selected: root.preferences.historyMinutes
                 onChosen: function(value) { root.preferenceRequested("historyMinutes", value) }
             }
-            Label { text: strings.t("history.memory"); opacity: 0.7 }
+            Label { text: strings.t("history.window").arg(strings.formatNumber(root.preferences.historyMinutes,0)).arg(strings.formatNumber(root.preferences.historyMinutes,0)); opacity: 0.7; font.pixelSize: Style.font.caption }
+            Label { text: strings.t("history.memory"); opacity: 0.7; font.pixelSize: Style.font.caption }
+            Action { text: "btop ↗"; onClicked: root.activityRequested() }
         }
         Column {
+            objectName: "alertsSettings"
             visible: root.section === "alerts"; width: parent.width; spacing: Style.space(7)
+            Label { text: strings.t("settings.alerts"); font.bold: true }
             Action {
                 text: (root.preferences.alerts ? "✓ " : "○ ") + F.safeTooltip(strings.t("settings.alerts"))
                 onClicked: root.preferenceRequested("alerts", !root.preferences.alerts)
@@ -177,6 +221,40 @@ Column {
                 text: (root.preferences.smartAlerts ? "✓ " : "○ ") + "SMART"
                 onClicked: root.preferenceRequested("smartAlerts", !root.preferences.smartAlerts)
             }
+        }
+
+        ThermalControls {
+            visible: root.section === "thermal"
+            width: parent.width
+            snapshot: root.snapshot; languageMode: root.languageMode
+            foreground: root.foreground; backgroundColor: root.backgroundColor; accent: root.accent
+            thermalBusy: root.thermalBusy; thermalResult: root.thermalResult
+            onThermalRequested: function(action, target) { root.thermalRequested(action, target) }
+        }
+        Column {
+            objectName: "updateSettings"
+            visible: root.section === "updates"
+            width: parent.width; spacing: Style.space(12)
+            Label { text: strings.t("update"); font.bold: true }
+            Label {
+                objectName: "updateStatus"
+                text: root.updateStatus.available ? strings.t("updates.available").arg(root.updateStatus.latest)
+                    : strings.t("updates." + (["current", "error", "checking"].indexOf(root.updateStatus.status) !== -1 ? root.updateStatus.status : "unknown"))
+                color: root.updateStatus.available ? root.accent : root.foreground
+                font.bold: !!root.updateStatus.available
+            }
+            Flow {
+                width: parent.width; spacing: Style.space(6)
+                Action { objectName: "checkUpdates"; text: F.safeTooltip(strings.t("updates.check")); enabled: root.updateStatus.status !== "checking"; onClicked: root.checkUpdatesRequested() }
+                Action { objectName: "installUpdate"; text: F.safeTooltip(strings.t("update")); onClicked: root.updateRequested() }
+            }
+            PanelSeparator { foreground: root.foreground }
+            Action {
+                objectName: "automaticUpdates"
+                text: (root.automaticUpdates ? "✓ " : "○ ") + F.safeTooltip(strings.t("updates.auto"))
+                onClicked: root.automaticUpdatesRequested(!root.automaticUpdates)
+            }
+            Label { text: strings.t("updates.notice"); opacity: 0.65; font.pixelSize: Style.font.caption }
         }
 
     }

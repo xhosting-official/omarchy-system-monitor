@@ -84,5 +84,8 @@
   "thermal.title": "CPU temperatuuri sihtväärtus",
   "thermal.saved": "Salvestatud: %1 °C · rakendatakse käivitamisel kehtivate piiride järgi",
   "thermal.saveNotice": "Rakenda salvestab sihi järgmisteks käivitusteks. Taasta eemaldab salvestatud sihi.",
-  "thermal.updateHelper": "Salvestamiseks uuenda temperatuuri juhtimise abiprogrammi."
+  "thermal.updateHelper": "Salvestamiseks uuenda temperatuuri juhtimise abiprogrammi.",
+  "settings.general": "Üldine",
+  "theme.label": "Teema",
+  "back": "Tagasi"
 }

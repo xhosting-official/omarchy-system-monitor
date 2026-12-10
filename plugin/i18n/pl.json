@@ -84,5 +84,8 @@
   "thermal.title": "Docelowa temperatura CPU",
   "thermal.saved": "Zapisano: %1 °C · stosowane przy starcie w aktualnych granicach",
   "thermal.saveNotice": "Zastosuj zapisuje cel na kolejne uruchomienia. Przywróć usuwa zapisany cel.",
-  "thermal.updateHelper": "Zaktualizuj pomocnika temperatury, aby włączyć zapisywanie."
+  "thermal.updateHelper": "Zaktualizuj pomocnika temperatury, aby włączyć zapisywanie.",
+  "settings.general": "Ogólne",
+  "theme.label": "Motyw",
+  "back": "Wstecz"
 }

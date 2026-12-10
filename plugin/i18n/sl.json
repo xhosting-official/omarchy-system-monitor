@@ -84,5 +84,8 @@
   "thermal.title": "Ciljna temperatura CPE",
   "thermal.saved": "Shranjeno: %1 °C · ob zagonu v trenutnih mejah",
   "thermal.saveNotice": "Uporabi shrani cilj za naslednje zagone. Obnovi odstrani shranjeni cilj.",
-  "thermal.updateHelper": "Za shranjevanje posodobite pomočnika za upravljanje temperature."
+  "thermal.updateHelper": "Za shranjevanje posodobite pomočnika za upravljanje temperature.",
+  "settings.general": "Splošno",
+  "theme.label": "Tema",
+  "back": "Nazaj"
 }

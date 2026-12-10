@@ -84,5 +84,8 @@
   "thermal.title": "CPU mērķa temperatūra",
   "thermal.saved": "Saglabāts: %1 °C · tiek piemērots palaižot, ievērojot pašreizējās robežas",
   "thermal.saveNotice": "Lietot saglabā mērķi nākamajām palaišanas reizēm. Atjaunot dzēš saglabāto mērķi.",
-  "thermal.updateHelper": "Lai saglabātu mērķi, atjauniniet temperatūras vadības palīgu."
+  "thermal.updateHelper": "Lai saglabātu mērķi, atjauniniet temperatūras vadības palīgu.",
+  "settings.general": "Vispārīgi",
+  "theme.label": "Motīvs",
+  "back": "Atpakaļ"
 }

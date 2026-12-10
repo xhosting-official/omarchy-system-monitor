@@ -84,5 +84,8 @@
   "thermal.title": "CPU tikslinė temperatūra",
   "thermal.saved": "Išsaugota: %1 °C · taikoma paleidžiant pagal dabartines ribas",
   "thermal.saveNotice": "Taikyti išsaugo tikslą kitiems paleidimams. Atkurti pašalina išsaugotą tikslą.",
-  "thermal.updateHelper": "Norėdami išsaugoti tikslą, atnaujinkite temperatūros valdymo pagalbininką."
+  "thermal.updateHelper": "Norėdami išsaugoti tikslą, atnaujinkite temperatūros valdymo pagalbininką.",
+  "settings.general": "Bendrieji",
+  "theme.label": "Tema",
+  "back": "Atgal"
 }

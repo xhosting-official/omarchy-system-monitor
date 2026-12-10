@@ -84,5 +84,8 @@
   "thermal.title": "Lengo la halijoto ya CPU",
   "thermal.saved": "Limehifadhiwa: %1 °C · hutumika kiotomatiki wakati wa kuwasha ndani ya mipaka ya sasa",
   "thermal.saveNotice": "Tumia huhifadhi lengo kwa kuwasha kunakofuata. Rejesha hufuta lengo lililohifadhiwa.",
-  "thermal.updateHelper": "Sasisha msaidizi wa halijoto ili kuwezesha kuhifadhi."
+  "thermal.updateHelper": "Sasisha msaidizi wa halijoto ili kuwezesha kuhifadhi.",
+  "settings.general": "Jumla",
+  "theme.label": "Mandhari",
+  "back": "Rudi"
 }

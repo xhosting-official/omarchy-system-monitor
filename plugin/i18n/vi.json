@@ -84,5 +84,8 @@
   "thermal.title": "Nhiệt độ mục tiêu của CPU",
   "thermal.saved": "Đã lưu: %1 °C · tự động áp dụng khi khởi động trong giới hạn hiện tại",
   "thermal.saveNotice": "Áp dụng sẽ lưu mục tiêu cho các lần khởi động sau. Khôi phục sẽ xóa mục tiêu đã lưu.",
-  "thermal.updateHelper": "Cập nhật trình trợ giúp nhiệt độ để bật chức năng lưu."
+  "thermal.updateHelper": "Cập nhật trình trợ giúp nhiệt độ để bật chức năng lưu.",
+  "settings.general": "Chung",
+  "theme.label": "Giao diện",
+  "back": "Quay lại"
 }

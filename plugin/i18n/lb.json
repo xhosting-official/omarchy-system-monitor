@@ -84,5 +84,8 @@
   "thermal.title": "CPU-Temperaturzil",
   "thermal.saved": "Gespäichert: %1 °C · beim Start bannent den aktuelle Grenzen",
   "thermal.saveNotice": "Uwenden späichert d’Zil fir déi nächst Starten. Zerécksetzen läscht dat gespäichert Zil.",
-  "thermal.updateHelper": "Aktualiséier den Temperaturhëllefsprogramm, fir d’Zil ze späicheren."
+  "thermal.updateHelper": "Aktualiséier den Temperaturhëllefsprogramm, fir d’Zil ze späicheren.",
+  "settings.general": "Allgemeng",
+  "theme.label": "Thema",
+  "back": "Zréck"
 }

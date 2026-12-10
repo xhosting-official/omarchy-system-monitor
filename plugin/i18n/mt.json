@@ -84,5 +84,8 @@
   "thermal.title": "Mira tat-temperatura tas-CPU",
   "thermal.saved": "Issejvjata: %1 °C · tapplika mal-bidu fil-limiti attwali",
   "thermal.saveNotice": "Applika jsalva l-mira għall-bidu li jmiss. Irrestawra jħassar il-mira ssejvjata.",
-  "thermal.updateHelper": "Aġġorna l-assistent tat-temperatura biex tkun tista’ tissejvja l-mira."
+  "thermal.updateHelper": "Aġġorna l-assistent tat-temperatura biex tkun tista’ tissejvja l-mira.",
+  "settings.general": "Ġenerali",
+  "theme.label": "Tema",
+  "back": "Lura"
 }

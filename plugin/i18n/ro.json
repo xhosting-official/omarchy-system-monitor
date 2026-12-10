@@ -84,5 +84,8 @@
   "thermal.title": "Temperatura țintă a CPU",
   "thermal.saved": "Salvată: %1 °C · aplicată la pornire în limitele actuale",
   "thermal.saveNotice": "Aplică salvează ținta pentru pornirile viitoare. Restabilește șterge ținta salvată.",
-  "thermal.updateHelper": "Actualizează asistentul de temperatură pentru a permite salvarea."
+  "thermal.updateHelper": "Actualizează asistentul de temperatură pentru a permite salvarea.",
+  "settings.general": "General",
+  "theme.label": "Temă",
+  "back": "Înapoi"
 }

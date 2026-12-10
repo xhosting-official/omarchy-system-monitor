@@ -33,7 +33,7 @@ The compact widget preview, rendered with real measurements at 2× scale:
 | System sensors | Additional kernel temperature sensors, identified by their chip and sensor labels |
 | Network | Active interface names, current download/upload rates and history |
 
-Version **1.4.0** includes explanatory tooltips, power-profile and reported thermal-limit indicators, a configurable bar, optional sustained-condition notifications, selectable 2/15/30/60-minute history, and an optional administrator-authorized CPU temperature target. See [controls and notifications](docs/FEATURES.md) and [temperature-control setup and limits](docs/THERMAL.md).
+Version **1.4.1** includes explanatory tooltips, power-profile and reported thermal-limit indicators, a configurable bar, optional sustained-condition notifications, selectable 2/15/30/60-minute history, and an optional administrator-authorized CPU temperature target. See [controls and notifications](docs/FEATURES.md) and [temperature-control setup and limits](docs/THERMAL.md).
 
 Left-click opens the panel. Right-click opens **btop**. The panel also includes a btop button. Smaller screens can scroll through the details.
 
@@ -109,7 +109,7 @@ This installs a root-owned, read-only service that publishes energy-counter diff
 
 Without a readable RAPL source, a compatible Ryzen APU can show the combined `PPT · APU` reading from the AMD driver. Unsupported readings remain unavailable. Measurement sources are identified in the panel; values are not estimated from utilization.
 
-The temperature target is directly in the CPU section, above its graph. **Apply and save** also stores the approved value for future startups; current factory/firmware limits are revalidated on each boot. Explicitly update the old privileged controller with `sudo ./install-thermal.sh`.
+Open **Preferences → CPU °C** for the temperature target. Language and theme are under **Preferences → General**; update controls are under **Preferences → Update**. The main view contains measurements, with only the version number at the bottom. **Apply and save** also stores the approved value for future startups; current factory/firmware limits are revalidated on each boot. Explicitly update the old privileged controller with `sudo ./install-thermal.sh`.
 
 ## Update and remove
 

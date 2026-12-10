@@ -2,7 +2,7 @@
 
 [English](THERMAL.md)
 
-Az **1.4.0** verzió menthető, rendszergazdai jóváhagyáshoz kötött hőfokcélt ad. A szokásos rendszerfigyelő e segédprogram nélkül is működik. A vezérlés mindig látható, közvetlenül a **CPU-részben**, a CPU-grafikon fölött. Válassz értéket, majd kattints a **Mentés és alkalmazás** gombra.
+Az **1.4.1** verzió menthető, rendszergazdai jóváhagyáshoz kötött hőfokcélt ad. A szokásos rendszerfigyelő e segédprogram nélkül is működik. Nyisd meg a panel tetején a **Beállítások** nézetet, majd válaszd a **CPU °C** csoportot. Válassz értéket, majd kattints a **Mentés és alkalmazás** gombra.
 
 ## Támogatás és határok
 

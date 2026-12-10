@@ -84,5 +84,8 @@
   "thermal.title": "CPU-Temperaturziel",
   "thermal.saved": "Gespeichert: %1 °C · beim Start innerhalb der aktuellen Grenzen",
   "thermal.saveNotice": "Anwenden speichert das Ziel für künftige Starts. Wiederherstellen löscht das gespeicherte Ziel.",
-  "thermal.updateHelper": "Aktualisiere den optionalen Temperaturhelfer, um Ziele zu speichern."
+  "thermal.updateHelper": "Aktualisiere den optionalen Temperaturhelfer, um Ziele zu speichern.",
+  "settings.general": "Allgemein",
+  "theme.label": "Design",
+  "back": "Zurück"
 }

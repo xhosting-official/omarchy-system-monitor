@@ -84,5 +84,8 @@
   "thermal.title": "Ciljana temperatura CPU-a",
   "thermal.saved": "Spremljeno: %1 °C · primjenjuje se pri pokretanju unutar trenutačnih granica",
   "thermal.saveNotice": "Primijeni sprema cilj za sljedeća pokretanja. Vrati briše spremljeni cilj.",
-  "thermal.updateHelper": "Ažurirajte pomoćnik za temperaturu kako biste omogućili spremanje."
+  "thermal.updateHelper": "Ažurirajte pomoćnik za temperaturu kako biste omogućili spremanje.",
+  "settings.general": "Općenito",
+  "theme.label": "Tema",
+  "back": "Natrag"
 }

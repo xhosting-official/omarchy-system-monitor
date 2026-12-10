@@ -2,7 +2,7 @@
 
 [Magyar](THERMAL.hu.md)
 
-Version **1.4.0** provides a saved, administrator-authorized temperature target. The normal monitor remains usable without this helper. The controls are always visible directly in the **CPU section**, above the CPU graph. Choose a value and press **Apply and save**.
+Version **1.4.1** provides a saved, administrator-authorized temperature target. The normal monitor remains usable without this helper. Open **Preferences** at the top of the panel, then choose **CPU °C**. Choose a value and press **Apply and save**.
 
 ## Supported paths and limits
 

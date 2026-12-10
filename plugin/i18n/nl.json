@@ -84,5 +84,8 @@
   "thermal.title": "CPU-temperatuurdoel",
   "thermal.saved": "Opgeslagen: %1 °C · bij opstarten binnen de huidige grenzen",
   "thermal.saveNotice": "Toepassen slaat het doel op voor volgende starts. Herstellen wist het opgeslagen doel.",
-  "thermal.updateHelper": "Werk de temperatuurhulp bij om doelen te kunnen opslaan."
+  "thermal.updateHelper": "Werk de temperatuurhulp bij om doelen te kunnen opslaan.",
+  "settings.general": "Algemeen",
+  "theme.label": "Thema",
+  "back": "Terug"
 }

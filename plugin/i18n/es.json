@@ -84,5 +84,8 @@
   "thermal.title": "Temperatura objetivo de la CPU",
   "thermal.saved": "Guardada: %1 °C · se aplica al arrancar dentro de los límites actuales",
   "thermal.saveNotice": "Aplicar guarda el objetivo para futuros arranques. Restaurar elimina el objetivo guardado.",
-  "thermal.updateHelper": "Actualiza el asistente de temperatura para poder guardar el objetivo."
+  "thermal.updateHelper": "Actualiza el asistente de temperatura para poder guardar el objetivo.",
+  "settings.general": "General",
+  "theme.label": "Tema",
+  "back": "Volver"
 }

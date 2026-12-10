@@ -84,5 +84,8 @@
   "thermal.title": "CPU sıcaklık hedefi",
   "thermal.saved": "Kaydedildi: %1 °C · başlangıçta güncel sınırlar içinde otomatik uygulanır",
   "thermal.saveNotice": "Uygula hedefi sonraki açılışlar için kaydeder. Geri yükle kayıtlı hedefi siler.",
-  "thermal.updateHelper": "Kaydetmeyi etkinleştirmek için sıcaklık denetimi yardımcısını güncelleyin."
+  "thermal.updateHelper": "Kaydetmeyi etkinleştirmek için sıcaklık denetimi yardımcısını güncelleyin.",
+  "settings.general": "Genel",
+  "theme.label": "Tema",
+  "back": "Geri"
 }

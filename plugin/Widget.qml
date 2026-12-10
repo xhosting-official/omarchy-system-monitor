@@ -110,6 +110,7 @@ BarWidget {
         }
 
         Flickable {
+            id: panelScroll
             anchors.fill: parent
             contentWidth: width
             contentHeight: details.implicitHeight
@@ -118,7 +119,7 @@ BarWidget {
             focus: root.popupOpen
             LayoutMirroring.enabled: strings.rightToLeft
             LayoutMirroring.childrenInherit: true
-            Keys.onEscapePressed: function(event) { root.close(); event.accepted = true }
+            Keys.onEscapePressed: function(event) { if (details.settingsOpen) details.settingsOpen = false; else root.close(); event.accepted = true }
             Controls.ScrollBar.vertical: Controls.ScrollBar {
                 policy: Controls.ScrollBar.AsNeeded
                 contentItem: Rectangle { implicitWidth: Style.space(3); radius: width / 2; color: appearance.foreground; opacity: 0.35 }
@@ -138,6 +139,7 @@ BarWidget {
                 preferences: root.preferences
                 thermalBusy: root.monitorService ? root.monitorService.thermalBusy || false : false
                 thermalResult: root.monitorService ? root.monitorService.thermalResult || "" : ""
+                onSettingsOpenChanged: panelScroll.contentY = 0
                 onPreferenceRequested: function(key, value) { root.chooseSetting(key, value) }
                 onThermalRequested: function(action, value) { if (root.monitorService) root.monitorService.setThermal(action, value) }
                 onAutomaticUpdatesRequested: function(enabled) { root.chooseAutomaticUpdates(enabled) }

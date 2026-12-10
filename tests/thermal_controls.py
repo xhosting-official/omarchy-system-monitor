@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check discoverability, helper-version guard and picker signal without privileged calls."""
+"""Check settings navigation, moved controls and safe signal routing without privileged calls."""
 import os
 from pathlib import Path
 import subprocess
@@ -21,23 +21,63 @@ ShellRoot {
  property int phase:0
  property int received:0
  property int target:0
+ property int checks:0
+ property int updates:0
+ property int toggles:0
  function sample(support) { return {cpu:{usage:20,physical_cores:8,threads:16},memory:{usage:10},gpus:[],disks:[],network:{},platform:{thermal_installed:true,thermal:{status:"ready",current:80,ceiling:95,persistence_supported:support,saved_target:80}}} }
  function find(item,name) { if(item.objectName===name)return item;var children=item.children||[];for(var i=0;i<children.length;i++){var found=find(children[i],name);if(found)return found}return null }
  function fail(message){console.log("THERMAL_UI_ERROR "+message);Qt.quit()}
  FloatingWindow {visible:true;width:500;height:800
-  Monitor.PanelContent {id:panel;width:464;languageMode:"hu";snapshot:root.sample(true);onThermalRequested:function(action,value){if(action==="set"){root.received++;root.target=value}}}
+  Monitor.PanelContent {id:panel;width:464;languageMode:"hu";snapshot:root.sample(true);onThermalRequested:function(action,value){if(action==="set"){root.received++;root.target=value}}
+   onLanguageRequested:function(code){languageMode=code}
+   onThemeRequested:function(mode){themeMode=mode}
+   onCheckUpdatesRequested:root.checks++
+   onUpdateRequested:root.updates++
+   onAutomaticUpdatesRequested:function(enabled){automaticUpdates=enabled;root.toggles++}}
  }
  Timer {interval:200;repeat:true;running:true;onTriggered:{
   var controls=root.find(panel,"thermalSettings"),settings=root.find(panel,"monitorSettings"),apply=root.find(panel,"thermalApply"),picker=root.find(panel,"thermalPicker")
   if(!controls||!settings||!apply||!picker){root.fail("missing control");return}
+  var metrics=root.find(panel,"metricsView"),appearance=root.find(panel,"appearanceSettings"),updates=root.find(panel,"updateSettings"),nav=root.find(panel,"settingsToggle"),version=root.find(panel,"versionLabel")
   if(root.phase===0){
-   if(settings.expanded||!controls.visible||!controls.ready||controls.mapToItem(panel,0,0).y>650){root.fail("hidden control");return}
+   if(panel.settingsOpen||!metrics.visible||settings.visible||controls.visible||appearance.visible||updates.visible){root.fail("overview clutter");return}
+   var visible=panel.children.filter(function(c){return c.visible&&c.height>0})
+   if(visible[visible.length-1]!==version||!/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(version.text)){root.fail("version-only footer");return}
+   nav.clicked();root.phase=1
+  }else if(root.phase===1){
+   if(!settings.visible||metrics.visible||!appearance.visible||controls.visible||updates.visible){root.fail("general group visibility");return}
+   var language=root.find(panel,"languagePicker"),dark=root.find(panel,"themeChoice_dark")
+   var index=language.options.findIndex(function(row){return row.value==="en"})
+   language.activated(index);dark.clicked()
+   root.phase=2
+  }else if(root.phase===2){
+   if(panel.languageMode!=="en"||panel.themeMode!=="dark"){root.fail("appearance signal routing");return}
+   root.find(panel,"settingsTab_thermal").clicked();root.phase=3
+  }else if(root.phase===3){
+   if(!controls.visible||!controls.ready||appearance.visible||updates.visible){root.fail("thermal group visibility");return}
    picker.activated(5);apply.clicked()
    if(root.received!==1||root.target!==75){root.fail("picker signal");return}
-   panel.snapshot=root.sample(false);root.phase=1
-  }else{
+   panel.snapshot=root.sample(false);root.phase=4
+  }else if(root.phase===4){
    if(controls.ready||apply.enabled){root.fail("old helper must not accept a save");return}
-   console.log("THERMAL_UI_OK visible CPU controls, picker signal and old-helper guard");Qt.quit()
+   root.find(panel,"settingsTab_updates").clicked();root.phase=5
+  }else if(root.phase===5){
+   if(!updates.visible||controls.visible||appearance.visible){root.fail("updates group visibility");return}
+   root.find(panel,"checkUpdates").clicked();root.find(panel,"automaticUpdates").clicked();root.find(panel,"installUpdate").clicked()
+   if(root.checks!==1||root.updates!==1||root.toggles!==1||panel.automaticUpdates){root.fail("update signal routing");return}
+   root.find(panel,"settingsTab_bar").clicked();root.phase=6
+  }else if(root.phase===6){
+   if(!root.find(panel,"barSettings").visible||updates.visible){root.fail("bar group visibility");return}
+   root.find(panel,"settingsTab_history").clicked();root.phase=7
+  }else if(root.phase===7){
+   if(!root.find(panel,"historySettings").visible||root.find(panel,"barSettings").visible){root.fail("history group visibility");return}
+   root.find(panel,"settingsTab_alerts").clicked();root.phase=8
+  }else if(root.phase===8){
+   if(!root.find(panel,"alertsSettings").visible||root.find(panel,"historySettings").visible){root.fail("alerts group visibility");return}
+   nav.clicked();root.phase=9
+  }else{
+   if(panel.settingsOpen||!metrics.visible||settings.visible||controls.visible||appearance.visible||updates.visible){root.fail("return to overview");return}
+   console.log("THERMAL_UI_OK clean overview, six settings groups, appearance/update/thermal signals, back navigation and old-helper guard");Qt.quit()
   }
  }}
 }
@@ -48,6 +88,6 @@ ShellRoot {
   log=result.stdout+result.stderr
   if result.returncode or 'THERMAL_UI_OK' not in log or any(t in log for t in ('THERMAL_UI_ERROR','TypeError','ReferenceError','Binding loop')):
    print(log);raise SystemExit(1)
-  print('Native thermal UI passed: direct CPU controls, picker signal and old-helper guard; no privileged calls.')
+  print('Native settings UI passed: clean overview, six groups, appearance/update/thermal signals, back navigation and old-helper guard; no privileged calls.')
 
 if __name__=='__main__':main()

@@ -84,5 +84,8 @@
   "thermal.title": "Temperatura alvo da CPU",
   "thermal.saved": "Salvo: %1 °C · aplicado ao iniciar dentro dos limites atuais",
   "thermal.saveNotice": "Aplicar salva o alvo para as próximas inicializações. Restaurar remove o alvo salvo.",
-  "thermal.updateHelper": "Atualize o assistente de temperatura para permitir salvar o alvo."
+  "thermal.updateHelper": "Atualize o assistente de temperatura para permitir salvar o alvo.",
+  "settings.general": "Geral",
+  "theme.label": "Tema",
+  "back": "Voltar"
 }

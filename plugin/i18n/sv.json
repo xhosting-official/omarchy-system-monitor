@@ -84,5 +84,8 @@
   "thermal.title": "CPU-temperaturmål",
   "thermal.saved": "Sparat: %1 °C · används vid start inom aktuella gränser",
   "thermal.saveNotice": "Verkställ sparar målet för kommande starter. Återställ tar bort det sparade målet.",
-  "thermal.updateHelper": "Uppdatera temperaturhjälpen för att kunna spara målet."
+  "thermal.updateHelper": "Uppdatera temperaturhjälpen för att kunna spara målet.",
+  "settings.general": "Allmänt",
+  "theme.label": "Tema",
+  "back": "Tillbaka"
 }

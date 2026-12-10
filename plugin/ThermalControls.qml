@@ -23,13 +23,9 @@ Column {
     spacing: Style.space(6)
     Labels { id: strings; preference: root.languageMode }
     component Label: PlainText { width: parent.width; color: root.foreground; wrapMode: Text.Wrap }
-    component Action: Button {
+    component Action: PanelButton {
         foreground: root.foreground
         accent: root.accent
-        bordered: true
-        background: Qt.rgba(root.accent.r,root.accent.g,root.accent.b,0.12)
-        opacity: enabled ? 1 : 0.45
-        focusable: true
     }
     component Choice: Controls.ComboBox {
         id: choice
@@ -37,6 +33,7 @@ Column {
         property var selected: "auto"
         signal chosen(var value)
         width: parent.width
+        implicitHeight: Style.space(32)
         model: options
         textRole: "label"
         valueRole: "value"

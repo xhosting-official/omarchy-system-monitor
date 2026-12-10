@@ -2,7 +2,18 @@
 
 [English](FEATURES.md)
 
-Az **1.4.0** aktuális beállításai. Nyisd meg a rendszerfigyelőt, majd a panel alsó részén nyisd le a **Beállítások** részt. A választásokat az alkalmazás a saját bejegyzésében menti az Omarchy `shell.json` fájljába; a közös adatgyűjtő élőben követi őket. A nyelv és a téma továbbra is külön választható.
+Az **1.4.1** aktuális beállításai. A rendszerfigyelő tetején kattints a **Beállítások** gombra. A külön nézetben egyszerre egy beállítási csoport látható; a **Vissza** gomb a mérésekhez vezet. A főnézet legalján csak a verziószám szerepel. A választásokat az alkalmazás a saját bejegyzésében menti az Omarchy `shell.json` fájljába; a közös adatgyűjtő élőben követi őket. A nyelv és a téma továbbra is külön választható.
+
+## Beállítási csoportok
+
+| Csoport | Tartalma |
+| --- | --- |
+| Általános | Nyelv, rendszerkövetés, világos és sötét téma |
+| Sáv | Látható mezők, GPU, meghajtó és hálózati interfész |
+| Előzmények | Grafikonok időablaka, tárolási tájékoztató, btop megnyitása |
+| Értesítések | Bekapcsolás, küszöbök, késleltetés, ismétlés és SMART |
+| CPU °C | Hőfokcél mentése, alkalmazása, ellenőrzése és visszaállítása |
+| Frissítés | Állapot, kézi keresés, frissítés és napi keresés |
 
 ## Az értékek értelmezése
 
@@ -42,4 +53,4 @@ A SMART-állapothoz a frissített választható olvasó kell: a projektből futt
 
 A CPU-hőfokcél külön, a [hőfokszabályzás leírásában](THERMAL.hu.md) szerepel.
 
-A hőfokcél közvetlenül a CPU-részben látható; nem kell a Beállítások között keresni. A Beállítások gomb most teljes szélességű, keretes és kiemelt hátterű.
+A CPU-hőfokcél minden vezérlője a **Beállítások → CPU °C** alatt található. A frissítési állapot, kézi keresés, frissítés és napi keresés kapcsolója a **Frissítés** csoportba került. Az új kiadás jelzése a tömör sávon továbbra is látható. Az Escape a beállításokból a mérésekhez lép vissza; a főnézeten bezárja a panelt.

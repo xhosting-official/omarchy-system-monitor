@@ -4,6 +4,13 @@
 
 A verziószám felosztása: **főverzió.újfunkció.javítás**.
 
+## 1.4.1
+
+- A mérések és a beállítások külön nézetbe kerültek. Felül jól látható Beállítások/Vissza gomb, legalul kizárólag verziószám.
+- Hat beállítási csoport: Általános, Sáv, Előzmények, Értesítések, CPU °C és Frissítés. A nyelv, téma, hőfokcél és frissítési vezérlők mind itt találhatók.
+- Egységes térközök, elválasztók, gombok és nagyobb választómezők; a saját világos/sötét téma színeivel olvasható kijelölés.
+- Kibővített natív navigációs próba és 490 képi eset, friss magyar/angol útmutatók és valós adatos képek.
+
 ## 1.4.0
 
 - A jóváhagyott hőfokcél root tulajdonú fájlba mentődik, az indulási szolgáltatás új gyári/firmware-határellenőrzés és visszaolvasás mellett alkalmazza. A visszaállítás törli a mentett kérést.

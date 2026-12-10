@@ -4,6 +4,13 @@
 
 Versions use **major.minor.patch**.
 
+## 1.4.1
+
+- Separate measurement and preferences views, with a clear Preferences/Back button at the top and only the version number at the bottom.
+- Six settings groups: General, Bar, History, Notifications, CPU °C and Update. Language, theme, temperature targets and update controls are all grouped here.
+- Consistent spacing, dividers and buttons, larger pickers and readable selection colors for the app's light/dark themes.
+- Expanded native navigation checks and 490 rendered cases; updated English/Hungarian guides and real-data images.
+
 ## 1.4.0
 
 - Save approved temperature targets in a root-owned policy and reapply them through the startup service, with fresh factory/firmware ceiling checks and readback. Restore deletes the saved request.

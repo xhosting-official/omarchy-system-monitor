@@ -84,5 +84,8 @@
   "thermal.title": "CPU-temperaturmål",
   "thermal.saved": "Gemt: %1 °C · bruges ved opstart inden for de aktuelle grænser",
   "thermal.saveNotice": "Anvend gemmer målet til næste opstart. Gendan sletter det gemte mål.",
-  "thermal.updateHelper": "Opdater temperaturhjælperen for at kunne gemme målet."
+  "thermal.updateHelper": "Opdater temperaturhjælperen for at kunne gemme målet.",
+  "settings.general": "Generelt",
+  "theme.label": "Tema",
+  "back": "Tilbage"
 }
