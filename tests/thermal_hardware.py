@@ -21,7 +21,7 @@ def command(*args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--exercise', action='store_true', help='temporarily lower by 5 C, then restore the captured baseline')
+    parser.add_argument('--exercise', action='store_true', help='temporarily select a lower target, then restore the previous active target')
     args = parser.parse_args()
     if os.geteuid() != 0:
         raise SystemExit('Run explicitly as administrator; no hardware changes occur without --exercise.')

@@ -73,12 +73,12 @@ class ThermalTests(unittest.TestCase):
         self.assertEqual(state['current'], 95)
 
     def test_unknown_amd_model_without_factory_proof_is_disabled(self):
-        with tempfile.TemporaryDirectory() as name, patch.object(m, 'SYS', Path(name)), \
+        with tempfile.TemporaryDirectory() as name, patch.object(m, 'SYS', Path(name)), patch.object(m, 'PROC', Path(name)), \
              patch.object(m, 'cpu_identity', return_value=('AuthenticAMD','AMD Ryzen Unknown')), self.assertRaises(ValueError):
             m.Backend()
 
     def test_intel_uses_only_the_named_kernel_offset_attribute(self):
-        with tempfile.TemporaryDirectory() as name, patch.object(m, 'SYS', Path(name)), \
+        with tempfile.TemporaryDirectory() as name, patch.object(m, 'SYS', Path(name)), patch.object(m, 'PROC', Path(name)), \
              patch.object(m, 'cpu_identity', return_value=('GenuineIntel','Example CPU')):
             root = Path(name)
             hw = root/'class/hwmon/hwmon0'; hw.mkdir(parents=True)
@@ -99,6 +99,14 @@ class ThermalTests(unittest.TestCase):
         with patch.object(m.os, 'geteuid', return_value=0):
             for arguments in ([], ['--root','/tmp'], ['set','75','extra'], ['reset','95']):
                 with self.subTest(arguments=arguments), self.assertRaises(ValueError): m.main(arguments)
+
+    def test_virtual_machine_guard_runs_before_backend_discovery(self):
+        with tempfile.TemporaryDirectory() as name, patch.object(m, 'PROC', Path(name)), \
+             patch.object(m, 'cpu_identity') as identity:
+            (Path(name) / 'cpuinfo').write_text('flags : fpu sse hypervisor avx\n')
+            with self.assertRaisesRegex(ValueError, 'virtual machines'):
+                m.Backend()
+            identity.assert_not_called()
 
 
 if __name__ == '__main__':
