@@ -6,7 +6,7 @@
 
 | Ellenőrzés | Eredmény és hatókör |
 | --- | --- |
-| Python regressziós tesztek | 128 teszt: fizikai CPU-topológia/SMT, az összterhelés és a magonkénti CPU-idő összevetése, órajelforrások sorrendje és Hz-re váltása, számlálók nullázódása, RAPL-számítás és átfordulás, fájlrendszerek foglaltsága, alvó és vegyes állapotú NVIDIA-eszközök, Intel/általános DRM-tesztadatok, fordítások, manifestek, frissítési/újraindítási döntések és a dokumentációellenőrző tesztjei |
+| Python regressziós tesztek | 129 teszt: fizikai CPU-topológia/SMT, az összterhelés és a magonkénti CPU-idő összevetése, órajelforrások sorrendje és Hz-re váltása, számlálók nullázódása, RAPL-számítás és átfordulás, fájlrendszerek foglaltsága, alvó és vegyes állapotú NVIDIA-eszközök, Intel/általános DRM-tesztadatok, fordítások, manifestek, frissítési/újraindítási döntések és a dokumentációellenőrző tesztjei |
 | JavaScript-ellenőrzések | Sikeres formázási, órajelegység-, szöveges buboréksúgó-, GPU-előzmény-, nyelvfelismerési és angol tartaléknyelvi ellenőrzések |
 | Teljes vizuális mátrix | 550 kirajzolt eset: 41 nyelv × főnézet/általános beállítások × rendszer/világos/sötét téma; a többi beállítás, hőfokvezérlés és hiányzó extra 168 további állapota; továbbá betöltés, hiányzó mérés, alvó GPU, offline hálózat, elavult adat és nyelvmenü, valamint frissítési állapotok angolul, magyarul, arabul és egyszerűsített kínaiul; ismeretlen nyelv és élő automatikus nyelvváltás |
 | Natív integráció | Gyökérmanifest ellenőrzése; Omarchy-sávelőnézet; natív panel megnyitása/becsukása; meglévő nyelv- és témabeállítások; közös adatgyűjtő a hárommonitoros asztalon |

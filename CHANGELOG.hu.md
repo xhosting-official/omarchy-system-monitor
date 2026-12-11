@@ -10,7 +10,7 @@ A verziószám felosztása: **főverzió.újfunkció.javítás**.
 - Utólagos extratelepítés a Beállítások → Általános csoportból vagy --extras kapcsolóval; meglévő segédek és sávelemhely megőrzése. A grafikus indítás terminálja Enterre zárul.
 - Elérhetőség-felismerés és letiltott hiányzó btop-/értesítési/SMART-/hőfok-/HTTPS-vezérlők, működés közbeni feloldással a függőségek hozzáadása után. A szolgáltatás is ellenőrzi az előfeltételeket.
 - Teljes magyar/angol dokumentációs áttekintő, telepítési és hibaelhárítási útmutató, közreműködési leírás; javított menühelyek és kötelező nyelvi átjárás. A dokumentációellenőrző szakaszazonosítót, oldalszerkezetet és verziót is vizsgál.
-- 128 Python-teszt, öt JavaScript-próba, három natív QML-próba és 550 kirajzolt eset; friss, valós adatos magyar/angol képek.
+- 129 Python-teszt, öt JavaScript-próba, három natív QML-próba és 550 kirajzolt eset; friss, valós adatos magyar/angol képek.
 
 ## 1.4.1
 

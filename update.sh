@@ -13,7 +13,7 @@ for arg in "$@"; do
 done
 
 source_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-"$source_dir/check-dependencies.sh" --component update
+/usr/bin/bash "$source_dir/check-dependencies.sh" --component update
 plugin_dir="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/plugins/xhosting.system-monitor"
 [[ -d $plugin_dir/.git ]] || { echo 'System Monitor is not Git-managed.' >&2; exit 1; }
 remote=$(git -C "$plugin_dir" remote get-url origin)

@@ -6,7 +6,7 @@ Version **1.5.0**, verified on **11 December 2026**. Earlier desktop and screens
 
 | Check | Result and scope |
 | --- | --- |
-| Python regression suite | 128 tests: physical CPU topology/SMT, aggregate versus per-core CPU-time usage, clock-source priority and Hz conversion, counter resets, RAPL conversion/wraparound, disk filesystem accounting, sleeping and mixed-state NVIDIA devices, Intel/generic DRM fixtures, translations, manifests, update/restart decisions and documentation-checker regressions |
+| Python regression suite | 129 tests: physical CPU topology/SMT, aggregate versus per-core CPU-time usage, clock-source priority and Hz conversion, counter resets, RAPL conversion/wraparound, disk filesystem accounting, sleeping and mixed-state NVIDIA devices, Intel/generic DRM fixtures, translations, manifests, update/restart decisions and documentation-checker regressions |
 | JavaScript checks | Passing formatter, frequency units, plain-text tooltip, stable per-GPU history, language normalization and English fallback checks |
 | Complete visual matrix | 550 rendered cases: 41 languages × overview/general preferences × System/Light/Dark; 168 additional settings/temperature-control/missing-extra states; plus loading, missing readings, sleeping GPU, offline network, stale readings and language-menu and update states in English, Hungarian, Arabic and Simplified Chinese; unsupported-language fallback and live automatic-language changes |
 | Native integration | Root plugin manifest validated; Omarchy bar preview rendered; native panel summon/hide; existing language/theme preferences; shared collector across the three-monitor desktop |

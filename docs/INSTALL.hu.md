@@ -12,7 +12,7 @@ cd omarchy-system-monitor
 ./install.sh
 ```
 
-Másik lehetőség: a [kiadások](https://github.com/xhosting-official/omarchy-system-monitor/releases) ZIP-fájlját csomagold ki, majd a könyvtárában futtasd a `./install.sh` parancsot. GitHub-fiók nem szükséges. A telepített sávelem továbbra is Git-alapú munkapéldány lesz, így a szokásos módon frissíthető.
+Másik lehetőség: a [kiadások](https://github.com/xhosting-official/omarchy-system-monitor/releases) ZIP-fájlját csomagold ki, majd a könyvtárában futtasd a `bash install.sh` parancsot. GitHub-fiók nem szükséges. A telepített sávelem továbbra is Git-alapú munkapéldány lesz, így a szokásos módon frissíthető.
 
 1. A telepítő ellenőrzi a szükséges programokat és minimumverziókat. A hiányzó hivatalos csomagokat felveszi a tervbe. Túl régi rendszerösszetevő vagy hiányzó Omarchy-felület esetén előbb `omarchy update` szükséges; a varázsló nem végez rendszerfrissítést és nem telepít teljes asztali környezetet.
 2. Egyenként választhatsz az extrákból. Egy extra elutasítása nem távolítja el a meglévő példányt vagy beállítást.

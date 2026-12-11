@@ -22,7 +22,7 @@ cd omarchy-system-monitor
 
 The wizard checks requirements, offers the optional features individually, shows a plan and asks for approval before installing missing packages or configuring the widget. Only selected extras are added; existing settings are preserved. Administrator authorization is requested only for the package manager and selected system helpers. The Omarchy bar briefly restarts after the widget is installed. No GitHub account is required.
 
-If Git is unavailable, download and extract the ZIP from [Releases](https://github.com/xhosting-official/omarchy-system-monitor/releases), open a terminal in its directory and run `./install.sh`.
+If Git is unavailable, download and extract the ZIP from [Releases](https://github.com/xhosting-official/omarchy-system-monitor/releases), open a terminal in its directory and run `bash install.sh`.
 
 [Complete installation guide, command-line options and recovery](docs/INSTALL.md).
 

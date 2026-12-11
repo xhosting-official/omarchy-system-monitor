@@ -12,7 +12,7 @@ cd omarchy-system-monitor
 ./install.sh
 ```
 
-Alternatively, download the source ZIP from [Releases](https://github.com/xhosting-official/omarchy-system-monitor/releases), extract it and run `./install.sh` in its directory. No GitHub account is needed. The installed widget remains a Git-managed checkout so it can update normally.
+Alternatively, download the source ZIP from [Releases](https://github.com/xhosting-official/omarchy-system-monitor/releases), extract it and run `bash install.sh` in its directory. No GitHub account is needed. The installed widget remains a Git-managed checkout so it can update normally.
 
 1. Setup checks the required programs and minimum versions. Missing official packages are added to the plan. Too-old system components or missing Omarchy interfaces require `omarchy update` first; the wizard does not perform an operating-system upgrade or install an entire desktop.
 2. Choose the extras individually. Declining an extra keeps existing installations/settings rather than removing them.

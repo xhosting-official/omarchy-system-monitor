@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class SetupIntegrationTests(unittest.TestCase):
-    def run_setup(self, extras=False, package_failure=False, approve=True):
+    def run_setup(self, extras=False, package_failure=False, approve=True, executable_scripts=True):
         with tempfile.TemporaryDirectory() as name:
             base=Path(name);source=base/'source';binary=base/'bin';home=base/'home'
             (source/'tools').mkdir(parents=True);(source/'plugin/i18n').mkdir(parents=True);binary.mkdir();home.mkdir()
@@ -20,7 +20,7 @@ class SetupIntegrationTests(unittest.TestCase):
             (source/'manifest.json').write_text('{"id":"xhosting.system-monitor"}')
             for name in ('example.qml','example.js','example.py','example.json'):(source/'plugin'/name).write_text('{}')
             (source/'plugin/i18n/en.json').write_text('{}')
-            (source/'check-dependencies.sh').write_text('#!/bin/bash\nexit 0\n');(source/'check-dependencies.sh').chmod(0o755)
+            (source/'check-dependencies.sh').write_text('#!/bin/bash\nexit 0\n');(source/'check-dependencies.sh').chmod(0o755 if executable_scripts else 0o644)
             (source/'tools/dependencies.py').write_text('''import os
 from pathlib import Path
 def inspect(component):
@@ -79,6 +79,12 @@ fi
         self.assertEqual(log,['pkg add btop'])
         self.assertEqual(files,['manifest.json','sentinel'])
         self.assertEqual(json.loads(preferences),{'existing':'preference'})
+
+    def test_zip_extraction_without_execute_bits_still_installs(self):
+        result,log,files,_=self.run_setup(executable_scripts=False)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertIn('plugin/example.qml',files)
+        self.assertEqual(log[0],'pkg add git')
 
 
 class BootstrapTests(unittest.TestCase):

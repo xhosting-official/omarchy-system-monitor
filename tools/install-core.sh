@@ -9,7 +9,7 @@ mode="${1:-managed}"
 [[ $mode == managed || $mode == --local ]] || { echo 'Usage: ./install.sh [--local]' >&2; exit 2; }
 check_args=(--component core)
 if [[ ${2:-} == hu || ${2:-} == en ]]; then check_args+=(--language "$2"); fi
-if report=$("$source_dir/check-dependencies.sh" "${check_args[@]}"); then
+if report=$(/usr/bin/bash "$source_dir/check-dependencies.sh" "${check_args[@]}"); then
   :
 else
   printf '%s\n' "$report" >&2
