@@ -2,6 +2,10 @@
 
 [Magyar](README.hu.md) · [Documentation](docs/README.md)
 
+![Omarchy System Monitor — landscape cover with the English interface](docs/promo/discord-cover-en.png)
+
+*AI-assisted promotional cover based on the English interface. [Actual screenshots](docs/SCREENSHOTS.md).*
+
 A compact hardware monitor in the Omarchy bar, with detailed CPU, GPU, memory, storage, sensor and network readings on click. Measurements and preferences have separate, organized views.
 
 **Version 1.5.0 · Community plugin for Omarchy Linux · MIT licensed.**

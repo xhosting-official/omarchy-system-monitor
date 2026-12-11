@@ -2,6 +2,10 @@
 
 [English](README.md) · [Dokumentáció](docs/README.hu.md)
 
+![Omarchy rendszerfigyelő — fekvő borítókép az angol felülettel](docs/promo/discord-cover-en.png)
+
+*Az angol felület alapján, MI közreműködésével készült borítókép. [Képernyőképek az alkalmazásról](docs/SCREENSHOTS.hu.md).*
+
 Kompakt hardverfigyelő az Omarchy sávján: kattintásra részletes CPU-, GPU-, memória-, tárhely-, érzékelő- és hálózati adatok. A mérések és a rendezett beállítások külön nézetben jelennek meg.
 
 **1.5.0 verzió · Omarchy Linuxhoz készült közösségi bővítmény · MIT licenc.**
