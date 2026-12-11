@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Aktualisiere den optionalen Temperaturhelfer, um Ziele zu speichern.",
   "settings.general": "Allgemein",
   "theme.label": "Design",
-  "back": "Zurück"
+  "back": "Zurück",
+  "features.title": "Optionale Funktionen",
+  "features.manage": "Extras installieren",
+  "features.missing": "Fehlende Komponente: %1",
+  "thermal.check": "Ziel prüfen"
 }

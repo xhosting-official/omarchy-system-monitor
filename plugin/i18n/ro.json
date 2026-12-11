@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Actualizează asistentul de temperatură pentru a permite salvarea.",
   "settings.general": "General",
   "theme.label": "Temă",
-  "back": "Înapoi"
+  "back": "Înapoi",
+  "features.title": "Funcții opționale",
+  "features.manage": "Instalează funcții suplimentare",
+  "features.missing": "Componentă lipsă: %1",
+  "thermal.check": "Verifică ținta"
 }

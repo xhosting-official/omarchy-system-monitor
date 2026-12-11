@@ -1,6 +1,6 @@
 # Compatibility
 
-[Magyar](COMPATIBILITY.hu.md)
+[Magyar](COMPATIBILITY.hu.md) · [Documentation](README.md) · [Home](../README.md)
 
 ## Target desktop
 
@@ -37,3 +37,7 @@ The optional Ryzen controller was physically checked on the listed 7840HS with R
 ## Version 1.4.0 verification
 
 On the same Ryzen machine, the real startup service also applied a saved 95 °C target, after which the exercise restored the previous 100 °C target and saved-policy state. This exercise did not reboot the whole computer. Separate fixtures check a new boot identity and lower factory or firmware ceilings.
+
+## Version 1.5.0 setup
+
+The wizard adds missing packages for a supported Omarchy environment after approval. The RAPL extra is offered only for energy interfaces understood by its reader; the thermal extra needs a recognized AMD/Intel interface and factory ceiling. The VM temperature-write guard remains. GPU drivers and profile managers are not replaced. Component presence and actual sensor support are separate requirements; unavailable readings remain unavailable.

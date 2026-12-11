@@ -25,6 +25,8 @@ Column {
     signal checkUpdatesRequested()
     signal automaticUpdatesRequested(bool enabled)
     signal activityRequested()
+    signal extrasRequested()
+    readonly property var capabilities: snapshot.platform ? snapshot.platform.capabilities || {} : {}
     signal preferenceRequested(string key, var value)
     spacing: Style.space(16)
     Labels { id: strings; preference: root.languageMode }
@@ -94,6 +96,7 @@ Column {
         property int low: 0
         property int high: 100
         property int step: 5
+        opacity: enabled ? 1 : 0.45
         width: parent.width
         spacing: Style.space(8)
         Label { width: parent.width - spin.width - parent.spacing; anchors.verticalCenter: parent.verticalCenter; text: parent.label }
@@ -166,6 +169,14 @@ Column {
             }
         }
         Column {
+            visible: root.section === "general"
+            width: parent.width; spacing: Style.space(10)
+            PanelSeparator { foreground: root.foreground }
+            Label { text: strings.t("features.title"); font.bold: true }
+            Action { objectName: "manageExtras"; text: F.safeTooltip(strings.t("features.manage")); enabled: root.capabilities.setup === true; onClicked: root.extrasRequested() }
+            Label { visible: root.capabilities.setup !== true; text: strings.t("features.missing").arg("install.sh"); opacity: 0.7; font.pixelSize: Style.font.caption }
+        }
+        Column {
             objectName: "barSettings"
             visible: root.section === "bar"; width: parent.width; spacing: Style.space(7)
             Label { text: strings.t("settings.bar"); font.bold: true }
@@ -179,6 +190,7 @@ Column {
                     Action {
                         required property var modelData
                         text: (root.preferences[modelData.key] ? "✓ " : "○ ") + F.safeTooltip(modelData.label)
+                        enabled: modelData.key !== "barPower" || root.preferences.barPower || F.finite(root.snapshot.cpu ? root.snapshot.cpu.power : null)
                         onClicked: root.preferenceRequested(modelData.key, !root.preferences[modelData.key])
                     }
                 }
@@ -202,25 +214,34 @@ Column {
             }
             Label { text: strings.t("history.window").arg(strings.formatNumber(root.preferences.historyMinutes,0)).arg(strings.formatNumber(root.preferences.historyMinutes,0)); opacity: 0.7; font.pixelSize: Style.font.caption }
             Label { text: strings.t("history.memory"); opacity: 0.7; font.pixelSize: Style.font.caption }
-            Action { text: "btop ↗"; onClicked: root.activityRequested() }
+            Action { objectName: "btopAction"; text: "btop ↗"; enabled: root.capabilities.btop === true; onClicked: root.activityRequested() }
+            Label { visible: root.capabilities.btop !== true; text: strings.t("features.missing").arg("btop"); opacity: 0.7; font.pixelSize: Style.font.caption }
+            Action { visible: root.capabilities.btop !== true; text: F.safeTooltip(strings.t("features.manage")); enabled: root.capabilities.setup === true; onClicked: root.extrasRequested() }
         }
         Column {
             objectName: "alertsSettings"
             visible: root.section === "alerts"; width: parent.width; spacing: Style.space(7)
             Label { text: strings.t("settings.alerts"); font.bold: true }
             Action {
+                objectName: "alertsToggle"
+                enabled: root.capabilities.notifications === true
                 text: (root.preferences.alerts ? "✓ " : "○ ") + F.safeTooltip(strings.t("settings.alerts"))
                 onClicked: root.preferenceRequested("alerts", !root.preferences.alerts)
             }
-            NumberSetting { label: "CPU (°C)"; preferenceKey: "cpuAlert"; low: 50; high: 110 }
-            NumberSetting { label: "GPU (°C)"; preferenceKey: "gpuAlert"; low: 50; high: 110 }
-            NumberSetting { label: strings.t("free").arg("%") ; preferenceKey: "spaceAlert"; low: 1; high: 50; step: 1 }
-            NumberSetting { label: strings.t("alerts.delay"); preferenceKey: "alertDelay"; low: 10; high: 120; step: 10 }
-            NumberSetting { label: strings.t("alerts.cooldown"); preferenceKey: "alertCooldown"; low: 5; high: 60; step: 5 }
+            Label { visible: root.capabilities.notifications !== true; text: strings.t("features.missing").arg("libnotify"); opacity: 0.7; font.pixelSize: Style.font.caption }
+            NumberSetting { enabled: root.capabilities.notifications === true; label: "CPU (°C)"; preferenceKey: "cpuAlert"; low: 50; high: 110 }
+            NumberSetting { enabled: root.capabilities.notifications === true; label: "GPU (°C)"; preferenceKey: "gpuAlert"; low: 50; high: 110 }
+            NumberSetting { enabled: root.capabilities.notifications === true; label: strings.t("free").arg("%") ; preferenceKey: "spaceAlert"; low: 1; high: 50; step: 1 }
+            NumberSetting { enabled: root.capabilities.notifications === true; label: strings.t("alerts.delay"); preferenceKey: "alertDelay"; low: 10; high: 120; step: 10 }
+            NumberSetting { enabled: root.capabilities.notifications === true; label: strings.t("alerts.cooldown"); preferenceKey: "alertCooldown"; low: 5; high: 60; step: 5 }
             Action {
+                objectName: "smartAlertsToggle"
+                enabled: root.capabilities.notifications === true && root.capabilities.smart === true
                 text: (root.preferences.smartAlerts ? "✓ " : "○ ") + "SMART"
                 onClicked: root.preferenceRequested("smartAlerts", !root.preferences.smartAlerts)
             }
+            Label { visible: root.capabilities.smart !== true; text: strings.t("features.missing").arg("smartmontools + SMART"); opacity: 0.7; font.pixelSize: Style.font.caption }
+            Action { visible: root.capabilities.notifications !== true || root.capabilities.smart !== true; text: F.safeTooltip(strings.t("features.manage")); enabled: root.capabilities.setup === true; onClicked: root.extrasRequested() }
         }
 
         ThermalControls {
@@ -230,6 +251,7 @@ Column {
             foreground: root.foreground; backgroundColor: root.backgroundColor; accent: root.accent
             thermalBusy: root.thermalBusy; thermalResult: root.thermalResult
             onThermalRequested: function(action, target) { root.thermalRequested(action, target) }
+            onExtrasRequested: root.extrasRequested()
         }
         Column {
             objectName: "updateSettings"
@@ -238,22 +260,24 @@ Column {
             Label { text: strings.t("update"); font.bold: true }
             Label {
                 objectName: "updateStatus"
-                text: root.updateStatus.available ? strings.t("updates.available").arg(root.updateStatus.latest)
+                text: root.capabilities.updates !== true ? strings.t("features.missing").arg("ca-certificates") : root.updateStatus.available ? strings.t("updates.available").arg(root.updateStatus.latest)
                     : strings.t("updates." + (["current", "error", "checking"].indexOf(root.updateStatus.status) !== -1 ? root.updateStatus.status : "unknown"))
                 color: root.updateStatus.available ? root.accent : root.foreground
                 font.bold: !!root.updateStatus.available
             }
             Flow {
                 width: parent.width; spacing: Style.space(6)
-                Action { objectName: "checkUpdates"; text: F.safeTooltip(strings.t("updates.check")); enabled: root.updateStatus.status !== "checking"; onClicked: root.checkUpdatesRequested() }
-                Action { objectName: "installUpdate"; text: F.safeTooltip(strings.t("update")); onClicked: root.updateRequested() }
+                Action { objectName: "checkUpdates"; text: F.safeTooltip(strings.t("updates.check")); enabled: root.capabilities.updates === true && root.updateStatus.status !== "checking"; onClicked: root.checkUpdatesRequested() }
+                Action { objectName: "installUpdate"; enabled: root.capabilities.updates === true; text: F.safeTooltip(strings.t("update")); onClicked: root.updateRequested() }
             }
             PanelSeparator { foreground: root.foreground }
             Action {
                 objectName: "automaticUpdates"
+                enabled: root.capabilities.updates === true
                 text: (root.automaticUpdates ? "✓ " : "○ ") + F.safeTooltip(strings.t("updates.auto"))
                 onClicked: root.automaticUpdatesRequested(!root.automaticUpdates)
             }
+            Action { visible: root.capabilities.updates !== true; text: F.safeTooltip(strings.t("features.manage")); enabled: root.capabilities.setup === true; onClicked: root.extrasRequested() }
             Label { text: strings.t("updates.notice"); opacity: 0.65; font.pixelSize: Style.font.caption }
         }
 

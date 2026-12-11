@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Aggiorna l’assistente di temperatura per abilitare il salvataggio.",
   "settings.general": "Generale",
   "theme.label": "Tema",
-  "back": "Indietro"
+  "back": "Indietro",
+  "features.title": "Funzioni facoltative",
+  "features.manage": "Installa componenti aggiuntivi",
+  "features.missing": "Componente mancante: %1",
+  "thermal.check": "Verifica obiettivo"
 }

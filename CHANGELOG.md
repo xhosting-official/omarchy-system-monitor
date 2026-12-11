@@ -1,8 +1,16 @@
 # Changelog
 
-[Magyar](CHANGELOG.hu.md)
+[Magyar](CHANGELOG.hu.md) · [Documentation](docs/README.md) · [Home](README.md)
 
 Versions use **major.minor.patch**.
+
+## 1.5.0
+
+- Consent-driven English/Hungarian setup wizard with missing official-package installation, separate extra selection and a read-only dry run. AUR packages are disclosed; SMU setup needs a separate choice and verified running-kernel headers.
+- Later extras from Preferences → General or --extras, preserving existing matching helpers and widget placement. GUI-launched terminals wait for Enter before closing.
+- Runtime availability detection disables missing btop/notification/SMART/thermal/HTTPS controls and restores them after dependencies appear. Service actions also check prerequisites.
+- Complete English/Hungarian documentation index, installation/troubleshooting guides and contributing guide; corrected menu locations and mandatory language navigation. Documentation checks now cover section anchors, paired structure and current versions.
+- 128 Python tests, five JavaScript checks, three native QML checks and 550 rendered cases; refreshed real-data English/Hungarian images.
 
 ## 1.4.1
 

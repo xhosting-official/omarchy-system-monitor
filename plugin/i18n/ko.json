@@ -87,5 +87,9 @@
   "thermal.updateHelper": "저장 기능을 사용하려면 온도 제어 도우미를 업데이트하세요.",
   "settings.general": "일반",
   "theme.label": "테마",
-  "back": "뒤로"
+  "back": "뒤로",
+  "features.title": "선택 기능",
+  "features.manage": "추가 기능 설치",
+  "features.missing": "필요한 구성 요소가 없습니다: %1",
+  "thermal.check": "목표 확인"
 }

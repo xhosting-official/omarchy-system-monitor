@@ -1,14 +1,14 @@
 # Beállítások és értesítések
 
-[English](FEATURES.md)
+[English](FEATURES.md) · [Dokumentáció](README.hu.md) · [Főoldal](../README.hu.md)
 
-Az **1.4.1** aktuális beállításai. A rendszerfigyelő tetején kattints a **Beállítások** gombra. A külön nézetben egyszerre egy beállítási csoport látható; a **Vissza** gomb a mérésekhez vezet. A főnézet legalján csak a verziószám szerepel. A választásokat az alkalmazás a saját bejegyzésében menti az Omarchy `shell.json` fájljába; a közös adatgyűjtő élőben követi őket. A nyelv és a téma továbbra is külön választható.
+Az **1.5.0** aktuális beállításai. A rendszerfigyelő tetején kattints a **Beállítások** gombra. A külön nézetben egyszerre egy beállítási csoport látható; a **Vissza** gomb a mérésekhez vezet. A főnézet legalján csak a verziószám szerepel. A választásokat az alkalmazás a saját bejegyzésében menti az Omarchy `shell.json` fájljába; a közös adatgyűjtő élőben követi őket. A nyelv és a téma továbbra is külön választható.
 
 ## Beállítási csoportok
 
 | Csoport | Tartalma |
 | --- | --- |
-| Általános | Nyelv, rendszerkövetés, világos és sötét téma |
+| Általános | Nyelv, rendszerkövetés, világos és sötét téma, extratelepítő |
 | Sáv | Látható mezők, GPU, meghajtó és hálózati interfész |
 | Előzmények | Grafikonok időablaka, tárolási tájékoztató, btop megnyitása |
 | Értesítések | Bekapcsolás, küszöbök, késleltetés, ismétlés és SMART |
@@ -39,7 +39,7 @@ Legfeljebb egy óra korlátozott méretű mérési adata marad memóriában akko
 
 ## Értesítések
 
-Az értesítések **kezdetben ki vannak kapcsolva**. Bekapcsolás után az alábbiak állíthatók:
+Az értesítések **külön választás nélkül kikapcsoltak**. Az értesítési extra telepítőbeli kijelölése a bekapcsolás jóváhagyását is jelenti. Hiányzó libnotify esetén a vezérlők letiltottak; az **Extrák telepítése** pótolhatja. Ezután az alábbiak állíthatók:
 
 - CPU- és GPU-hőmérséklet: kezdetben egyaránt **90 °C**, 50–110 °C között választható.
 - Rendelkezésre álló fájlrendszerterület: kezdetben **10%**, 1–50% között választható.
@@ -54,3 +54,7 @@ A SMART-állapothoz a frissített választható olvasó kell: a projektből futt
 A CPU-hőfokcél külön, a [hőfokszabályzás leírásában](THERMAL.hu.md) szerepel.
 
 A CPU-hőfokcél minden vezérlője a **Beállítások → CPU °C** alatt található. A frissítési állapot, kézi keresés, frissítés és napi keresés kapcsolója a **Frissítés** csoportba került. Az új kiadás jelzése a tömör sávon továbbra is látható. Az Escape a beállításokból a mérésekhez lép vissza; a főnézeten bezárja a panelt.
+
+## Extrák utólag és elérhetőség
+
+Az **Általános → Extrák telepítése** terminálban indítja a jóváhagyást kérő varázslót. A végén a terminál Enterre zárul, így az eredmény és az esetleges hiba elolvasható. A nem kiválasztott extrák megmaradnak. A függőségek felismerése körülbelül tíz másodpercenként frissül. A btop, értesítés, SMART, hőfok és HTTPS vezérlői a szükséges összetevő nélkül letiltottak; telepítés után újra használhatók, ha a hardveres feltétel is teljesül. A szolgáltatás a hiányzó előfeltételű értesítést és hőfokműveletet a felülettől függetlenül is tiltja. [Utólagos telepítés](INSTALL.hu.md#extrák-hozzáadása-később).

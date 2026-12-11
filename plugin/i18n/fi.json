@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Päivitä lämpötilan ohjausohjelma, jotta tavoitteen voi tallentaa.",
   "settings.general": "Yleiset",
   "theme.label": "Teema",
-  "back": "Takaisin"
+  "back": "Takaisin",
+  "features.title": "Valinnaiset toiminnot",
+  "features.manage": "Asenna lisätoiminnot",
+  "features.missing": "Puuttuva osa: %1",
+  "thermal.check": "Tarkista tavoite"
 }

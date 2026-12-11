@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Perbarui pembantu kontrol suhu agar target dapat disimpan.",
   "settings.general": "Umum",
   "theme.label": "Tema",
-  "back": "Kembali"
+  "back": "Kembali",
+  "features.title": "Fitur opsional",
+  "features.manage": "Pasang fitur tambahan",
+  "features.missing": "Komponen belum tersedia: %1",
+  "thermal.check": "Periksa target"
 }

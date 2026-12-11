@@ -87,5 +87,9 @@
   "thermal.updateHelper": "حدّث مساعد التحكم في الحرارة لتمكين الحفظ.",
   "settings.general": "عام",
   "theme.label": "المظهر",
-  "back": "رجوع"
+  "back": "رجوع",
+  "features.title": "ميزات اختيارية",
+  "features.manage": "تثبيت الميزات الإضافية",
+  "features.missing": "مكوّن مفقود: %1",
+  "thermal.check": "تحقق من الهدف"
 }

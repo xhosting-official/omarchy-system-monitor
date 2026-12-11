@@ -87,5 +87,9 @@
   "thermal.updateHelper": "সংরক্ষণ চালু করতে তাপমাত্রা নিয়ন্ত্রণ সহায়ক হালনাগাদ করুন।",
   "settings.general": "সাধারণ",
   "theme.label": "থিম",
-  "back": "ফিরে যান"
+  "back": "ফিরে যান",
+  "features.title": "ঐচ্ছিক সুবিধা",
+  "features.manage": "অতিরিক্ত সুবিধা ইনস্টল করুন",
+  "features.missing": "অনুপস্থিত উপাদান: %1",
+  "thermal.check": "লক্ষ্য যাচাই করুন"
 }

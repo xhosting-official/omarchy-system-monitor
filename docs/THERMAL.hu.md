@@ -1,8 +1,8 @@
 # Választható CPU-hőfokcél
 
-[English](THERMAL.md)
+[English](THERMAL.md) · [Dokumentáció](README.hu.md) · [Főoldal](../README.hu.md)
 
-Az **1.4.1** verzió menthető, rendszergazdai jóváhagyáshoz kötött hőfokcélt ad. A szokásos rendszerfigyelő e segédprogram nélkül is működik. Nyisd meg a panel tetején a **Beállítások** nézetet, majd válaszd a **CPU °C** csoportot. Válassz értéket, majd kattints a **Mentés és alkalmazás** gombra.
+Az **1.5.0** verzió menthető, rendszergazdai jóváhagyáshoz kötött hőfokcélt ad. A szokásos rendszerfigyelő e segédprogram nélkül is működik. Nyisd meg a panel tetején a **Beállítások** nézetet, majd válaszd a **CPU °C** csoportot. Válassz értéket, majd kattints a **Mentés és alkalmazás** gombra.
 
 ## Támogatás és határok
 
@@ -16,7 +16,9 @@ A segédprogram nem állít órajelet, feszültséget, fogyasztási keretet, ven
 
 ## Telepítés Omarchy alatt
 
-Először végezd el a [szokásos telepítést](../README.hu.md#telepítés). Ezután a projekt könyvtárából:
+Az ajánlott út: **Beállítások → Általános → Extrák telepítése**, majd a CPU-hőfokcél kiválasztása; parancssorból `./install.sh --extras --features thermal`. Megtervezi a hiányzó csomagokat, és jóváhagyást kér. A külön SMU-modult csak sikertelen kiolvasás után ajánlja fel. A felületről indított terminál Enterre zárul.
+
+Kézi karbantartáshoz előbb végezd el a [szokásos telepítést](../README.hu.md#telepítés), majd a projekt könyvtárából:
 
 ```bash
 # Csak AMD-n:
@@ -40,7 +42,7 @@ Ez további kernelmodult telepít, saját karbantartási és bizalmi követelmé
 
 ## Alkalmazás, ellenőrzés és visszaállítás
 
-Válassz támogatott célt, majd nyomd meg a **Mentés és alkalmazás** gombot. A védett segédprogram a felülettől függetlenül is ellenőrzi az értéket és a felső határt. Az interaktív műveletekhez rendszergazdai jóváhagyás szükséges. A telepített indulási szolgáltatás a korábban jóváhagyott mentést külön jelszókérés nélkül alkalmazza. A sikerjelzés előtt egy második hardveres kiolvasásnak igazolnia kell az új célt. A **Keresés** frissíti az utoljára ellenőrzött értéket, a **Firmware-cél visszaállítása** pedig visszaállítja az induláskor rögzített értéket, és törli a mentett indulási célt.
+Válassz támogatott célt, majd nyomd meg a **Mentés és alkalmazás** gombot. A védett segédprogram a felülettől függetlenül is ellenőrzi az értéket és a felső határt. Az interaktív műveletekhez rendszergazdai jóváhagyás szükséges. A telepített indulási szolgáltatás a korábban jóváhagyott mentést külön jelszókérés nélkül alkalmazza. A sikerjelzés előtt egy második hardveres kiolvasásnak igazolnia kell az új célt. Az **Ellenőrzés** frissíti az utoljára ellenőrzött értéket, a **Firmware-cél visszaállítása** pedig visszaállítja az induláskor rögzített értéket, és törli a mentett indulási célt.
 
 A felirat szándékosan **Utoljára ellenőrzött cél**: a firmware, az alvásból visszatérés vagy más program később módosíthatja. A segédprogram nem írja folyamatosan felül a firmware döntéseit, és nem alkalmazza újra a célt ébredés után. A jóváhagyott választást elmenti a következő rendszerindításokhoz. A cél a hőkorlátozás kérése, nem garancia arra, hogy a tényleges hőmérséklet soha nem lépi túl. A ventilátor, a környezet és a hőtehetetlenség is számít.
 

@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Обновете помощника за температурата, за да включите запазването.",
   "settings.general": "Общи",
   "theme.label": "Тема",
-  "back": "Назад"
+  "back": "Назад",
+  "features.title": "Допълнителни функции",
+  "features.manage": "Инсталиране на добавки",
+  "features.missing": "Липсващ компонент: %1",
+  "thermal.check": "Провери целта"
 }

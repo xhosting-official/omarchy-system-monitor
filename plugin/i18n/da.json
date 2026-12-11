@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Opdater temperaturhjælperen for at kunne gemme målet.",
   "settings.general": "Generelt",
   "theme.label": "Tema",
-  "back": "Tilbage"
+  "back": "Tilbage",
+  "features.title": "Valgfrie funktioner",
+  "features.manage": "Installer tilvalg",
+  "features.missing": "Manglende komponent: %1",
+  "thermal.check": "Kontrollér mål"
 }

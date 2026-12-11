@@ -87,5 +87,9 @@
   "thermal.updateHelper": "请更新温度控制辅助程序，以启用保存功能。",
   "settings.general": "常规",
   "theme.label": "主题",
-  "back": "返回"
+  "back": "返回",
+  "features.title": "可选功能",
+  "features.manage": "安装扩展功能",
+  "features.missing": "缺少组件：%1",
+  "thermal.check": "检查目标"
 }

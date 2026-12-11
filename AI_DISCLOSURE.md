@@ -1,6 +1,6 @@
 # Created with ChatGPT
 
-[Magyar](AI_DISCLOSURE.hu.md)
+[Magyar](AI_DISCLOSURE.hu.md) · [Documentation](docs/README.md) · [Home](README.md)
 
 This project was developed with **ChatGPT and OpenAI Codex** at the repository owner's direction. Its source code, translation catalogs, documentation and tests contain AI-generated and AI-assisted content. The UI screenshots are captures of the actual local application component, not AI-generated illustrations.
 

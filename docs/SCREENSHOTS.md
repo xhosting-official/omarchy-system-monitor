@@ -1,8 +1,8 @@
 # Screenshots
 
-[Magyar](SCREENSHOTS.hu.md)
+[Magyar](SCREENSHOTS.hu.md) · [Documentation](README.md) · [Home](../README.md)
 
-Version **1.4.1**, captured on **11 December 2026** using real measurements from the [test machine](COMPATIBILITY.md). The real collector supplied 60 samples, about two minutes. All language/theme views use the same actual data snapshot and history for comparison; they are not generated illustrations or synthetic telemetry.
+Version **1.5.0**, captured on **11 December 2026** using real measurements from the [test machine](COMPATIBILITY.md). The real collector supplied 60 samples, about two minutes. All language/theme views use the same actual data snapshot and history for comparison; they are not generated illustrations or synthetic telemetry.
 
 The full QML panel was rendered offscreen at its normal 510-pixel content width, with scrollable content expanded into one image. The compact bar image is an Omarchy widget preview at 2× scale, fed the same real snapshot; it is not a crop of other desktop windows. The normal desktop popup has a bounded height and scrolls. Capturing these views did not change saved desktop language/theme preferences.
 

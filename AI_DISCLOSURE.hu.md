@@ -1,6 +1,6 @@
 # ChatGPT-vel készült
 
-[English](AI_DISCLOSURE.md)
+[English](AI_DISCLOSURE.md) · [Dokumentáció](docs/README.hu.md) · [Főoldal](README.hu.md)
 
 A projekt a tároló tulajdonosának irányításával, **ChatGPT és OpenAI Codex közreműködésével** készült. A forráskód, a fordítások, a dokumentáció és a tesztek MI által készített és MI-vel támogatott tartalmat tartalmaznak. A felületről készült képek a ténylegesen futó helyi alkalmazáskomponens képei, nem MI-vel rajzolt illusztrációk.
 

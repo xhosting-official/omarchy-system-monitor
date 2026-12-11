@@ -19,6 +19,7 @@ def fixtures():
         'version': 1,
         'platform': {'profile':'performance','driver':'amd-pstate-epp','governor':'performance','epp':'performance',
                      'recent_thermal_events':None,'thermal_installed':True,
+                     'capabilities':{'btop':True,'notifications':True,'smart':True,'thermal':True,'updates':True,'setup':True},
                      'thermal':{'status':'ready','current':80,'ceiling':95,'confirmed_at':0,'backend':'ryzenadj','persistence_supported':True,'saved_target':80}},
         'cpu': {'name':'Example 8-core CPU','usage':42,'temp':63,'ghz':3.7,'power':36,'core_power':24,
                 'power_source':'RAPL · Package','physical_cores':8,'threads':16,
@@ -57,10 +58,13 @@ def fixtures():
     states['language-menu']=copy.deepcopy(base)
     for name in ['updates-current','updates-error','updates-checking','updates-off']:
         states[name]=copy.deepcopy(base)
-    for name in ['settings-general','settings-updates','settings-bar','settings-alerts','settings-history','thermal-ready','thermal-missing','thermal-busy','thermal-error','thermal-update']:
+    for name in ['settings-general','settings-updates','settings-bar','settings-alerts','settings-history','thermal-ready','thermal-missing','thermal-busy','thermal-error','thermal-update','extras-missing-general','extras-missing-alerts','extras-missing-history','extras-missing-thermal','extras-missing-updates']:
         states[name]=copy.deepcopy(base)
     states['thermal-missing']['platform'].update(thermal_installed=False,thermal={'status':'unavailable'})
     states['thermal-update']['platform']['thermal']['persistence_supported']=False
+    for name in ['extras-missing-general','extras-missing-alerts','extras-missing-history','extras-missing-thermal','extras-missing-updates']:
+        states[name]['platform']['capabilities']={name:False for name in ('btop','notifications','smart','thermal','updates')}
+        states[name]['platform']['capabilities']['setup']=True
     return states
 
 
@@ -93,7 +97,7 @@ def main():
                                'updates-current','updates-error','updates-checking','updates-off']]
     cases += [{'language':code,'expected':code,'theme':theme,'scenario':scenario}
               for code in ['en','hu','ar','zh-CN'] for theme in ['system','light','dark']
-              for scenario in ['settings-updates','settings-bar','settings-alerts','settings-history','thermal-ready','thermal-missing','thermal-busy','thermal-error','thermal-update']]
+              for scenario in ['extras-missing-general','extras-missing-alerts','extras-missing-history','extras-missing-thermal','extras-missing-updates','settings-updates','settings-bar','settings-alerts','settings-history','thermal-ready','thermal-missing','thermal-busy','thermal-error','thermal-update']]
     cases += [{'language':'xx-YY','expected':'en','theme':'dark','scenario':'live'}]
     cases += [{'language':'system','system':code,'expected':expected,'theme':'dark','scenario':'live'}
               for code,expected in [('hu','hu'),('de','de'),('xx-YY','en')]]
@@ -187,8 +191,9 @@ ShellRoot {
         details.thermalResult = root.current.scenario === "thermal-error" ? "error" : ""
         var settings = findSettings(details)
         if (!settings) { console.log("MATRIX_ERROR no monitor settings");Qt.quit();return }
-        details.settingsOpen = /^(settings-|thermal-|updates-)/.test(root.current.scenario) || root.current.scenario === "language-menu"
-        settings.section = root.current.scenario.indexOf("thermal-") === 0 ? "thermal"
+        details.settingsOpen = /^(settings-|thermal-|updates-|extras-missing-)/.test(root.current.scenario) || root.current.scenario === "language-menu"
+        settings.section = root.current.scenario.indexOf("extras-missing-") === 0 ? root.current.scenario.replace("extras-missing-", "")
+            : root.current.scenario.indexOf("thermal-") === 0 ? "thermal"
             : root.current.scenario.indexOf("updates-") === 0 ? "updates"
             : root.current.scenario.indexOf("settings-") === 0 ? root.current.scenario.replace("settings-","") : "general"
         var updateState = root.current.scenario.replace("updates-", "")

@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Pro ukládání aktualizujte pomocníka pro řízení teploty.",
   "settings.general": "Obecné",
   "theme.label": "Motiv",
-  "back": "Zpět"
+  "back": "Zpět",
+  "features.title": "Volitelné funkce",
+  "features.manage": "Nainstalovat doplňky",
+  "features.missing": "Chybějící součást: %1",
+  "thermal.check": "Ověřit cíl"
 }

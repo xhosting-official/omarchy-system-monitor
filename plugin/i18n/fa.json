@@ -87,5 +87,9 @@
   "thermal.updateHelper": "برای فعال شدن ذخیره‌سازی، دستیار کنترل دما را به‌روز کنید.",
   "settings.general": "عمومی",
   "theme.label": "پوسته",
-  "back": "بازگشت"
+  "back": "بازگشت",
+  "features.title": "قابلیت‌های اختیاری",
+  "features.manage": "نصب امکانات بیشتر",
+  "features.missing": "جزء نصب‌نشده: %1",
+  "thermal.check": "بررسی مقدار هدف"
 }

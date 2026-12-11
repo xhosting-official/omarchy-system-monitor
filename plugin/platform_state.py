@@ -3,6 +3,7 @@
 import json
 import math
 import os
+import re
 from pathlib import Path
 import stat
 import subprocess
@@ -59,16 +60,56 @@ def helper_installed():
         return False
 
 
+def executable(name):
+    return os.access('/usr/bin/' + name, os.X_OK)
+
+
+def trusted_reader(name):
+    try:
+        info = Path('/usr/local/lib/omarchy-system-monitor/' + name + '-reader.py').lstat()
+        return stat.S_ISREG(info.st_mode) and info.st_uid == 0 and not info.st_mode & 0o022
+    except OSError:
+        return False
+
+
+def smart_available():
+    if not executable('smartctl'):
+        return False
+    try:
+        result = subprocess.run(['/usr/bin/smartctl', '--version'], capture_output=True, text=True, timeout=1, check=False)
+        version = re.search(r'\bsmartctl\s+(\d+)[.](\d+)', result.stdout)
+        return result.returncode == 0 and bool(version) and tuple(map(int, version.groups())) >= (7, 0)
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def capabilities():
+    plugin = Path(__file__).resolve().parent.parent
+    amd = 'AuthenticAMD' in read(PROC / 'cpuinfo')
+    try:
+        import ssl
+        https = ssl.create_default_context().cert_store_stats().get('x509_ca', 0) > 0
+    except (ImportError, OSError):
+        https = False
+    thermal_missing = ([] if executable('pkexec') else ['polkit']) + ([] if not amd or executable('ryzenadj') else ['ryzenadj'])
+    return {'thermal_missing': thermal_missing, 'btop': executable('btop'), 'notifications': executable('notify-send'),
+            'smart': trusted_reader('smart') and smart_available(),
+            'thermal': helper_installed() and not thermal_missing,
+            'updates': https, 'setup': os.access(plugin / 'install.sh', os.X_OK) and (plugin / 'tools/setup.py').is_file()}
+
+
 class PlatformState:
     def __init__(self):
         self.refreshed = -100
         self.profile = ''
+        self.capabilities = {}
         self.previous_events = None
         self.events_until = 0
 
     def sample(self, now):
         if now - self.refreshed >= 10:
             self.refreshed = now
+            self.capabilities = capabilities()
             try:
                 result = subprocess.run(['/usr/bin/powerprofilesctl', 'get'], capture_output=True,
                                         text=True, timeout=1, check=False)
@@ -95,4 +136,5 @@ class PlatformState:
         return {'profile': self.profile, 'driver': read(path / 'scaling_driver')[:48],
                 'governor': governor, 'epp': epp, 'thermal_events': events,
                 'recent_thermal_events': now < self.events_until if events is not None else None,
-                'thermal': thermal_state(), 'thermal_installed': helper_installed()}
+                'thermal': thermal_state(), 'thermal_installed': helper_installed(),
+                'capabilities': self.capabilities}

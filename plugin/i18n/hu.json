@@ -87,5 +87,9 @@
   "thermal.updateHelper": "A mentéshez frissítsd a választható hőfokvezérlő segédprogramot.",
   "settings.general": "Általános",
   "theme.label": "Téma",
-  "back": "Vissza"
+  "back": "Vissza",
+  "features.title": "Extra funkciók",
+  "features.manage": "Extrák telepítése",
+  "features.missing": "Hiányzó összetevő: %1",
+  "thermal.check": "Ellenőrzés"
 }

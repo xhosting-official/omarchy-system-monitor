@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Za shranjevanje posodobite pomočnika za upravljanje temperature.",
   "settings.general": "Splošno",
   "theme.label": "Tema",
-  "back": "Nazaj"
+  "back": "Nazaj",
+  "features.title": "Izbirne funkcije",
+  "features.manage": "Namesti dodatke",
+  "features.missing": "Manjkajoča komponenta: %1",
+  "thermal.check": "Preveri cilj"
 }

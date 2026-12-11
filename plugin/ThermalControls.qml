@@ -18,8 +18,11 @@ Column {
     readonly property var thermal: snapshot.platform ? snapshot.platform.thermal || {} : {}
     readonly property bool installed: !!snapshot.platform && snapshot.platform.thermal_installed === true
     readonly property bool persistenceSupported: thermal.persistence_supported === true
-    readonly property bool ready: thermal.status === "ready" && persistenceSupported
+    readonly property var capabilities: snapshot.platform ? snapshot.platform.capabilities || {} : {}
+    readonly property bool dependenciesReady: capabilities.thermal === true
+    readonly property bool ready: thermal.status === "ready" && persistenceSupported && dependenciesReady
     signal thermalRequested(string action, int target)
+    signal extrasRequested()
     spacing: Style.space(6)
     Labels { id: strings; preference: root.languageMode }
     component Label: PlainText { width: parent.width; color: root.foreground; wrapMode: Text.Wrap }
@@ -79,7 +82,8 @@ Column {
     }
     Label { text: strings.t("thermal.title"); font.bold: true }
     Label {
-        text: !root.installed ? strings.t("thermal.setup") : !root.persistenceSupported ? strings.t("thermal.updateHelper")
+        objectName: "thermalStatus"
+        text: !root.installed ? strings.t("thermal.setup") : !root.dependenciesReady ? strings.t("features.missing").arg((root.capabilities.thermal_missing || ["polkit"]).join(", ")) : !root.persistenceSupported ? strings.t("thermal.updateHelper")
             : root.thermal.status === "ready" ? strings.t("thermal.confirmed").arg(strings.formatNumber(root.thermal.current,0)) : strings.t("thermal.unsupported")
         font.pixelSize: Style.font.caption
     }
@@ -100,8 +104,9 @@ Column {
         width: parent.width; spacing: Style.space(5)
         Action { objectName: "thermalApply"; text: F.safeTooltip(strings.t("apply")); enabled: !root.thermalBusy && root.ready; onClicked: root.thermalRequested("set", root.pendingTarget >= 50 && root.pendingTarget <= root.thermal.ceiling ? root.pendingTarget : Math.floor(root.thermal.current / 5) * 5) }
         Action { text: F.safeTooltip(strings.t("restore")); enabled: !root.thermalBusy && root.ready; onClicked: root.thermalRequested("reset", 0) }
-        Action { text: F.safeTooltip(strings.t("updates.check")); enabled: !root.thermalBusy && root.installed; onClicked: root.thermalRequested("status", 0) }
+        Action { text: F.safeTooltip(strings.t("thermal.check")); enabled: !root.thermalBusy && root.installed && root.dependenciesReady; onClicked: root.thermalRequested("status", 0) }
     }
+    Action { visible: !root.ready && !root.thermalBusy; text: F.safeTooltip(strings.t("features.manage")); enabled: root.capabilities.setup === true; onClicked: root.extrasRequested() }
     Label { visible: root.ready && F.finite(root.thermal.saved_target); text: strings.t("thermal.saved").arg(strings.formatNumber(root.thermal.saved_target,0)); font.pixelSize: Style.font.caption }
     Label { text: strings.t("thermal.saveNotice"); opacity: 0.7; font.pixelSize: Style.font.caption }
     Label { text: strings.t("thermal.notice"); opacity: 0.7; font.pixelSize: Style.font.caption }

@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Ažurirajte pomoćnik za temperaturu kako biste omogućili spremanje.",
   "settings.general": "Općenito",
   "theme.label": "Tema",
-  "back": "Natrag"
+  "back": "Natrag",
+  "features.title": "Dodatne značajke",
+  "features.manage": "Instaliraj dodatke",
+  "features.missing": "Nedostaje komponenta: %1",
+  "thermal.check": "Provjeri cilj"
 }

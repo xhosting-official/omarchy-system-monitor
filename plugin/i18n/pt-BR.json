@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Atualize o assistente de temperatura para permitir salvar o alvo.",
   "settings.general": "Geral",
   "theme.label": "Tema",
-  "back": "Voltar"
+  "back": "Voltar",
+  "features.title": "Recursos opcionais",
+  "features.manage": "Instalar extras",
+  "features.missing": "Componente ausente: %1",
+  "thermal.check": "Verificar alvo"
 }

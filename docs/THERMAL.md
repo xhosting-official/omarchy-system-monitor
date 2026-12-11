@@ -1,8 +1,8 @@
 # Optional CPU temperature target
 
-[Magyar](THERMAL.hu.md)
+[Magyar](THERMAL.hu.md) · [Documentation](README.md) · [Home](../README.md)
 
-Version **1.4.1** provides a saved, administrator-authorized temperature target. The normal monitor remains usable without this helper. Open **Preferences** at the top of the panel, then choose **CPU °C**. Choose a value and press **Apply and save**.
+Version **1.5.0** provides a saved, administrator-authorized temperature target. The normal monitor remains usable without this helper. Open **Preferences** at the top of the panel, then choose **CPU °C**. Choose a value and press **Apply and save**.
 
 ## Supported paths and limits
 
@@ -16,7 +16,9 @@ The helper changes no clocks, voltages, power limits, fans, kernel security sett
 
 ## Install on Omarchy
 
-First complete the [normal installation](../README.md#install). Then, from the checkout:
+Use the guided extra installer: **Preferences → General → Install extras**, select the CPU target, or run `./install.sh --extras --features thermal`. It plans missing packages and requests approval. The separate SMU module is offered only after failed readback. The terminal stays open when launched from the GUI.
+
+For manual maintenance, first complete the [normal installation](../README.md#install), then use the following commands from the checkout:
 
 ```bash
 # AMD only:
@@ -40,7 +42,7 @@ This installs an additional kernel module with its own maintenance and trust req
 
 ## Apply, confirm and restore
 
-Choose a supported target and press **Apply and save**. The protected helper independently checks the target and ceiling even if the GUI is bypassed. Interactive operations require administrator authorization. The installed startup service applies the previously approved policy without an interactive password prompt. A second hardware read must confirm the new target before success is reported. **Check now** refreshes the last confirmed target; **Restore firmware target** restores the captured boot-time value and removes the saved startup target.
+Choose a supported target and press **Apply and save**. The protected helper independently checks the target and ceiling even if the GUI is bypassed. Interactive operations require administrator authorization. The installed startup service applies the previously approved policy without an interactive password prompt. A second hardware read must confirm the new target before success is reported. **Check target** refreshes the last confirmed target; **Restore firmware target** restores the captured boot-time value and removes the saved startup target.
 
 The readout deliberately says **Last confirmed target**: firmware, resume handling or another program can overwrite it later. The helper does not repeatedly fight firmware or reapply a target after suspend. The approved target is saved for subsequent system startups. A target is a throttling request, not a guarantee that actual temperature never overshoots it. Fan behavior, ambient conditions and thermal inertia remain relevant.
 

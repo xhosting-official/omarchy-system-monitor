@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Ενημερώστε τον βοηθό θερμοκρασίας για να ενεργοποιήσετε την αποθήκευση.",
   "settings.general": "Γενικά",
   "theme.label": "Θέμα",
-  "back": "Πίσω"
+  "back": "Πίσω",
+  "features.title": "Προαιρετικές λειτουργίες",
+  "features.manage": "Εγκατάσταση πρόσθετων",
+  "features.missing": "Λείπει στοιχείο: %1",
+  "thermal.check": "Έλεγχος στόχου"
 }

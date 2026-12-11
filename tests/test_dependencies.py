@@ -15,7 +15,8 @@ class DependencyTests(unittest.TestCase):
         root=Path(__file__).parents[1]
         with tempfile.TemporaryDirectory() as temporary:
             base=Path(temporary)
-            script=base/'install.sh';script.write_text((root/'install.sh').read_text())
+            (base/'tools').mkdir()
+            script=base/'tools/install-core.sh';script.write_text((root/'tools/install-core.sh').read_text())
             checker=base/'check-dependencies.sh';checker.write_text('#!/bin/bash\nexit 1\n');checker.chmod(0o755)
             env=os.environ.copy();env.update({'XDG_CONFIG_HOME':str(base/'config'),'XDG_STATE_HOME':str(base/'state')})
             result=subprocess.run(['bash',str(script),'--local'],env=env,capture_output=True)
@@ -58,6 +59,11 @@ class DependencyTests(unittest.TestCase):
         rows=self.check(component='power')
         self.assertNotIn('quickshell',{r['name'] for r in rows})
         self.assertIn('systemctl',{r['name'] for r in rows})
+
+    def test_package_hints_distinguish_aur_and_do_not_replace_gpu_drivers(self):
+        value={'name':'ryzenadj','package':'ryzenadj','version':None,'minimum':None}
+        self.assertEqual(m.install_hint(value),'omarchy pkg aur add ryzenadj')
+        self.assertEqual(m.install_hint(dict(value,name='nvidia-smi',package='nvidia-utils')),'')
 
     def test_version_parsing(self):
         self.assertEqual(m.parse_version('lsblk from util-linux 2.42.4'),(2,42,4))

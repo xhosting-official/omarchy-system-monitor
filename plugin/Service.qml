@@ -117,7 +117,10 @@ Item {
             root.snapshot = value
             root.lastUpdate = Date.now()
             root.rawHistory = History.append(root.rawHistory, F.historyPoint(value), root.lastUpdate)
-            var evaluated = Alerts.evaluate(value, root.preferences, root.lastUpdate, root.alertState)
+            var available = value.platform ? value.platform.capabilities || {} : {}
+            var effective = Object.assign({}, root.preferences, {alerts: root.preferences.alerts && available.notifications === true,
+                smartAlerts: root.preferences.smartAlerts && available.smart === true})
+            var evaluated = Alerts.evaluate(value, effective, root.lastUpdate, root.alertState)
             root.alertState = evaluated.state
             if (root.shell && !root.locked) root.noticeQueue = root.noticeQueue.concat(evaluated.notices).slice(-8)
         } catch (error) {
@@ -136,7 +139,7 @@ Item {
     }
 
     function sendNextNotice() {
-        if (!root.preferences.alerts) { if (root.noticeQueue.length) root.noticeQueue = []; return }
+        if (!root.preferences.alerts || !root.snapshot.platform || !root.snapshot.platform.capabilities || root.snapshot.platform.capabilities.notifications !== true) { if (root.noticeQueue.length) root.noticeQueue = []; return }
         if (root.locked || !root.shell || notification.running || !root.noticeQueue.length) return
         var item = root.noticeQueue[0]
         root.noticeQueue = root.noticeQueue.slice(1)
@@ -152,7 +155,7 @@ Item {
     function setThermal(action, target) {
         if (!root.shell || root.locked || root.thermalBusy || ["set", "reset", "status"].indexOf(action) === -1) return
         var thermal = root.snapshot.platform ? root.snapshot.platform.thermal || {} : {}
-        if (!root.snapshot.platform || !root.snapshot.platform.thermal_installed) return
+        if (!root.snapshot.platform || !root.snapshot.platform.thermal_installed || !root.snapshot.platform.capabilities || root.snapshot.platform.capabilities.thermal !== true) return
         if (action !== "status" && thermal.status !== "ready") return
         if (action !== "status" && thermal.persistence_supported !== true) return
         if (action === "set" && (!F.finite(thermal.ceiling) || !F.finite(target) || target % 5 || target < 50 || target > thermal.ceiling)) return

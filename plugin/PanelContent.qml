@@ -29,6 +29,7 @@ Column {
     readonly property var network: snapshot.network || ({interfaces: [], down: 0, up: 0})
     signal closeRequested()
     signal activityRequested()
+    signal extrasRequested()
     signal themeRequested(string mode)
     signal languageRequested(string code)
     signal updateRequested()
@@ -373,6 +374,7 @@ Column {
         onCheckUpdatesRequested: root.checkUpdatesRequested()
         onAutomaticUpdatesRequested: function(enabled) { root.automaticUpdatesRequested(enabled) }
         onActivityRequested: root.activityRequested()
+        onExtrasRequested: root.extrasRequested()
     }
     PanelSeparator { foreground: root.foreground }
     PanelLabel {

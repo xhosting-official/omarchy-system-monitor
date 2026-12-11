@@ -15,7 +15,7 @@ PACKAGES = {'python3':'python','git':'git','lsblk':'util-linux','quickshell':'qu
             'Qt':'qt6-base qt6-declarative','omarchy':'omarchy','jq':'jq',
             'hyprctl':'hyprland','btop':'btop','smartctl':'smartmontools',
             'systemctl':'systemd','nvidia-smi':'nvidia-utils','notify-send':'libnotify',
-            'powerprofilesctl':'power-profiles-daemon','pkexec':'polkit','ryzenadj':'ryzenadj (AUR)'}
+            'powerprofilesctl':'power-profiles-daemon','pkexec':'polkit','ryzenadj':'ryzenadj'}
 
 
 def parse_version(text):
@@ -86,6 +86,16 @@ def inspect(component='core', require_smartctl=False):
     return rows
 
 
+def install_hint(row):
+    if row['name']=='nvidia-smi':
+        return ''
+    if row['name']=='ryzenadj':
+        return 'omarchy pkg aur add ryzenadj'
+    if row['package']=='omarchy' or row['version'] and row['minimum'] and row['version']<row['minimum']:
+        return 'omarchy update'
+    return 'omarchy pkg add '+row['package']
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--component',choices=['core','update','smart','power','thermal'],default='core')
@@ -93,7 +103,9 @@ def main():
     parser.add_argument('--json',action='store_true')
     parser.add_argument('--language',choices=['hu','en'])
     args=parser.parse_args()
-    language=args.language or ('hu' if (os.environ.get('LC_ALL') or os.environ.get('LC_MESSAGES') or os.environ.get('LANG','')).lower().startswith('hu') else 'en')
+    try: preferred=(Path(os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')/'omarchy/language').read_text().strip()
+    except OSError: preferred=''
+    language=args.language or ('hu' if (preferred or os.environ.get('LC_ALL') or os.environ.get('LC_MESSAGES') or os.environ.get('LANG','')).lower().startswith('hu') else 'en')
     rows=inspect(args.component,args.require_smartctl)
     good=all(row['ok'] or not row['required'] for row in rows)
     if args.json: print(json.dumps({'ok':good,'checks':rows},ensure_ascii=False))
@@ -105,8 +117,9 @@ def main():
             minimum=(' ≥ '+'.'.join(map(str,row['minimum']))) if row['minimum'] else ''
             print(f'[{label}] {row["name"]} {detected}{minimum}')
             if not row['ok']:
-                print('  omarchy update' if row['version'] and row['minimum'] and row['version'] < row['minimum']
-                      else '  omarchy pkg add '+row['package'])
+                hint=install_hint(row)
+                if hint: print('  '+hint)
+                else: print('  Az NVIDIA-eszköznek a telepített driverhez kell illeszkednie; az Omarchy driverkezelését használd.' if language=='hu' else '  NVIDIA tools must match the installed driver; use Omarchy driver management.')
         print(('A kötelező összetevők rendelkezésre állnak.' if good else 'A kötelező összetevőket pótolni vagy frissíteni kell; a telepítés leállt.') if language=='hu' else ('Required dependencies are ready.' if good else 'Install/update the required dependencies before continuing.'))
         if any(not row['ok'] and not row['required'] for row in rows):
             print('A választható összetevők hiánya nem akadályozza a telepítést.' if language=='hu' else 'Missing optional dependencies do not block installation.')

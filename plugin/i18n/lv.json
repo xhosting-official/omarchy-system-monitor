@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Lai saglabātu mērķi, atjauniniet temperatūras vadības palīgu.",
   "settings.general": "Vispārīgi",
   "theme.label": "Motīvs",
-  "back": "Atpakaļ"
+  "back": "Atpakaļ",
+  "features.title": "Papildfunkcijas",
+  "features.manage": "Instalēt papildiespējas",
+  "features.missing": "Trūkst komponenta: %1",
+  "thermal.check": "Pārbaudīt mērķi"
 }

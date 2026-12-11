@@ -1,6 +1,6 @@
 # Biztonság
 
-[English](SECURITY.md)
+[English](SECURITY.md) · [Dokumentáció](docs/README.hu.md) · [Főoldal](README.hu.md)
 
 ## Választható hőfokvezérlő
 
@@ -30,3 +30,11 @@ A segédszolgáltatások unitfájljainak változása után a telepített másola
 Belépési adatot és privát diagnosztikát ne tegyél nyilvános hibajegybe. Feltételezett sérülékenységet a tároló [privát sérülékenység-bejelentő felületén](https://github.com/xhosting-official/omarchy-system-monitor/security/advisories/new) jelezz.
 
 Az 1.4.0 a jóváhagyott célt root tulajdonú, `0600` jogosultságú `/etc/omarchy-system-monitor/thermal.json` fájlban tartja. Az indulási szolgáltatás ezt csak olvassa; írni a jóváhagyott interaktív művelet tud, sikeres hardveres visszaolvasás után, teljes fájlcserével és szinkronizálással. Új indulásnál a hardverazonosság, a gyári és aktuális firmware-plafon újraellenőrzött. Az alacsonyabb új határ nyer; hibás vagy más hardverhez tartozó beállítás nem okoz automatikus írást. A visszaállítás a mentett kérést is törli.
+
+## Telepítő és utólagos extrák
+
+Az 1.5.0 varázsló előbb tervet és jóváhagyást kér. A hivatalos csomagnevek rögzített listából származnak; az extrák neve és az AUR-csomagok is rögzítettek. A futó kernel fejlécneve a helyi pkgbase fájlból, szigorú névellenőrzéssel származik, a verzióilleszkedés telepítés után ellenőrzött. Az SMU külön választás; GPU-drivert, profilkezelőt vagy teljes rendszerfrissítést nem indít automatikusan. A --yes az alaptelepítés és a név szerint kijelölt extrák jóváhagyása, nem általános extrakijelölés.
+
+A telepítő a megbízhatónak választott munkapéldány rögzített segédtelepítőit indítja sudo alatt, kifejezett extraválasztás után. Ez egyszeri rendszergazdai bizalmi döntés a forráskód és az esetleges AUR-összeállítás iránt; nem teszi a Git-kódot megbízhatóvá pusztán a jóváhagyó kérdés. Háttérben nem cserél védett segédet, és nem telepít jelszó nélküli szabályt. A hibás lépéseket jelzi; már hozzáadott csomagokat nem távolít el automatikusan.
+
+A futás közbeni elérhetőség-jelzések a felület használhatóságát segítik. A hőfokhatár és rendszergazdai jóváhagyás ellenőrzése továbbra is a védett segéd saját feladata; egy grafikus tiltás nem biztonsági határ.

@@ -51,3 +51,40 @@ class PlatformTests(unittest.TestCase):
                     path.write_text(json.dumps(dict(valid,**change)))
                     self.assertEqual(m.thermal_state()['status'],'unavailable')
                     self.assertTrue(m.thermal_state()['persistence_supported'])
+
+
+class CapabilityTests(unittest.TestCase):
+    def test_commands_and_privileged_reader_are_required_for_extras(self):
+        with tempfile.TemporaryDirectory() as name,patch.object(m,'PROC',Path(name)), \
+             patch.object(m,'helper_installed',return_value=True),patch.object(m,'trusted_reader',return_value=True), \
+             patch.object(m,'executable',side_effect=lambda name:name=='pkexec'):
+            (Path(name)/'cpuinfo').write_text('vendor_id : AuthenticAMD\n')
+            value=m.capabilities()
+            self.assertFalse(value['btop']);self.assertFalse(value['notifications']);self.assertFalse(value['smart']);self.assertFalse(value['thermal'])
+            self.assertEqual(value['thermal_missing'],['ryzenadj'])
+        with patch.object(m,'helper_installed',return_value=False),patch.object(m,'trusted_reader',return_value=False),patch.object(m,'executable',return_value=True):
+            value=m.capabilities()
+            self.assertFalse(value['smart']);self.assertFalse(value['thermal'])
+            self.assertTrue(value['btop']);self.assertTrue(value['notifications'])
+
+    def test_unsafe_reader_file_does_not_enable_smart_controls(self):
+        for mode,uid in [(stat.S_IFREG|0o666,0),(stat.S_IFREG|0o644,1000),(stat.S_IFLNK|0o777,0)]:
+            with patch.object(Path,'lstat',return_value=SimpleNamespace(st_mode=mode,st_uid=uid)):
+                self.assertFalse(m.trusted_reader('smart'))
+
+    def test_capabilities_are_refreshed_after_late_installation(self):
+        with tempfile.TemporaryDirectory() as name,patch.object(m,'SYS',Path(name)), \
+             patch.object(m,'capabilities',side_effect=[{'notifications':False},{'notifications':True}]) as detect, \
+             patch.object(m,'thermal_state',return_value={}),patch.object(m,'helper_installed',return_value=False), \
+             patch.object(m.subprocess,'run',return_value=SimpleNamespace(stdout='',returncode=1)):
+            reader=m.PlatformState()
+            self.assertFalse(reader.sample(100)['capabilities']['notifications'])
+            self.assertFalse(reader.sample(105)['capabilities']['notifications'])
+            self.assertTrue(reader.sample(110)['capabilities']['notifications'])
+            self.assertEqual(detect.call_count,2)
+
+    def test_old_smartctl_does_not_enable_smart_controls(self):
+        with patch.object(m,'executable',return_value=True):
+            for version,expected in [('6.6',False),('7.0',True),('7.5',True),('unknown',False)]:
+                with patch.object(m.subprocess,'run',return_value=SimpleNamespace(stdout='smartctl '+version,returncode=0)):
+                    self.assertEqual(m.smart_available(),expected)

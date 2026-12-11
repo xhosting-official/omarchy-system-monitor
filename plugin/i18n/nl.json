@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Werk de temperatuurhulp bij om doelen te kunnen opslaan.",
   "settings.general": "Algemeen",
   "theme.label": "Thema",
-  "back": "Terug"
+  "back": "Terug",
+  "features.title": "Optionele functies",
+  "features.manage": "Extra functies installeren",
+  "features.missing": "Ontbrekend onderdeel: %1",
+  "thermal.check": "Doelwaarde controleren"
 }

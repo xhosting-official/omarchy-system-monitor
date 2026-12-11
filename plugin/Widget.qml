@@ -83,7 +83,7 @@ BarWidget {
                 + (root.updateStatus.available ? "  ↑ v" + root.updateStatus.latest : "")
         tooltipText: F.safeTooltip(strings.t("tooltip") + (root.updateStatus.available ? "\n" + strings.t("updates.available").arg(root.updateStatus.latest) : ""))
         onPressed: function(mouseButton) {
-            if (mouseButton === Qt.RightButton && root.bar) {
+            if (mouseButton === Qt.RightButton && root.bar && root.snapshot.platform && root.snapshot.platform.capabilities && root.snapshot.platform.capabilities.btop === true) {
                 root.close()
                 root.bar.run("omarchy-launch-or-focus-tui btop")
             } else root.popupOpen = !root.popupOpen
@@ -151,7 +151,13 @@ BarWidget {
                 }
                 onThemeRequested: function(mode) { root.chooseTheme(mode) }
                 onCloseRequested: root.close()
+                onExtrasRequested: {
+                    if (!root.snapshot.platform || !root.snapshot.platform.capabilities || root.snapshot.platform.capabilities.setup !== true) return
+                    root.close()
+                    if (root.bar) root.bar.run("omarchy-launch-terminal -- /usr/bin/bash \"$HOME/.config/omarchy/plugins/xhosting.system-monitor/install.sh\" --extras --keep-open --language " + (strings.language === "hu" ? "hu" : "en"))
+                }
                 onActivityRequested: {
+                    if (!root.snapshot.platform || !root.snapshot.platform.capabilities || root.snapshot.platform.capabilities.btop !== true) return
                     root.close()
                     if (root.bar) root.bar.run("omarchy-launch-or-focus-tui btop")
                 }

@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Mettez à jour l’assistant de température pour activer l’enregistrement.",
   "settings.general": "Général",
   "theme.label": "Thème",
-  "back": "Retour"
+  "back": "Retour",
+  "features.title": "Fonctions facultatives",
+  "features.manage": "Installer des options",
+  "features.missing": "Composant manquant : %1",
+  "thermal.check": "Vérifier la cible"
 }

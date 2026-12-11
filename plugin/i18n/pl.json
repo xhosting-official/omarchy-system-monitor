@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Zaktualizuj pomocnika temperatury, aby włączyć zapisywanie.",
   "settings.general": "Ogólne",
   "theme.label": "Motyw",
-  "back": "Wstecz"
+  "back": "Wstecz",
+  "features.title": "Funkcje opcjonalne",
+  "features.manage": "Zainstaluj dodatki",
+  "features.missing": "Brakujący składnik: %1",
+  "thermal.check": "Sprawdź wartość docelową"
 }

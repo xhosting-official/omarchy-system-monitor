@@ -1,14 +1,14 @@
 # Ellenőrzés
 
-[English](TESTING.md)
+[English](TESTING.md) · [Dokumentáció](README.hu.md) · [Főoldal](../README.hu.md)
 
-**1.4.1** verzió, ellenőrizve **2026. december 11-én**. A korábbi asztali és képi ellenőrzések időpontját külön jelöljük. A pontos asztali és hardverkörnyezetet a [kompatibilitási leírás](COMPATIBILITY.hu.md) tartalmazza.
+**1.5.0** verzió, ellenőrizve **2026. december 11-én**. A korábbi asztali és képi ellenőrzések időpontját külön jelöljük. A pontos asztali és hardverkörnyezetet a [kompatibilitási leírás](COMPATIBILITY.hu.md) tartalmazza.
 
 | Ellenőrzés | Eredmény és hatókör |
 | --- | --- |
-| Python regressziós tesztek | 89 teszt: fizikai CPU-topológia/SMT, az összterhelés és a magonkénti CPU-idő összevetése, órajelforrások sorrendje és Hz-re váltása, számlálók nullázódása, RAPL-számítás és átfordulás, fájlrendszerek foglaltsága, alvó és vegyes állapotú NVIDIA-eszközök, Intel/általános DRM-tesztadatok, fordítások, manifestek, frissítési/újraindítási döntések és a dokumentációellenőrző tesztjei |
+| Python regressziós tesztek | 128 teszt: fizikai CPU-topológia/SMT, az összterhelés és a magonkénti CPU-idő összevetése, órajelforrások sorrendje és Hz-re váltása, számlálók nullázódása, RAPL-számítás és átfordulás, fájlrendszerek foglaltsága, alvó és vegyes állapotú NVIDIA-eszközök, Intel/általános DRM-tesztadatok, fordítások, manifestek, frissítési/újraindítási döntések és a dokumentációellenőrző tesztjei |
 | JavaScript-ellenőrzések | Sikeres formázási, órajelegység-, szöveges buboréksúgó-, GPU-előzmény-, nyelvfelismerési és angol tartaléknyelvi ellenőrzések |
-| Teljes vizuális mátrix | 490 kirajzolt eset: 41 nyelv × főnézet/általános beállítások × rendszer/világos/sötét téma; a többi beállítás és a hőfokvezérlés 108 további állapota; továbbá betöltés, hiányzó mérés, alvó GPU, offline hálózat, elavult adat és nyelvmenü, valamint frissítési állapotok angolul, magyarul, arabul és egyszerűsített kínaiul; ismeretlen nyelv és élő automatikus nyelvváltás |
+| Teljes vizuális mátrix | 550 kirajzolt eset: 41 nyelv × főnézet/általános beállítások × rendszer/világos/sötét téma; a többi beállítás, hőfokvezérlés és hiányzó extra 168 további állapota; továbbá betöltés, hiányzó mérés, alvó GPU, offline hálózat, elavult adat és nyelvmenü, valamint frissítési állapotok angolul, magyarul, arabul és egyszerűsített kínaiul; ismeretlen nyelv és élő automatikus nyelvváltás |
 | Natív integráció | Gyökérmanifest ellenőrzése; Omarchy-sávelőnézet; natív panel megnyitása/becsukása; meglévő nyelv- és témabeállítások; közös adatgyűjtő a hárommonitoros asztalon |
 | Git-alapú telepítés/frissítés | Natív Git-klónozás és manifestellenőrzés sikeres; a meglévő nyelv- és témabeállítások megmaradtak; a telepített munkapéldány tiszta; a natív frissítő naprakész állapotot kezelő ága sikeres; a saját post-update hook telepítve |
 | Valós mérések | 8 fizikai mag / 16 szál; kb. 419 MHz–5,14 GHz jelentett hardverhatár; nyolc mag aktuális órajele; RAPL-csomag- és magfogyasztás; NVIDIA-/AMD-adatok; NVMe, USB HDD és további kernelhőmérők |
@@ -19,7 +19,7 @@ A CPU-terhelés számítását **2026. december 8-án** ismét ellenőriztük a 
 
 A valódi panelképen kiderült, hogy a bővítmény-újratöltés mellett a forrásfájlok és a Python-adatgyűjtő már frissek voltak, a beágyazott QML-nézet mégis a régi lefordított komponensből futott. A teljes, natív `omarchy restart shell` helyreállította a tényleges panelt; az 1.1.1 frissítő módosult commit után ezt automatikusan elvégzi. A képernyőn látható panelt előtte és utána is ellenőriztük.
 
-A vizuális mátrix a fejlesztés közben többször lefutott. A végső jelentésben `complete: true`, `rendered: 490` és üres `errors` lista szükséges. A mesterséges tesztadatok a hiányzó és eltérő illesztőprogramú állapotokat vizsgálják; nem helyettesítik minden hardvermodell fizikai kipróbálását. Az automatikus kirajzolás az összes fordítás anyanyelvi ellenőrzését sem pótolja. A magyar és angol képeket egyenként, a jobbról balra írt, kínai és hosszabb feliratú változatokat reprezentatív mintákon ellenőrizzük.
+A vizuális mátrix a fejlesztés közben többször lefutott. A végső jelentésben `complete: true`, `rendered: 550` és üres `errors` lista szükséges. A mesterséges tesztadatok a hiányzó és eltérő illesztőprogramú állapotokat vizsgálják; nem helyettesítik minden hardvermodell fizikai kipróbálását. Az automatikus kirajzolás az összes fordítás anyanyelvi ellenőrzését sem pótolja. A magyar és angol képeket egyenként, a jobbról balra írt, kínai és hosszabb feliratú változatokat reprezentatív mintákon ellenőrizzük.
 
 Az ellenőrzések az alábbi parancsokkal ismételhetők meg:
 
@@ -40,7 +40,7 @@ omarchy plugin validate .
 omarchy agent look plugin .
 ```
 
-A vizuális eszköz a választott könyvtárba menti a jelentést és a képeket, elkülönített futási könyvtárat használva; az asztal nyelvét és témáját nem módosítja. A `--quick` kapcsoló négy jellemző nyelvvel 268 esetet futtat. A valós NVIDIA-méréshez a gép GPU-eszközeihez is hozzá kell férni; korlátozott futtatási környezetben félrevezető illesztőprogram-hiba jelenhet meg.
+A vizuális eszköz a választott könyvtárba menti a jelentést és a képeket, elkülönített futási könyvtárat használva; az asztal nyelvét és témáját nem módosítja. A `--quick` kapcsoló négy jellemző nyelvvel 328 esetet futtat. A valós NVIDIA-méréshez a gép GPU-eszközeihez is hozzá kell férni; korlátozott futtatási környezetben félrevezető illesztőprogram-hiba jelenhet meg.
 
 A tiszta nyilvános kiadási exportban a `python3 tests/privacy_audit.py --git-history` parancsot is futtasd le. Az eredeti privát fejlesztői Git-előzmény szándékosan kimarad az exportból.
 
@@ -60,7 +60,7 @@ A [Project checks ellenőrzési folyamat](https://github.com/xhosting-official/o
 
 Minden feladat a GitHub Ubuntu 24.04 gépein fut, csak olvasási jogosultsággal, a hivatalos összetevők teljes commitazonosítóhoz rögzített változatával. A letöltéshez használt hitelesítést nem őrzi meg. A folyamat nem használ tárolóban beállított titkokat, nem telepíti az alkalmazást vagy a rendszerszintű olvasókat, és nem tesz közzé kiadást, illetve nem frissíti a felhasználó asztalát. A telepítési és frissítési tesztek ideiglenes könyvtárakban dolgoznak. A későbbi automatikus futások nem fogyasztják a Codex üzenetkeretét; a GitHub saját futtatási korlátai érvényesek rájuk.
 
-A 490 esetes QML-képi próba, a natív szolgáltatástesztek, az asztali működés és a valós hardveradatok külön, Omarchy gépen ellenőrizhetők. A sikeres GitHub-futás a felsorolt automatikus vizsgálatok eredményét igazolja az adott commitra; nem jelent minden hardverre szóló tanúsítást, független biztonsági auditot vagy kötelező összeolvasztási/kiadási feltételt. A kiadások digitális aláírása külön későbbi feladat marad.
+A 550 esetes QML-képi próba, a natív szolgáltatástesztek, az asztali működés és a valós hardveradatok külön, Omarchy gépen ellenőrizhetők. A sikeres GitHub-futás a felsorolt automatikus vizsgálatok eredményét igazolja az adott commitra; nem jelent minden hardverre szóló tanúsítást, független biztonsági auditot vagy kötelező összeolvasztási/kiadási feltételt. A kiadások digitális aláírása külön későbbi feladat marad.
 
 ### Függőségek és verziókeresés ellenőrzése
 
@@ -81,3 +81,7 @@ A `python3 tests/controls_state.py` valódi QML-szolgáltatással ellenőrzi az 
 A képi mátrix 343 nézetet készített hibamentesen. A beállítások sáv-, értesítési, előzmény- és hőfoklapja, a hiányzó segédprogram, a jóváhagyásra váró és hibás állapot angolul, magyarul, arabul és egyszerűsített kínaiul, mindhárom témával szerepel. A hőfokcél valódi próbájának környezetét és sikeres 100 → 95 → 100 °C eredményét a [hőfokszabályzás](THERMAL.hu.md) tartalmazza. Az új segéd és a friss SMART-olvasó telepített root tulajdonát, jogosultságait és a forrással való egyezését is ellenőriztük.
 
 Az 1.4.0 kilenc további egységtesztje a tartós állapotot, új rendszerindítást, alacsonyabb új plafont, sérült mentést, sikertelen visszaellenőrzést és visszaállítást fedi le. A JavaScript-próba kis mérési késésekkel reprodukálja a szaggatott görbéket, és ellenőrzi a folytonosságot, illetve a valódi hézagok megőrzését. A `python3 tests/thermal_controls.py` a főnézet és a beállítások elkülönítését, a hat csoportot, a nyelv-, téma-, frissítési és hőfokjelzések továbbítását, a visszalépést és a régi segédprogram tiltását ellenőrzi, jogosultsági művelet nélkül.
+
+### Az 1.5.0 telepítési és elérhetőségi próbái
+
+A varázsló próbái rögzített parancsfuttatóval és ideiglenes fájlokkal ellenőrzik a jóváhagyást, az elutasítást, a hiányzó és túl régi csomagokat, az AUR-/SMU-határt, az utólagos módot és a megőrzött beállításokat. A tesztek nem telepítenek csomagot vagy kernelmodult a CI gépére. A natív felületpróba hiányzó függőségekkel indul, majd ugyanabban a példányban visszakapja őket, és ellenőrzi a tiltás/feloldás működését. A valódi laptopon a meglévő segédek egyezését, az elutasított tervet, az alaptelepítés ismétlését és az utólagos módot is ellenőrizzük; a már telepített csomagok miatt itt nem állítunk külön friss rendszeres csomagtelepítési tesztet.

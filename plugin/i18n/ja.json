@@ -87,5 +87,9 @@
   "thermal.updateHelper": "保存機能を使うには温度制御ヘルパーを更新してください。",
   "settings.general": "一般",
   "theme.label": "テーマ",
-  "back": "戻る"
+  "back": "戻る",
+  "features.title": "追加機能",
+  "features.manage": "追加機能をインストール",
+  "features.missing": "必要なコンポーネントがありません: %1",
+  "thermal.check": "目標値を確認"
 }

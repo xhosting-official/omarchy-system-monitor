@@ -1,61 +1,65 @@
 #!/usr/bin/env bash
+# Interactive entry point. Keep the Python bootstrap usable before Python exists.
 set -euo pipefail
-
 source_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy"
-plugin_dir="$config_dir/plugins/xhosting.system-monitor"
-repository='https://github.com/xhosting-official/omarchy-system-monitor.git'
-mode="${1:-managed}"
-[[ $mode == managed || $mode == --local ]] || { echo 'Usage: ./install.sh [--local]' >&2; exit 2; }
-"$source_dir/check-dependencies.sh" --component core
-omarchy plugin validate "$source_dir"
-
-backup_dir="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy-system-monitor/backups/$(date +%Y%m%d-%H%M%S)-$$"
-mkdir -p "$backup_dir" "$(dirname -- "$plugin_dir")"
-if [[ -f $config_dir/shell.json ]]; then cp -a -- "$config_dir/shell.json" "$backup_dir/shell.json"; fi
-
-if [[ $mode == --local ]]; then
-  if [[ -d $plugin_dir/.git ]]; then
-    echo 'Use a separate checkout for development; the installed plugin is Git-managed.' >&2
-    exit 1
+language="${LC_ALL:-${LC_MESSAGES:-${LANG:-en}}}"
+language_file="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/language"
+if [[ -r $language_file ]]; then IFS= read -r language < "$language_file" || true; fi
+approved=false
+dry_run=false
+help=false
+keep_open=false
+args=("$@")
+for ((i=0;i<${#args[@]};i++)); do
+  case "${args[i]}" in
+    --language) ((i+=1)); language="${args[i]:-en}" ;;
+    --language=*) language="${args[i]#*=}" ;;
+    --yes|-y) approved=true ;;
+    --dry-run) dry_run=true ;;
+    --help|-h) help=true ;;
+    --keep-open) keep_open=true ;;
+  esac
+done
+case "${language,,}" in hu|hu_*|hu-*) language=hu ;; *) language=en ;; esac
+say() { if [[ $language == hu ]]; then printf '%s\n' "$1"; else printf '%s\n' "$2"; fi; }
+finish() {
+  local result=$?
+  if [[ $keep_open == true && -t 0 && -t 1 ]]; then
+    say 'A bezáráshoz nyomj Entert.' 'Press Enter to close.'
+    IFS= read -r answer || true
   fi
-  if [[ -d $plugin_dir ]]; then cp -a -- "$plugin_dir" "$backup_dir/plugin"; fi
-  mkdir -p "$plugin_dir/plugin/i18n"
-  install -m 0644 -- "$source_dir/manifest.json" "$plugin_dir/manifest.json"
-  for file in "$source_dir"/plugin/*.qml "$source_dir"/plugin/*.js "$source_dir"/plugin/*.py "$source_dir"/plugin/*.json; do
-    install -m 0644 -- "$file" "$plugin_dir/plugin/"
-  done
-  install -m 0644 -- "$source_dir"/plugin/i18n/*.json "$plugin_dir/plugin/i18n/"
-  omarchy plugin validate "$plugin_dir"
-  omarchy-shell shell reloadPlugins
-else
-  if [[ $config_dir != "$HOME/.config/omarchy" ]]; then
-    echo "Omarchy's Git-plugin installer currently requires the default ~/.config location." >&2
-    exit 1
-  fi
-  if [[ -d $plugin_dir/.git ]]; then
-    remote=$(git -C "$plugin_dir" remote get-url origin)
-    [[ $remote == "$repository" || $remote == "${repository%.git}" || $remote == git@github.com:xhosting-official/omarchy-system-monitor.git ]] || {
-      echo 'The installed plugin has a different origin; refusing to replace it.' >&2; exit 1;
-    }
-    omarchy plugin update xhosting.system-monitor --yes
-  else
-    moved=false
-    if [[ -d $plugin_dir ]]; then mv -- "$plugin_dir" "$backup_dir/plugin"; moved=true; fi
-    rollback() {
-      if [[ $moved == true ]]; then
-        if [[ -d $plugin_dir ]]; then mv -- "$plugin_dir" "$backup_dir/failed-install"; fi
-        mv -- "$backup_dir/plugin" "$plugin_dir"
-        omarchy-shell shell reloadPlugins >/dev/null || true
-      fi
-    }
-    trap rollback ERR
-    omarchy plugin add "$repository" --enable --yes
-    trap - ERR
-  fi
-  omarchy hook install post-update "$plugin_dir/hooks/80-omarchy-system-monitor-update"
+  return "$result"
+}
+if [[ $keep_open == true ]]; then trap finish EXIT; fi
+if (( EUID == 0 )) && [[ $dry_run != true && $help != true ]]; then
+  say 'A telepítőt a szokásos asztali felhasználódként futtasd, sudo nélkül.' 'Run setup as your normal desktop user, without sudo.' >&2
+  exit 1
 fi
-
-omarchy bar put xhosting.system-monitor --section right --index 0
-omarchy restart shell
-printf 'Installed xhosting.system-monitor\nBackup: %s\n' "$backup_dir"
+if ! command -v python3 >/dev/null; then
+  if [[ $help == true ]]; then
+    say 'Telepítés: ./install.sh [--extras] [--features smart,power,thermal,btop,notifications] [--with-smu] [--yes] [--dry-run] [--language hu|en]' 'Usage: ./install.sh [--extras] [--features smart,power,thermal,btop,notifications] [--with-smu] [--yes] [--dry-run] [--language hu|en]'
+    exit 0
+  fi
+  say 'Az induláshoz hiányzik a Python. Szükséges csomag: python.' 'Python is required to start setup. Missing package: python.'
+  if [[ $dry_run == true ]]; then
+    say 'Tervezett parancs: omarchy pkg add python. Próbaüzem: nem történt telepítés.' 'Planned command: omarchy pkg add python. Dry run: nothing was installed.'
+    exit 0
+  fi
+  command -v omarchy >/dev/null || { say 'Támogatott Omarchy rendszer szükséges.' 'A supported Omarchy installation is required.' >&2; exit 1; }
+  if [[ $approved != true ]]; then
+    [[ -t 0 && -t 1 ]] || { say 'Interaktív terminál szükséges, vagy kifejezett jóváhagyás a --yes kapcsolóval.' 'Use an interactive terminal or explicitly approve with --yes.' >&2; exit 2; }
+    say 'Telepítsem a Python csomagot az Omarchy csomagkezelőjével? [i/N]' 'Install Python through the Omarchy package manager? [y/N]'
+    IFS= read -r answer || exit 130
+    case "${answer,,}" in i|igen|y|yes) ;; *) say 'Telepítés megszakítva.' 'Installation cancelled.'; exit 130 ;; esac
+  fi
+  omarchy pkg add python
+fi
+if ! python3 -c 'import sys; sys.exit(sys.version_info < (3,10))'; then
+  say 'Legalább Python 3.10 szükséges. Frissítsd az Omarchy rendszert: omarchy update' 'Python 3.10 or newer is required. Update Omarchy first: omarchy update' >&2
+  exit 1
+fi
+if [[ $keep_open == true ]]; then
+  python3 -B "$source_dir/tools/setup.py" "$@"
+else
+  exec python3 -B "$source_dir/tools/setup.py" "$@"
+fi

@@ -87,5 +87,9 @@
   "thermal.updateHelper": "محفوظ کرنے کی سہولت کے لیے حرارت کنٹرول معاون کو اپ ڈیٹ کریں۔",
   "settings.general": "عمومی",
   "theme.label": "تھیم",
-  "back": "واپس"
+  "back": "واپس",
+  "features.title": "اختیاری خصوصیات",
+  "features.manage": "اضافی خصوصیات نصب کریں",
+  "features.missing": "مطلوبہ جزو موجود نہیں: %1",
+  "thermal.check": "ہدف جانچیں"
 }

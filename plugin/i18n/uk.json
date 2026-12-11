@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Оновіть помічник керування температурою, щоб увімкнути збереження.",
   "settings.general": "Загальні",
   "theme.label": "Тема",
-  "back": "Назад"
+  "back": "Назад",
+  "features.title": "Додаткові функції",
+  "features.manage": "Установити доповнення",
+  "features.missing": "Відсутній компонент: %1",
+  "thermal.check": "Перевірити ціль"
 }

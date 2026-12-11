@@ -1,6 +1,6 @@
 # Nyelvek
 
-[English](LANGUAGES.md)
+[English](LANGUAGES.md) · [Dokumentáció](README.hu.md) · [Főoldal](../README.hu.md)
 
 A bővítmény 41 teljes, saját JSON-fordítási fájlt tartalmaz. Lefedi az [EU mind a 24 hivatalos nyelvét](https://european-union.europa.eu/principles-countries-history/languages_en), továbbá a luxemburgit, az oroszt, az egyszerűsített és hagyományos kínait, valamint további elterjedt nyelveket. A feliratokat kizárólag ezekből a fájlokból tölti be; Linux- és Omarchy-fordításokat nem használ.
 
@@ -61,3 +61,5 @@ omarchy bar set xhosting.system-monitor language system
 | `uk` | Українська | ukrán |  |
 | `ur` | اردو | urdu |  |
 | `vi` | Tiếng Việt | vietnámi |  |
+
+A telepítővarázslónak és a függőségi jelentésnek saját magyar/angol szövege van. A grafikus extratelepítő magyar felületnél magyarul, egyébként angolul indul. Ettől a grafikus alkalmazás választott nyelve nem változik.

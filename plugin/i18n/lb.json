@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Aktualiséier den Temperaturhëllefsprogramm, fir d’Zil ze späicheren.",
   "settings.general": "Allgemeng",
   "theme.label": "Thema",
-  "back": "Zréck"
+  "back": "Zréck",
+  "features.title": "Optional Funktiounen",
+  "features.manage": "Extras installéieren",
+  "features.missing": "Feelend Komponent: %1",
+  "thermal.check": "Zil iwwerpréiwen"
 }

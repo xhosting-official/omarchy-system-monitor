@@ -1,6 +1,6 @@
 # Kompatibilitás
 
-[English](COMPATIBILITY.md)
+[English](COMPATIBILITY.md) · [Dokumentáció](README.hu.md) · [Főoldal](../README.hu.md)
 
 ## Célkörnyezet
 
@@ -37,3 +37,7 @@ A felsorolt 7840HS gépen az opcionális Ryzen-vezérlő valódi próbája Ryzen
 ## Az 1.4.0 ellenőrzése
 
 Ugyanezen a Ryzen gépen a mentett 95 °C-os célt a valódi indulási szolgáltatás is alkalmazta, majd a próba visszaállította a korábbi 100 °C-os célt és mentési állapotot. A teljes gép újraindítása nem része ennek a próbának. Az új rendszerindítást és a csökkent gyári vagy firmware-plafont külön tesztadatok ellenőrzik.
+
+## Az 1.5.0 telepítője
+
+A varázsló a támogatott Omarchy-környezet hiányzó csomagjait pótolja jóváhagyás után. A RAPL-extra csak a saját olvasó által ismert energiafelületnél választható; a hőfokextra felismert AMD-/Intel-interfészt és gyári plafont igényel. A virtuális gépes hőfoktiltás megmarad. A GPU-drivert és a profilkezelőt nem cseréli. Az összetevő jelenléte és a tényleges szenzortámogatás külön feltétel; hiányzó mérés továbbra is hiányzó marad.

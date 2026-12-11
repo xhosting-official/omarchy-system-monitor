@@ -1,14 +1,14 @@
 # Controls and notifications
 
-[Magyar](FEATURES.hu.md)
+[Magyar](FEATURES.hu.md) · [Documentation](README.md) · [Home](../README.md)
 
-Current controls in version **1.4.1**. Open **Preferences** at the top of the monitor. This separate view displays one settings group at a time; **Back** returns to measurements. Only the version number remains at the bottom of the main view. Settings are saved in the monitor's own entry in Omarchy's `shell.json`; the shared collector reads them live. The normal language and theme choices continue to work independently.
+Current controls in version **1.5.0**. Open **Preferences** at the top of the monitor. This separate view displays one settings group at a time; **Back** returns to measurements. Only the version number remains at the bottom of the main view. Settings are saved in the monitor's own entry in Omarchy's `shell.json`; the shared collector reads them live. The normal language and theme choices continue to work independently.
 
 ## Settings groups
 
 | Group | Contents |
 | --- | --- |
-| General | Language, system following, light and dark themes |
+| General | Language, system following, light and dark themes, extra-feature installer |
 | Bar | Visible fields, GPU, drive and network interface |
 | History | Graph window, storage explanation and btop launcher |
 | Notifications | Enablement, thresholds, delay, repeats and SMART |
@@ -39,7 +39,7 @@ Up to one hour of bounded readings is held in memory, even when the visible wind
 
 ## Notifications
 
-Notifications are **off by default**. Enable them explicitly, then choose:
+Notifications are **off unless explicitly enabled**. Selecting the notification extra in setup also approves enabling them. Missing libnotify disables the controls; **Install extras** can add it. Then choose:
 
 - CPU and GPU temperature thresholds: initially **90 °C** each; configurable from 50 to 110 °C.
 - Available filesystem space: initially **10%**, configurable from 1 to 50%.
@@ -54,3 +54,7 @@ SMART health needs the updated optional reader: run `sudo ./install-smart.sh` fr
 CPU temperature targets are described separately in [temperature control](THERMAL.md).
 
 All temperature-target controls are under **Preferences → CPU °C**. Update status, manual checking, updating and the daily-check toggle are under **Update**. The compact bar still indicates a new release. Escape returns from preferences to measurements; from the main view it closes the panel.
+
+## Later extras and availability
+
+**General → Install extras** opens the consent-driven wizard in a terminal. The terminal waits for Enter at the end so its result or failure remains readable. Unselected extras are retained. Capability detection refreshes about every ten seconds. btop, notification, SMART, thermal and HTTPS controls are disabled when their prerequisites are missing; installing the components restores them when hardware requirements are also met. The service independently blocks notification and temperature actions with missing prerequisites. [Adding extras later](INSTALL.md#adding-extras-later).

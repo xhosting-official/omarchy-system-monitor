@@ -1,6 +1,6 @@
 # Security
 
-[Magyar](SECURITY.hu.md)
+[Magyar](SECURITY.hu.md) · [Documentation](docs/README.md) · [Home](README.md)
 
 This document describes the current design and checks, not a guarantee of zero risk or an independent penetration-test certification.
 
@@ -30,3 +30,11 @@ Notifications are opt-in and use bounded plain-text arguments to local `notify-s
 Do not post credentials or private diagnostics in public issues. Report a suspected vulnerability through the repository's private **Security → Report a vulnerability** channel.
 
 Version 1.4.0 stores an approved target in root-owned `/etc/omarchy-system-monitor/thermal.json` with mode `0600`. The startup unit only reads that policy; an authorized interactive operation writes it after successful hardware readback, using atomic replacement and disk synchronization. Each boot revalidates hardware identity and factory/current firmware ceilings. A lower new limit wins; invalid or mismatched policies cannot trigger automatic writes. Restore also deletes the saved request.
+
+## Setup and later extras
+
+The 1.5.0 wizard shows a plan and asks for approval first. Official package names, feature names and AUR packages are allowlisted. The running-kernel header name comes from the local pkgbase file with strict name validation; version matching is checked after installation. SMU setup is a separate choice. GPU drivers, profile managers and full OS upgrades are not launched automatically. --yes approves required setup and explicitly named extras, rather than selecting all extras.
+
+Setup runs fixed helper-install scripts from the trusted checkout under sudo after explicit feature selection. This is a one-time administrator trust decision in that source and any selected AUR recipe; a confirmation prompt does not itself make code trustworthy. Background updates cannot replace protected helpers, and no passwordless rule is added. Failed steps are reported; packages already added are not automatically removed.
+
+Runtime availability indicators are usability controls. Independent ceiling and administrator-authorization checks remain the protected helper's responsibility; a disabled GUI is not a security boundary.

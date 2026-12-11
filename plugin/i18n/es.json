@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Actualiza el asistente de temperatura para poder guardar el objetivo.",
   "settings.general": "General",
   "theme.label": "Tema",
-  "back": "Volver"
+  "back": "Volver",
+  "features.title": "Funciones opcionales",
+  "features.manage": "Instalar extras",
+  "features.missing": "Falta un componente: %1",
+  "thermal.check": "Comprobar objetivo"
 }

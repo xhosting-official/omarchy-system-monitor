@@ -87,5 +87,9 @@
   "thermal.updateHelper": "請更新溫度控制輔助程式，以啟用儲存功能。",
   "settings.general": "一般",
   "theme.label": "主題",
-  "back": "返回"
+  "back": "返回",
+  "features.title": "選用功能",
+  "features.manage": "安裝額外功能",
+  "features.missing": "缺少元件：%1",
+  "thermal.check": "檢查目標"
 }

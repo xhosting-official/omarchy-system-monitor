@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Update the optional temperature-control helper to enable saving.",
   "settings.general": "General",
   "theme.label": "Theme",
-  "back": "Back"
+  "back": "Back",
+  "features.title": "Optional features",
+  "features.manage": "Install extras",
+  "features.missing": "Missing component: %1",
+  "thermal.check": "Check target"
 }

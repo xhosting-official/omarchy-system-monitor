@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Norėdami išsaugoti tikslą, atnaujinkite temperatūros valdymo pagalbininką.",
   "settings.general": "Bendrieji",
   "theme.label": "Tema",
-  "back": "Atgal"
+  "back": "Atgal",
+  "features.title": "Papildomos funkcijos",
+  "features.manage": "Įdiegti papildomas funkcijas",
+  "features.missing": "Trūksta komponento: %1",
+  "thermal.check": "Tikrinti tikslą"
 }

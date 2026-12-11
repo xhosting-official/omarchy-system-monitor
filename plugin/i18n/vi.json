@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Cập nhật trình trợ giúp nhiệt độ để bật chức năng lưu.",
   "settings.general": "Chung",
   "theme.label": "Giao diện",
-  "back": "Quay lại"
+  "back": "Quay lại",
+  "features.title": "Tính năng tùy chọn",
+  "features.manage": "Cài tính năng bổ sung",
+  "features.missing": "Thiếu thành phần: %1",
+  "thermal.check": "Kiểm tra mức đặt"
 }

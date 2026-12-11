@@ -87,5 +87,9 @@
   "thermal.updateHelper": "सहेजने की सुविधा के लिए तापमान नियंत्रण सहायक अपडेट करें।",
   "settings.general": "सामान्य",
   "theme.label": "थीम",
-  "back": "वापस"
+  "back": "वापस",
+  "features.title": "वैकल्पिक सुविधाएँ",
+  "features.manage": "अतिरिक्त सुविधाएँ इंस्टॉल करें",
+  "features.missing": "अनुपलब्ध घटक: %1",
+  "thermal.check": "लक्ष्य जाँचें"
 }

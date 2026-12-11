@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Kaydetmeyi etkinleştirmek için sıcaklık denetimi yardımcısını güncelleyin.",
   "settings.general": "Genel",
   "theme.label": "Tema",
-  "back": "Geri"
+  "back": "Geri",
+  "features.title": "İsteğe bağlı özellikler",
+  "features.manage": "Ek özellikleri yükle",
+  "features.missing": "Eksik bileşen: %1",
+  "thermal.check": "Hedefi denetle"
 }

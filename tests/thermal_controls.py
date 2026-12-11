@@ -24,13 +24,15 @@ ShellRoot {
  property int checks:0
  property int updates:0
  property int toggles:0
- function sample(support) { return {cpu:{usage:20,physical_cores:8,threads:16},memory:{usage:10},gpus:[],disks:[],network:{},platform:{thermal_installed:true,thermal:{status:"ready",current:80,ceiling:95,persistence_supported:support,saved_target:80}}} }
+ property int extras:0
+ function sample(support) { return {cpu:{usage:20,physical_cores:8,threads:16},memory:{usage:10},gpus:[],disks:[],network:{},platform:{thermal_installed:true,capabilities:{btop:true,notifications:true,smart:true,thermal:true,updates:true,setup:true},thermal:{status:"ready",current:80,ceiling:95,persistence_supported:support,saved_target:80}}} }
  function find(item,name) { if(item.objectName===name)return item;var children=item.children||[];for(var i=0;i<children.length;i++){var found=find(children[i],name);if(found)return found}return null }
  function fail(message){console.log("THERMAL_UI_ERROR "+message);Qt.quit()}
  FloatingWindow {visible:true;width:500;height:800
   Monitor.PanelContent {id:panel;width:464;languageMode:"hu";snapshot:root.sample(true);onThermalRequested:function(action,value){if(action==="set"){root.received++;root.target=value}}
    onLanguageRequested:function(code){languageMode=code}
    onThemeRequested:function(mode){themeMode=mode}
+   onExtrasRequested:root.extras++
    onCheckUpdatesRequested:root.checks++
    onUpdateRequested:root.updates++
    onAutomaticUpdatesRequested:function(enabled){automaticUpdates=enabled;root.toggles++}}
@@ -75,9 +77,39 @@ ShellRoot {
   }else if(root.phase===8){
    if(!root.find(panel,"alertsSettings").visible||root.find(panel,"historySettings").visible){root.fail("alerts group visibility");return}
    nav.clicked();root.phase=9
+  }else if(root.phase===9){
+   if(panel.settingsOpen||!metrics.visible||settings.visible){root.fail("return to overview");return}
+   var sample=root.sample(true);sample.platform.capabilities={btop:false,notifications:false,smart:false,thermal:false,thermal_missing:["polkit","ryzenadj"],updates:false,setup:true}
+   panel.snapshot=sample;panel.settingsOpen=true;settings.section="alerts";root.phase=10
+  }else if(root.phase===10){
+   if(root.find(panel,"alertsToggle").enabled||root.find(panel,"smartAlertsToggle").enabled){root.fail("missing notification dependencies");return}
+   settings.section="history";root.phase=11
+  }else if(root.phase===11){
+   if(root.find(panel,"btopAction").enabled){root.fail("missing btop");return}
+   settings.section="thermal";root.phase=12
+  }else if(root.phase===12){
+   if(controls.ready||apply.enabled||root.find(panel,"thermalStatus").text.indexOf("polkit")===-1){root.fail("missing thermal dependencies");return}
+   settings.section="updates";root.phase=13
+  }else if(root.phase===13){
+   if(root.find(panel,"checkUpdates").enabled||root.find(panel,"automaticUpdates").enabled){root.fail("missing TLS support");return}
+   settings.section="general";root.phase=14
+  }else if(root.phase===14){
+   var extras=root.find(panel,"manageExtras")
+   if(!extras.enabled){root.fail("late extras setup inaccessible");return}
+   extras.clicked();if(root.extras!==1){root.fail("extras signal routing");return}
+   panel.snapshot=root.sample(true);settings.section="alerts";root.phase=15
+  }else if(root.phase===15){
+   if(!root.find(panel,"alertsToggle").enabled||!root.find(panel,"smartAlertsToggle").enabled){root.fail("new notification dependencies not detected");return}
+   settings.section="history";root.phase=16
+  }else if(root.phase===16){
+   if(!root.find(panel,"btopAction").enabled){root.fail("new btop not detected");return}
+   settings.section="thermal";root.phase=17
+  }else if(root.phase===17){
+   if(!controls.ready||!apply.enabled){root.fail("new thermal dependencies not detected");return}
+   settings.section="updates";root.phase=18
   }else{
-   if(panel.settingsOpen||!metrics.visible||settings.visible||controls.visible||appearance.visible||updates.visible){root.fail("return to overview");return}
-   console.log("THERMAL_UI_OK clean overview, six settings groups, appearance/update/thermal signals, back navigation and old-helper guard");Qt.quit()
+   if(!root.find(panel,"checkUpdates").enabled||!root.find(panel,"automaticUpdates").enabled){root.fail("new TLS support not detected");return}
+   console.log("THERMAL_UI_OK six settings groups, signal routing, dependency guards and live availability recovery");Qt.quit()
   }
  }}
 }
@@ -88,6 +120,6 @@ ShellRoot {
   log=result.stdout+result.stderr
   if result.returncode or 'THERMAL_UI_OK' not in log or any(t in log for t in ('THERMAL_UI_ERROR','TypeError','ReferenceError','Binding loop')):
    print(log);raise SystemExit(1)
-  print('Native settings UI passed: clean overview, six groups, appearance/update/thermal signals, back navigation and old-helper guard; no privileged calls.')
+  print('Native settings UI passed: six groups, navigation, extras action, dependency guards and live availability recovery; no privileged calls.')
 
 if __name__=='__main__':main()

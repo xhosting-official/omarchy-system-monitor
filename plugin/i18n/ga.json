@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Nuashonraigh an cúntóir teochta chun an sprioc a shábháil.",
   "settings.general": "Ginearálta",
   "theme.label": "Téama",
-  "back": "Ar ais"
+  "back": "Ar ais",
+  "features.title": "Gnéithe roghnacha",
+  "features.manage": "Suiteáil breiseáin",
+  "features.missing": "Comhpháirt ar iarraidh: %1",
+  "thermal.check": "Seiceáil an sprioc"
 }

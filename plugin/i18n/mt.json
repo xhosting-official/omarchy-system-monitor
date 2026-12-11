@@ -87,5 +87,9 @@
   "thermal.updateHelper": "Aġġorna l-assistent tat-temperatura biex tkun tista’ tissejvja l-mira.",
   "settings.general": "Ġenerali",
   "theme.label": "Tema",
-  "back": "Lura"
+  "back": "Lura",
+  "features.title": "Funzjonijiet fakultattivi",
+  "features.manage": "Installa funzjonijiet żejda",
+  "features.missing": "Komponent nieqes: %1",
+  "thermal.check": "Iċċekkja l-mira"
 }

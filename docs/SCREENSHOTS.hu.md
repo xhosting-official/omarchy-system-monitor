@@ -1,8 +1,8 @@
 # Képek
 
-[English](SCREENSHOTS.md)
+[English](SCREENSHOTS.md) · [Dokumentáció](README.hu.md) · [Főoldal](../README.hu.md)
 
-**1.4.1** verzió, **2026. december 11-i** felvételek a [tesztgép](COMPATIBILITY.hu.md) valós méréseivel. A valódi adatgyűjtő 60 mintát, körülbelül két percet gyűjtött. A nyelvi és témaváltozatok ugyanazt a tényleges pillanatképet és előzményt használják az összehasonlíthatóságért; nem generált illusztrációk vagy mesterséges mérési adatok.
+**1.5.0** verzió, **2026. december 11-i** felvételek a [tesztgép](COMPATIBILITY.hu.md) valós méréseivel. A valódi adatgyűjtő 60 mintát, körülbelül két percet gyűjtött. A nyelvi és témaváltozatok ugyanazt a tényleges pillanatképet és előzményt használják az összehasonlíthatóságért; nem generált illusztrációk vagy mesterséges mérési adatok.
 
 A teljes QML-panel a szokásos, 510 képpontos tartalmi szélességével, képernyőn kívül lett kirajzolva; a görgethető tartalom egyetlen képen szerepel. A tömör sávkép az Omarchy widgetelőnézete kétszeres nagyításban, ugyanazzal a valódi pillanatképpel; nem más asztali ablakok kivágása. A szokásos felugró panel magassága korlátozott, ezért görgethető. A felvételek készítése nem módosította a mentett asztali nyelvet és témát.
 
